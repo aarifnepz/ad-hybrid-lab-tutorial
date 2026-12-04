@@ -3,14 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stage 1 Foundations</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tut.css">
+<title>Stage 1: Foundations · AD Hybrid Lab</title>
+<meta name="description" content="Active Directory sits on top of networking, DNS and PowerShell. If these are shaky, every later stage feels like magic and every error feels random. This week you learn them on your own PC, using commands that only read information and change nothing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stage 1: Foundations · AD Hybrid Lab">
+<meta property="og:description" content="Active Directory sits on top of networking, DNS and PowerShell. If these are shaky, every later stage feels like magic and every error feels random. This week you learn them on your own PC, using commands that only read information and change nothing.">
+<meta name="theme-color" content="#0f1419">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-<nav class="band crumb"><div class="wrap"><a href="index.html#path">← Learning path</a><a href="stage-2.html">Next: Build the lab →</a></div></nav>
-
-<header class="band hero"><div class="wrap">
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#path" aria-current="page">Learning path</a><a href="reference.html">Reference</a></nav>
+<button class="themebtn" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Learning path"><h2>Learning path</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1" aria-current="page"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Course home</a><a href="reference.html">Reference chapters</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#path">Learning path</a><span>/</span><span>Stage 1</span></nav>
+<details class="mobile-stages"><summary>All 10 stages</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1" aria-current="page"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol></details>
+<header class="stage-hero">
 <span class="stagenum">Stage 1 of 10</span>
 <h1>Foundations</h1>
 <p class="lede">Active Directory sits on top of networking, DNS and PowerShell. If these are shaky, every later stage feels like magic and every error feels random. This week you learn them on your own PC, using commands that only <b>read</b> information and change nothing.</p>
@@ -20,11 +38,10 @@
 <div><b>You need</b>Nothing installed. Hyper-V comes in stage 2.</div>
 </div>
 <div class="ready"><b>Ready when</b> you can explain what an SRV record is for, read the output of <code>ipconfig /all</code> line by line, and run simple cmdlets with the pipeline comfortably.</div>
-</div></header>
+</header>
+<article class="doc">
 
-<main class="band"><div class="wrap">
-
-<h2>1. IP addressing</h2>
+<h2 id="1-ip-addressing">1. IP addressing</h2>
 <p>Every device on a network has an <b>IPv4 address</b>: 32 bits written as four numbers from 0 to 255, like <code>10.10.10.10</code>. The <b>subnet mask</b> says which part of the address is the network and which part is the device.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Notation</th><th>Mask</th><th>Usable addresses</th><th>Example range</th></tr></thead>
@@ -54,7 +71,7 @@ DNS Servers . . . . . . . . . . . : 192.168.1.1
 Connection-specific DNS Suffix  . : corp.example.com</pre></div>
 <div class="why"><p>Every DC gets a <b>static</b> address in stage 2, and every domain problem starts with "does this machine have the right IP, gateway and DNS server?" You'll be reading this output hundreds of times.</p></div>
 
-<h2>2. DNS: the most important part</h2>
+<h2 id="2-dns-the-most-important-part">2. DNS: the most important part</h2>
 <p>DNS turns names into addresses. When you type <code>www.contoso.edu</code>, your PC asks its <b>DNS server</b> (a "resolver"). If the resolver doesn't know, it walks the hierarchy: root servers → <code>edu</code> servers → the servers that are <b>authoritative</b> for <code>contoso.edu</code>. The answer is then <b>cached</b> for as long as its <b>TTL</b> (time to live) says.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Record</th><th>Means</th><th>Where you'll meet it</th></tr></thead>
@@ -96,7 +113,7 @@ nltest /dsgetdc:$env:USERDNSDOMAIN</pre></div>
 Get-DnsClientCache | Select-Object -First 10 Entry, Type, TimeToLive, Data</pre></div>
 <div class="why"><p>In stage 3 your DC becomes a DNS server. You'll create a reverse zone, set forwarders and check SRV records. Knowing what each record does turns those steps from typing into understanding.</p></div>
 
-<h2>3. DHCP</h2>
+<h2 id="3-dhcp">3. DHCP</h2>
 <p>DHCP hands out IP settings automatically. A new PC does a four-step exchange called <b>DORA</b>:</p>
 <ol>
 <li><b>Discover:</b> the PC broadcasts "is there a DHCP server?"</li>
@@ -107,7 +124,7 @@ Get-DnsClientCache | Select-Object -First 10 Entry, Type, TimeToLive, Data</pre>
 <p>Along with the address, the server sends <b>options</b>: <code>003</code> router (gateway), <code>006</code> DNS servers, <code>015</code> DNS domain name. A <b>reservation</b> always gives the same address to the same MAC address. Servers like DCs don't use DHCP at all; they're configured statically.</p>
 <div class="cb"><span class="on">YOUR PC · your DHCP lease</span><pre>ipconfig /all | Select-String "DHCP|Lease"</pre></div>
 
-<h2>4. Ports Active Directory uses</h2>
+<h2 id="4-ports-active-directory-uses">4. Ports Active Directory uses</h2>
 <p>When "it doesn't work", it's often a firewall blocking one of these. You don't need to memorise them yet, but recognise them.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Port</th><th>Service</th><th>Used for</th></tr></thead>
@@ -124,7 +141,7 @@ Get-DnsClientCache | Select-Object -First 10 Entry, Type, TimeToLive, Data</pre>
 Test-NetConnection 1.1.1.1 -Port 53</pre></div>
 <p><code>TcpTestSucceeded : True</code> means something is listening and nothing blocked you.</p>
 
-<h2>5. Windows Server basics</h2>
+<h2 id="5-windows-server-basics">5. Windows Server basics</h2>
 <ul>
 <li><b>Editions:</b> Standard and Datacenter have the same AD features. Datacenter only adds virtualisation rights and a few storage features.</li>
 <li><b>Desktop Experience vs Server Core:</b> Core has no GUI and is more secure. You'll use Desktop Experience while learning, then try Core later.</li>
@@ -137,7 +154,7 @@ Get-WinEvent -LogName System -MaxEvents 10 | Format-Table TimeCreated, Id, Level
 eventvwr.msc</pre></div>
 <p>Consoles you'll use on the DC: <code>dsa.msc</code> (users and computers), <code>dnsmgmt.msc</code> (DNS), <code>gpmc.msc</code> (Group Policy), <code>dssite.msc</code> (sites), <code>dhcpmgmt.msc</code> (DHCP), <code>dsac.exe</code> (Administrative Center).</p>
 
-<h2>6. PowerShell basics</h2>
+<h2 id="6-powershell-basics">6. PowerShell basics</h2>
 <p>Every command in this guide is PowerShell. Spend most of this week here.</p>
 
 <h3>Cmdlets are Verb-Noun</h3>
@@ -210,7 +227,7 @@ foreach ($r in $rows) { "$($r.StudentNo)@students.contoso.edu  ->  $($r.FirstNam
 <li>Save scripts that contain accented characters as <b>UTF-8 with BOM</b>. Windows PowerShell 5.1 misreads UTF-8 without BOM, and <code>é</code> turns into garbage.</li>
 </ul>
 
-<h2>Self-check</h2>
+<h2 id="self-check">Self-check</h2>
 <details class="q"><summary>Your PC has 169.254.12.7. What does that tell you?</summary><div>It asked for an address by DHCP and no server answered. Check the cable or switch, the DHCP server and whether the scope is full.</div></details>
 <details class="q"><summary>Why can't a domain PC use 8.8.8.8 as its DNS server?</summary><div>Google's DNS has no records for your internal domain, so the SRV lookup for <code>_ldap._tcp.dc._msdcs…</code> fails and the PC can't find a DC.</div></details>
 <details class="q"><summary>What do the numbers in "SRV 0 100 389 dc01…" mean?</summary><div>Priority 0 (lower wins), weight 100 (load share between same-priority servers), port 389 (LDAP), target host dc01.</div></details>
@@ -219,9 +236,16 @@ foreach ($r in $rows) { "$($r.StudentNo)@students.contoso.edu  ->  $($r.FirstNam
 <details class="q"><summary>Write a one-liner listing running services whose name starts with "Win".</summary><div><code>Get-Service Win* | Where-Object Status -eq 'Running'</code></div></details>
 <details class="q"><summary>Why does <code>"$r.StudentNo@x.com"</code> print the wrong thing?</summary><div>Only <code>$r</code> is expanded. Use <code>"$($r.StudentNo)@x.com"</code>.</div></details>
 
-</div></main>
-
-<nav class="band"><div class="wrap pager"><a href="index.html#path"><small>Back</small><b>Learning path</b></a><a class="next" href="stage-2.html"><small>Next · Stage 2</small><b>Build the lab →</b></a></div></nav>
-<script src="tut.js"></script>
+</article>
+<div class="complete"><p>Passed the "Ready when" check?</p><button class="btn" id="mark-done" data-n="1" type="button" aria-pressed="false">Mark stage 1 complete</button></div>
+<nav class="pager" aria-label="Previous and next stage"><a href="index.html"><small>Back</small><b>← Course home</b></a><a class="next" href="stage-2.html"><small>Next · Stage 2</small><b>Build the lab →</b></a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University and every name, domain, IP address and phone number in this course are fictional. Not affiliated with or endorsed by Microsoft. Commands target Windows Server 2025, Windows 11 and Microsoft Entra.</p>
+<p>Made by <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

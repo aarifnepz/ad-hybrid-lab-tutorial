@@ -3,14 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stage 6 Clients and Group Policy</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tut.css">
+<title>Stage 6: Clients and Group Policy · AD Hybrid Lab</title>
+<meta name="description" content="The domain finally meets a real PC. You set password policies, install Windows 11, join it to the domain, sign in as staff and as a student, and use Group Policy to control what happens on that PC.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stage 6: Clients and Group Policy · AD Hybrid Lab">
+<meta property="og:description" content="The domain finally meets a real PC. You set password policies, install Windows 11, join it to the domain, sign in as staff and as a student, and use Group Policy to control what happens on that PC.">
+<meta name="theme-color" content="#0f1419">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-<nav class="band crumb"><div class="wrap"><a href="stage-5.html">← Stage 5</a><a href="index.html#path">Learning path</a><a href="stage-7.html">Stage 7 →</a></div></nav>
-
-<header class="band hero"><div class="wrap">
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#path" aria-current="page">Learning path</a><a href="reference.html">Reference</a></nav>
+<button class="themebtn" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Learning path"><h2>Learning path</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6" aria-current="page"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Course home</a><a href="reference.html">Reference chapters</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#path">Learning path</a><span>/</span><span>Stage 6</span></nav>
+<details class="mobile-stages"><summary>All 10 stages</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6" aria-current="page"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol></details>
+<header class="stage-hero">
 <span class="stagenum">Stage 6 of 10</span>
 <h1>Clients and Group Policy</h1>
 <p class="lede">The domain finally meets a real PC. You set password policies, install Windows 11, join it to the domain, sign in as staff and as a student, and use Group Policy to control what happens on that PC.</p>
@@ -20,11 +38,10 @@
 <div><b>Machines</b>DC01, DC02, CLIENT01 (Windows 11)</div>
 </div>
 <div class="ready"><b>Ready when</b> you sign in to LAB-PC01 as a domain user, the logon notice appears, staff get an S: drive they can write to, students are denied, and <code>gpresult /r</code> lists every GPO you expected.</div>
-</div></header>
+</header>
+<article class="doc">
 
-<main class="band"><div class="wrap">
-
-<h2>1. Password policies</h2>
+<h2 id="1-password-policies">1. Password policies</h2>
 <h3>How it works</h3>
 <ul>
 <li>A domain has exactly <b>one</b> normal password and lockout policy. It comes from the GPO linked at the <b>domain root</b>, normally <i>Default Domain Policy</i>.</li>
@@ -49,7 +66,7 @@ Get-ADUserResultantPasswordPolicy Administrator
 Get-ADUserResultantPasswordPolicy alex.morgan</pre></div>
 <p>The Administrator shows <b>PSO-Admins</b>. Alex shows nothing, which means the domain policy applies to him. Lower precedence numbers win when several PSOs apply.</p>
 
-<h2>2. Install Windows 11 on CLIENT01</h2>
+<h2 id="2-install-windows-11-on-client01">2. Install Windows 11 on CLIENT01</h2>
 <div class="cb"><span class="on">HOST · start CLIENT01 and open its console</span><pre>Start-VM CLIENT01
 vmconnect.exe localhost CLIENT01</pre></div>
 <ol>
@@ -67,7 +84,7 @@ DNS Servers . . . . . . . . . . . : 10.10.10.10
                                     10.10.10.11</pre></div>
 <div class="cb"><span class="on">DC01 · see the lease from the server side</span><pre>Get-DhcpServerv4Lease -ScopeId 10.10.10.0</pre></div>
 
-<h2>3. Join the domain</h2>
+<h2 id="3-join-the-domain">3. Join the domain</h2>
 <div class="cb"><span class="on">CLIENT01 (admin PowerShell) · check, then join into OU=Lab-PCs with a new name</span><pre>Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.contoso.edu
 Add-Computer -DomainName "ad.contoso.edu" -NewName "LAB-PC01" `
   -OUPath "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
@@ -83,7 +100,7 @@ Resolve-DnsName lab-pc01.ad.contoso.edu</pre></div>
 <div class="cb"><span class="on">CLIENT01 (admin, after restart) · is the secure channel healthy?</span><pre>Test-ComputerSecureChannel -Verbose
 nltest /sc_query:ad.contoso.edu</pre></div>
 
-<h2>4. Sign in as domain users</h2>
+<h2 id="4-sign-in-as-domain-users">4. Sign in as domain users</h2>
 <p>At the sign-in screen choose <b>Other user</b> and type <code>alex.morgan@contoso.edu</code> with the initial password. Windows forces a password change (you set <code>-ChangePasswordAtLogon</code> in stage 5). The UPN works because you added <code>contoso.edu</code> as a UPN suffix.</p>
 <div class="cb"><span class="on">CLIENT01 (as Alex) · who am I and who served me?</span><pre>whoami /upn
 whoami /groups | Select-String "CONTOSO"
@@ -102,7 +119,7 @@ Get-ChildItem \\DC02\Exams</pre></div>
 <div class="out"><span class="on">Expected</span><pre>Get-ChildItem : Access to the path '\\DC02\Exams' is denied.</pre></div>
 <p>That's AGDLP working: no permissions were set for any person, only for the DL group.</p>
 
-<h2>5. Group Policy concepts</h2>
+<h2 id="5-group-policy-concepts">5. Group Policy concepts</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Concept</th><th>Meaning</th></tr></thead>
 <tbody>
@@ -118,7 +135,7 @@ Get-ChildItem \\DC02\Exams</pre></div>
 </tbody></table></div>
 <p>Open <code>gpmc.msc</code> on DC01 and expand the domain. You'll see your OU tree, the two default GPOs and a <i>Group Policy Objects</i> folder holding every GPO.</p>
 
-<h2>6. GPO 1: a logon notice on lab PCs (computer setting)</h2>
+<h2 id="6-gpo-1-a-logon-notice-on-lab-pcs-computer-setting">6. GPO 1: a logon notice on lab PCs (computer setting)</h2>
 <div class="cb"><span class="on">DC01 · create, link to Lab-PCs, set two registry-based policies</span><pre>$ou = "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
 New-GPO -Name "Lab-PCs Baseline" | New-GPLink -Target $ou
 $key = "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System"
@@ -129,7 +146,7 @@ Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key $key -ValueName "LegalNoticeTe
 gpresult /r /scope computer</pre></div>
 <p>Under <i>Applied Group Policy Objects</i> you should see <b>Lab-PCs Baseline</b>. Restart: the notice appears before the sign-in screen.</p>
 
-<h2>7. GPO 2: S: drive for staff (user preference)</h2>
+<h2 id="7-gpo-2-s-drive-for-staff-user-preference">7. GPO 2: S: drive for staff (user preference)</h2>
 <p>Drive maps are a <b>Preference</b>, done in the GUI:</p>
 <ol>
 <li>In <code>gpmc.msc</code>, right-click <b>CONTOSO → Users → Staff</b> → <i>Create a GPO in this domain, and Link it here</i>. Name it <b>Staff Drive Maps</b>.</li>
@@ -140,7 +157,7 @@ gpresult /r /scope computer</pre></div>
 </ol>
 <p>Sign in on LAB-PC01 as <code>alex.morgan@contoso.edu</code>: <b>S: Exams</b> appears in File Explorer. As a student it doesn't.</p>
 
-<h2>8. GPO 3: screen lock for all users (user policy)</h2>
+<h2 id="8-gpo-3-screen-lock-for-all-users-user-policy">8. GPO 3: screen lock for all users (user policy)</h2>
 <div class="cb"><span class="on">DC01 · lock the screen after 10 minutes, linked to OU=Users (staff and students)</span><pre>New-GPO -Name "Users Screen Lock" | New-GPLink -Target "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
 $k = "HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop"
 Set-GPRegistryValue -Name "Users Screen Lock" -Key $k -ValueName "ScreenSaveActive"    -Type String -Value "1"
@@ -148,7 +165,7 @@ Set-GPRegistryValue -Name "Users Screen Lock" -Key $k -ValueName "ScreenSaverIsS
 Set-GPRegistryValue -Name "Users Screen Lock" -Key $k -ValueName "ScreenSaveTimeOut"   -Type String -Value "600"</pre></div>
 <p>In the editor these are <i>User Configuration → Policies → Administrative Templates → Control Panel → Personalization</i>. Notice how the Staff OU inherits this from its parent Users OU.</p>
 
-<h2>9. GPO 4: lock down lab PCs for everyone (loopback)</h2>
+<h2 id="9-gpo-4-lock-down-lab-pcs-for-everyone-loopback">9. GPO 4: lock down lab PCs for everyone (loopback)</h2>
 <p>Problem: on student lab PCs you want restrictions for <i>whoever</i> signs in, even staff. User settings normally follow the user's OU, so you use <b>loopback processing</b> to make them follow the computer's OU.</p>
 <div class="cb"><span class="on">DC01 · loopback (merge) + block Control Panel, linked to Lab-PCs</span><pre>$ou = "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
 New-GPO -Name "Lab-PCs User Lockdown" | New-GPLink -Target $ou
@@ -159,7 +176,7 @@ Set-GPRegistryValue -Name "Lab-PCs User Lockdown" -Key "HKCU\Software\Microsoft\
 <p>Restart LAB-PC01, sign in as any user, and try to open Settings or Control Panel: it's blocked. Now move LAB-PC01 to <code>OU=Staff-PCs</code> in <code>dsa.msc</code>, restart, and it isn't. That's loopback. Move it back to <code>OU=Lab-PCs</code> afterwards; stage 7 expects it there.</p>
 <div class="note"><p><b>Merge</b> = the user's normal GPOs + the computer OU's user settings (computer's win conflicts). <b>Replace</b> = only the computer OU's user settings. Student labs often use Replace.</p></div>
 
-<h2>10. Troubleshoot Group Policy like a pro</h2>
+<h2 id="10-troubleshoot-group-policy-like-a-pro">10. Troubleshoot Group Policy like a pro</h2>
 <div class="cb"><span class="on">CLIENT01 · full HTML report of what applied and why</span><pre>gpresult /h $env:TEMP\gp.html /f
 Start-Process $env:TEMP\gp.html</pre></div>
 <p>The report lists applied GPOs, <b>denied</b> GPOs with the reason (e.g. "Empty", "Security filtering", "Not linked"), and the winning GPO for every setting.</p>
@@ -171,10 +188,10 @@ Start-Process $env:TEMP\gp.html</pre></div>
 Backup-GPO -All -Path C:\GPOBackup
 Get-GPO -All | Select-Object DisplayName, GpoStatus, ModificationTime</pre></div>
 
-<h2>11. Checkpoint</h2>
+<h2 id="11-checkpoint">11. Checkpoint</h2>
 <div class="cb"><span class="on">HOST</span><pre>Checkpoint-VM -Name DC01, DC02, CLIENT01 -SnapshotName "Client joined, GPOs working"</pre></div>
 
-<h2>Troubleshooting</h2>
+<h2 id="troubleshooting">Troubleshooting</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
 <tbody>
@@ -186,7 +203,7 @@ Get-GPO -All | Select-Object DisplayName, GpoStatus, ModificationTime</pre></div
 <tr><td data-l="Problem">"The trust relationship between this workstation and the primary domain failed"</td><td data-l="Fix">The computer password got out of sync (often from restoring an old checkpoint). Sign in with the local account and run <code>Test-ComputerSecureChannel -Repair -Credential CONTOSO\Administrator</code>.</td></tr>
 </tbody></table></div>
 
-<h2>Self-check</h2>
+<h2 id="self-check">Self-check</h2>
 <details class="q"><summary>You link a GPO with a 16-character minimum password to OU=Staff. Does it apply to staff accounts?</summary><div>No. Domain account password policy only comes from the domain root GPO. Use a PSO for a group instead.</div></details>
 <details class="q"><summary>A user-setting GPO is linked to OU=Lab-PCs. Why does nothing happen?</summary><div>User settings apply to users in the linked OU, and there are only computers there. Enable loopback, or link it to the users' OU.</div></details>
 <details class="q"><summary>What's in the computer account's secure channel?</summary><div>A trust between the PC and the domain based on the computer account's password, which the PC rotates automatically.</div></details>
@@ -194,9 +211,16 @@ Get-GPO -All | Select-Object DisplayName, GpoStatus, ModificationTime</pre></div
 <details class="q"><summary>Two GPOs set the same setting: one linked to the domain, one to the OU. Which wins?</summary><div>The OU one, because it applies later (LSDOU), unless the domain one is Enforced.</div></details>
 <details class="q"><summary>Which tool shows why a GPO didn't apply?</summary><div><code>gpresult /h</code> or GPMC's Group Policy Results, which list denied GPOs with the reason.</div></details>
 
-</div></main>
-
-<nav class="band"><div class="wrap pager"><a href="stage-5.html"><small>Previous · Stage 5</small><b>← Directory objects</b></a><a class="next" href="stage-7.html"><small>Next · Stage 7</small><b>Local admin, UAC and LAPS →</b></a></div></nav>
-<script src="tut.js"></script>
+</article>
+<div class="complete"><p>Passed the "Ready when" check?</p><button class="btn" id="mark-done" data-n="6" type="button" aria-pressed="false">Mark stage 6 complete</button></div>
+<nav class="pager" aria-label="Previous and next stage"><a href="stage-5.html"><small>Previous · Stage 5</small><b>← Directory objects</b></a><a class="next" href="stage-7.html"><small>Next · Stage 7</small><b>Local admin, UAC and LAPS →</b></a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University and every name, domain, IP address and phone number in this course are fictional. Not affiliated with or endorsed by Microsoft. Commands target Windows Server 2025, Windows 11 and Microsoft Entra.</p>
+<p>Made by <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

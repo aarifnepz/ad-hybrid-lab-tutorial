@@ -3,14 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stage 7 Local Admin and LAPS</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tut.css">
+<title>Stage 7: Local admin, UAC and LAPS · AD Hybrid Lab</title>
+<meta name="description" content="You experience the &quot;type .\administrator at the UAC prompt&quot; situation yourself, see exactly what it does, understand why one shared password is dangerous, and replace it with Windows LAPS: a unique, rotating password per PC that helpdesk reads from AD.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stage 7: Local admin, UAC and LAPS · AD Hybrid Lab">
+<meta property="og:description" content="You experience the &quot;type .\administrator at the UAC prompt&quot; situation yourself, see exactly what it does, understand why one shared password is dangerous, and replace it with Windows LAPS: a unique, rotating password per PC that helpdesk reads from AD.">
+<meta name="theme-color" content="#0f1419">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-<nav class="band crumb"><div class="wrap"><a href="stage-6.html">← Stage 6</a><a href="index.html#path">Learning path</a><a href="stage-8.html">Stage 8 →</a></div></nav>
-
-<header class="band hero"><div class="wrap">
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#path" aria-current="page">Learning path</a><a href="reference.html">Reference</a></nav>
+<button class="themebtn" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Learning path"><h2>Learning path</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7" aria-current="page"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Course home</a><a href="reference.html">Reference chapters</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#path">Learning path</a><span>/</span><span>Stage 7</span></nav>
+<details class="mobile-stages"><summary>All 10 stages</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7" aria-current="page"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol></details>
+<header class="stage-hero">
 <span class="stagenum">Stage 7 of 10</span>
 <h1>Local admin, UAC and LAPS</h1>
 <p class="lede">You experience the "type <code>.\administrator</code> at the UAC prompt" situation yourself, see exactly what it does, understand why one shared password is dangerous, and replace it with Windows LAPS: a unique, rotating password per PC that helpdesk reads from AD.</p>
@@ -20,11 +38,10 @@
 <div><b>Machines</b>DC01, LAB-PC01 (in OU=Lab-PCs)</div>
 </div>
 <div class="ready"><b>Ready when</b> <code>Get-LapsADPassword LAB-PC01 -AsPlainText</code> returns a password, you use it to elevate as Alex, the password changes on its own after the grace period, and a helpdesk account can read it while Alex can't.</div>
-</div></header>
+</header>
+<article class="doc">
 
-<main class="band"><div class="wrap">
-
-<h2>1. Two account databases on one PC</h2>
+<h2 id="1-two-account-databases-on-one-pc">1. Two account databases on one PC</h2>
 <p>A domain-joined PC still has its own small account database, the <b>SAM</b>. So an account name can mean two different things:</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th></th><th>Local account</th><th>Domain account</th></tr></thead>
@@ -55,7 +72,7 @@ User        LAB-PC01\localadmin       Local
 Group       CONTOSO\Domain Admins     ActiveDirectory</pre></div>
 <p>The built-in <b>Administrator</b> (its SID always ends in <b>-500</b>) is disabled by default on Windows 11. <b>CONTOSO\Domain Admins</b> was added when the PC joined the domain.</p>
 
-<h2>2. Experience over-the-shoulder elevation</h2>
+<h2 id="2-experience-over-the-shoulder-elevation">2. Experience over-the-shoulder elevation</h2>
 <p>For this exercise, enable the built-in Administrator with a temporary password. LAPS will take over this password in section 4.</p>
 <div class="cb"><span class="on">LAB-PC01 (as .\localadmin, admin) · enable built-in Administrator</span><pre>Enable-LocalUser -Name Administrator
 Set-LocalUser -Name Administrator -Password (Read-Host -AsSecureString "Temporary password")</pre></div>
@@ -84,7 +101,7 @@ Get-PSDrive S    S: \\DC02\Exams               Cannot find drive 'S'</pre></div>
 </ul>
 </div>
 
-<h2>3. Why one shared password is dangerous</h2>
+<h2 id="3-why-one-shared-password-is-dangerous">3. Why one shared password is dangerous</h2>
 <p>Many organisations image every PC with the same local Administrator password. Then:</p>
 <ol>
 <li>An attacker (or a curious student) gets admin on <b>one</b> PC.</li>
@@ -94,7 +111,7 @@ Get-PSDrive S    S: \\DC02\Exams               Cannot find drive 'S'</pre></div>
 </ol>
 <p>This lateral movement path appears in a large share of real breaches. The cure is that <b>no two PCs share a local admin password</b>. Doing that by hand for hundreds of lab PCs is impossible, which is what LAPS is for.</p>
 
-<h2>4. Set up Windows LAPS</h2>
+<h2 id="4-set-up-windows-laps">4. Set up Windows LAPS</h2>
 <p>Windows LAPS is built into Windows 11 and Windows Server 2019 and later. Each PC generates a random password for its managed local account, writes it into <b>its own computer object</b> in AD, and changes it on a schedule. Only people you allow can read it.</p>
 
 <h3>Step 1: prepare AD</h3>
@@ -165,7 +182,7 @@ DecryptionStatus    : NotApplicable</pre></div>
 <div class="cb"><span class="on">DC01 · expire it now; the PC changes it at its next policy cycle</span><pre>Set-LapsADPasswordExpirationTime -Identity "LAB-PC01"</pre></div>
 <div class="cb"><span class="on">LAB-PC01 (admin) · or change it immediately from the PC</span><pre>Reset-LapsPassword</pre></div>
 
-<h2>5. Alternative: a named helpdesk admin group</h2>
+<h2 id="5-alternative-a-named-helpdesk-admin-group">5. Alternative: a named helpdesk admin group</h2>
 <p>A shared <code>.\Administrator</code> can't tell you <b>who</b> elevated. Many organisations also give helpdesk their own admin accounts that work only on workstations.</p>
 <div class="cb"><span class="on">DC01 · workstation admin group and an admin account for Sam</span><pre>New-ADGroup -Name "GG-Workstation-Admins" -GroupScope Global -GroupCategory Security -Path "OU=Groups,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
 New-ADUser -Name "adm-ws-sam" -SamAccountName "adm-ws-sam" -UserPrincipalName "adm-ws-sam@contoso.edu" `
@@ -177,13 +194,13 @@ New-GPO -Name "Workstation Local Admins" | New-GPLink -Target "OU=Computers,OU=C
 <p>The group is now listed. At a UAC prompt, Sam types <code>CONTOSO\adm-ws-sam</code>. The PC's Security log records that account, so you know who it was.</p>
 <div class="note warn"><p>Keep <code>adm-ws-</code> accounts out of Domain Admins. If a PC they used is compromised, the attacker gets workstation admin, not the domain.</p></div>
 
-<h2>6. Optional: no elevation at all on student labs</h2>
+<h2 id="6-optional-no-elevation-at-all-on-student-labs">6. Optional: no elevation at all on student labs</h2>
 <p>On lab PCs, students should never even see a credential prompt.</p>
 <div class="cb"><span class="on">DC01 · automatically deny elevation requests for standard users on Lab-PCs</span><pre>Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System" `
   -ValueName "ConsentPromptBehaviorUser" -Type DWord -Value 0</pre></div>
 <p>Value <code>0</code> = automatically deny, <code>3</code> = prompt for credentials (default). In the GUI it's <i>Security Options → User Account Control: Behavior of the elevation prompt for standard users</i>. The trade-off: helpdesk can't elevate over the shoulder on these PCs either; they sign in with their admin account or use deployment tools.</p>
 
-<h2>7. The long-term answer</h2>
+<h2 id="7-the-long-term-answer">7. The long-term answer</h2>
 <p>Typing passwords for every install doesn't scale to hundreds of PCs. Software should arrive without anyone elevating:</p>
 <ul>
 <li><b>GPO Software Installation:</b> assign an MSI to an OU; it installs at boot.</li>
@@ -192,7 +209,7 @@ New-GPO -Name "Workstation Local Admins" | New-GPLink -Target "OU=Computers,OU=C
 <li><b>Endpoint Privilege Management</b>: lets a user elevate one approved app without a password.</li>
 </ul>
 
-<h2>Troubleshooting</h2>
+<h2 id="troubleshooting">Troubleshooting</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
 <tbody>
@@ -203,7 +220,7 @@ New-GPO -Name "Workstation Local Admins" | New-GPLink -Target "OU=Computers,OU=C
 <tr><td data-l="Problem">App installed but Alex can't see it</td><td data-l="Fix">It was a per-user install into the Administrator profile. Use the machine-wide installer.</td></tr>
 </tbody></table></div>
 
-<h2>Self-check</h2>
+<h2 id="self-check">Self-check</h2>
 <details class="q"><summary>What's the difference between .\Administrator and Administrator on a domain PC?</summary><div><code>.\Administrator</code> is the local account in the PC's SAM. A bare <code>Administrator</code> is usually resolved as the domain account CONTOSO\Administrator.</div></details>
 <details class="q"><summary>Why can't the elevated installer see S:?</summary><div>It runs as a different user in a different logon session; S: belongs to Alex's session.</div></details>
 <details class="q"><summary>What makes pass-the-hash spread across PCs?</summary><div>Every PC having the same local admin password, so the same hash works everywhere.</div></details>
@@ -211,9 +228,16 @@ New-GPO -Name "Workstation Local Admins" | New-GPLink -Target "OU=Computers,OU=C
 <details class="q"><summary>What do post-authentication actions do?</summary><div>After the managed account is used, LAPS waits the grace period, then resets the password (and signs the account out), so a seen password stops working.</div></details>
 <details class="q"><summary>Why might you prefer CONTOSO\adm-ws-sam over .\Administrator?</summary><div>It's personal and auditable, and can be removed when Sam leaves, without touching any PC.</div></details>
 
-</div></main>
-
-<nav class="band"><div class="wrap pager"><a href="stage-6.html"><small>Previous · Stage 6</small><b>← Clients and Group Policy</b></a><a class="next" href="stage-8.html"><small>Next · Stage 8</small><b>Secure, back up, operate →</b></a></div></nav>
-<script src="tut.js"></script>
+</article>
+<div class="complete"><p>Passed the "Ready when" check?</p><button class="btn" id="mark-done" data-n="7" type="button" aria-pressed="false">Mark stage 7 complete</button></div>
+<nav class="pager" aria-label="Previous and next stage"><a href="stage-6.html"><small>Previous · Stage 6</small><b>← Clients and Group Policy</b></a><a class="next" href="stage-8.html"><small>Next · Stage 8</small><b>Secure, back up, operate →</b></a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University and every name, domain, IP address and phone number in this course are fictional. Not affiliated with or endorsed by Microsoft. Commands target Windows Server 2025, Windows 11 and Microsoft Entra.</p>
+<p>Made by <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

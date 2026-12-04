@@ -3,14 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stage 5 Directory Objects</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tut.css">
+<title>Stage 5: Directory objects · AD Hybrid Lab</title>
+<meta name="description" content="Now you fill the directory: an OU structure designed around how the university is managed, UPN suffixes that match the email domains, groups that follow the AGDLP model, and staff and student accounts created one at a time and in bulk.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stage 5: Directory objects · AD Hybrid Lab">
+<meta property="og:description" content="Now you fill the directory: an OU structure designed around how the university is managed, UPN suffixes that match the email domains, groups that follow the AGDLP model, and staff and student accounts created one at a time and in bulk.">
+<meta name="theme-color" content="#0f1419">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-<nav class="band crumb"><div class="wrap"><a href="stage-4.html">← Stage 4</a><a href="index.html#path">Learning path</a><a href="stage-6.html">Stage 6 →</a></div></nav>
-
-<header class="band hero"><div class="wrap">
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#path" aria-current="page">Learning path</a><a href="reference.html">Reference</a></nav>
+<button class="themebtn" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Learning path"><h2>Learning path</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5" aria-current="page"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Course home</a><a href="reference.html">Reference chapters</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#path">Learning path</a><span>/</span><span>Stage 5</span></nav>
+<details class="mobile-stages"><summary>All 10 stages</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5" aria-current="page"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol></details>
+<header class="stage-hero">
 <span class="stagenum">Stage 5 of 10</span>
 <h1>Directory objects</h1>
 <p class="lede">Now you fill the directory: an OU structure designed around how the university is managed, UPN suffixes that match the email domains, groups that follow the AGDLP model, and staff and student accounts created one at a time and in bulk.</p>
@@ -20,11 +38,10 @@
 <div><b>Run on</b>DC01 unless noted, as CONTOSO\Administrator</div>
 </div>
 <div class="ready"><b>Ready when</b> staff are in <code>OU=Staff</code> with <code>name@contoso.edu</code>, students in <code>OU=Students</code> with <code>studentno@students.contoso.edu</code>, both with matching <code>mail</code> and <code>proxyAddresses</code>, and the helpdesk group can reset student passwords.</div>
-</div></header>
+</header>
+<article class="doc">
 
-<main class="band"><div class="wrap">
-
-<h2>1. Reading distinguished names</h2>
+<h2 id="1-reading-distinguished-names">1. Reading distinguished names</h2>
 <p>Every object in AD has a <b>distinguished name (DN)</b>: its full path, written from the object up to the domain.</p>
 <div class="out"><span class="on">Anatomy</span><pre>CN=Alex Morgan,OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu
 │             │        │        │          └──────────── the domain ad.contoso.edu
@@ -34,7 +51,7 @@
 └ the object's own name (CN = common name)</pre></div>
 <p>Read it right to left to walk down the tree. Most cmdlets take a DN in <code>-Path</code> or <code>-SearchBase</code>, so you'll type these constantly. A typo gives "Directory object not found".</p>
 
-<h2>2. Design and create the OUs</h2>
+<h2 id="2-design-and-create-the-ous">2. Design and create the OUs</h2>
 <div class="why"><p>Build OUs around <b>two questions</b>: which Group Policy should apply here, and who should be allowed to manage these objects? Not around the org chart. Faculties change names; "student lab PCs get this policy, helpdesk manages students" stays true for years.</p></div>
 <div class="tree">ad.contoso.edu
 └── CONTOSO
@@ -69,7 +86,7 @@ redirusr "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
 Set-ADOrganizationalUnit -Identity $dn -ProtectedFromAccidentalDeletion $false
 Remove-ADOrganizationalUnit -Identity $dn -Recursive -Confirm:$false</pre></div>
 
-<h2>3. UPN suffixes</h2>
+<h2 id="3-upn-suffixes">3. UPN suffixes</h2>
 <p>A user's account has several "names". Knowing which is which matters a lot in stage 9.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Attribute</th><th>Example</th><th>Used for</th></tr></thead>
@@ -87,7 +104,7 @@ Remove-ADOrganizationalUnit -Identity $dn -Recursive -Confirm:$false</pre></div>
 (Get-ADForest).UPNSuffixes</pre></div>
 <p>In <code>dsa.msc</code>, a user's <i>Account</i> tab now offers both suffixes in the drop-down. GUI alternative: <code>domain.msc</code> → right-click the root → Properties.</p>
 
-<h2>4. Groups</h2>
+<h2 id="4-groups">4. Groups</h2>
 <h3>Types and scopes</h3>
 <p><b>Security</b> groups can be given permissions. <b>Distribution</b> groups are only for email lists. Scope controls who can be a member and where the group can be used:</p>
 <div class="scroll"><table class="stack">
@@ -132,7 +149,7 @@ dsacls $ou /I:S /G "CONTOSO\GG-Helpdesk:RPWP;pwdLastSet;user"
 dsacls $ou /I:S /G "CONTOSO\GG-Helpdesk:RPWP;lockoutTime;user"</pre></div>
 <p><code>lockoutTime</code> lets them unlock accounts too. To see who has rights on an OU: <i>Properties → Security → Advanced</i> (turn on <i>View → Advanced Features</i> first).</p>
 
-<h2>5. Create users</h2>
+<h2 id="5-create-users">5. Create users</h2>
 <h3>One staff member</h3>
 <div class="cb"><span class="on">DC01 · single staff user</span><pre>New-ADUser -Name "Alex Morgan" -GivenName "Alex" -Surname "Morgan" -DisplayName "Alex Morgan" `
   -SamAccountName "alex.morgan" -UserPrincipalName "alex.morgan@contoso.edu" `
@@ -224,7 +241,7 @@ Søren Nielsen  soren.nielsen   soren.nielsen@contoso.edu
 Zoë Martin     zoe.martin2     zoe.martin2@contoso.edu</pre></div>
 <div class="why"><p>Unicode normalisation form D splits a letter like <code>é</code> into <code>e</code> plus a separate accent mark, and the filter drops the marks. A few letters (<code>ø</code>, <code>ł</code>, <code>ß</code>, the dotless <code>ı</code>) don't split that way, so they're mapped by hand first. <code>-creplace</code> is case-sensitive, so <code>ø</code> and <code>Ø</code> map separately.</p></div>
 
-<h2>6. Explore what you built</h2>
+<h2 id="6-explore-what-you-built">6. Explore what you built</h2>
 <div class="cb"><span class="on">DC01 · everyone with their naming attributes</span><pre>Get-ADUser -Filter * -SearchBase "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Properties mail, proxyAddresses |
   Select-Object SamAccountName, UserPrincipalName, mail, @{n='proxy';e={$_.proxyAddresses -join ';'}} | Format-Table -AutoSize</pre></div>
 <div class="cb"><span class="on">DC01 · useful queries</span><pre>(Get-ADGroupMember GG-Students).Count
@@ -240,10 +257,10 @@ Get-ADUser 2021001001 | Move-ADObject -TargetPath "OU=Disabled,OU=Users,OU=CONTO
 Search-ADAccount -AccountDisabled -UsersOnly | Select-Object Name, DistinguishedName</pre></div>
 <p>In stage 9 this OU is excluded from sync, so moving someone here removes their Microsoft 365 account. Move the student back and enable them if you want them for later tests.</p>
 
-<h2>7. Checkpoint</h2>
+<h2 id="7-checkpoint">7. Checkpoint</h2>
 <div class="cb"><span class="on">HOST</span><pre>Checkpoint-VM -Name DC01, DC02 -SnapshotName "OUs, groups and users"</pre></div>
 
-<h2>Troubleshooting</h2>
+<h2 id="troubleshooting">Troubleshooting</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Error</th><th>Cause and fix</th></tr></thead>
 <tbody>
@@ -255,7 +272,7 @@ Search-ADAccount -AccountDisabled -UsersOnly | Select-Object Name, Distinguished
 <tr><td data-l="Error">sAMAccountName rejected</td><td data-l="Fix">Over 20 characters or contains <code>" / \ [ ] : ; | = , + * ? &lt; &gt;</code>.</td></tr>
 </tbody></table></div>
 
-<h2>Self-check</h2>
+<h2 id="self-check">Self-check</h2>
 <details class="q"><summary>Why can't you link a GPO to the built-in Users container?</summary><div>It's a container (CN=Users), not an OU. GPOs link only to sites, domains and OUs.</div></details>
 <details class="q"><summary>Which attribute becomes the Microsoft 365 sign-in name?</summary><div><code>userPrincipalName</code>.</div></details>
 <details class="q"><summary>What does capital "SMTP:" mean in proxyAddresses?</summary><div>That address is the primary (reply-to) address. Lowercase <code>smtp:</code> entries are aliases.</div></details>
@@ -263,9 +280,16 @@ Search-ADAccount -AccountDisabled -UsersOnly | Select-Object Name, Distinguished
 <details class="q"><summary>A student is in GG-Students only. Can they open \\DC02\Exams?</summary><div>No. Share permissions allow only Domain Admins and DL-Share-Exams-RW, and the most restrictive of share and NTFS wins.</div></details>
 <details class="q"><summary>Why delegate instead of making helpdesk Domain Admins?</summary><div>Least privilege: they get exactly "reset passwords on Students", nothing that could damage the domain.</div></details>
 
-</div></main>
-
-<nav class="band"><div class="wrap pager"><a href="stage-4.html"><small>Previous · Stage 4</small><b>← Redundancy</b></a><a class="next" href="stage-6.html"><small>Next · Stage 6</small><b>Clients and Group Policy →</b></a></div></nav>
-<script src="tut.js"></script>
+</article>
+<div class="complete"><p>Passed the "Ready when" check?</p><button class="btn" id="mark-done" data-n="5" type="button" aria-pressed="false">Mark stage 5 complete</button></div>
+<nav class="pager" aria-label="Previous and next stage"><a href="stage-4.html"><small>Previous · Stage 4</small><b>← Redundancy</b></a><a class="next" href="stage-6.html"><small>Next · Stage 6</small><b>Clients and Group Policy →</b></a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University and every name, domain, IP address and phone number in this course are fictional. Not affiliated with or endorsed by Microsoft. Commands target Windows Server 2025, Windows 11 and Microsoft Entra.</p>
+<p>Made by <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

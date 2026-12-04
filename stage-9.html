@@ -3,14 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stage 9 Microsoft 365 Hybrid</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tut.css">
+<title>Stage 9: Microsoft 365 hybrid · AD Hybrid Lab</title>
+<meta name="description" content="Your lab AD meets the cloud. You create a test tenant, verify a domain, prepare users, build the sync server, install Entra Connect Sync, license users through groups, and sign in to Outlook on the web with an AD password.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stage 9: Microsoft 365 hybrid · AD Hybrid Lab">
+<meta property="og:description" content="Your lab AD meets the cloud. You create a test tenant, verify a domain, prepare users, build the sync server, install Entra Connect Sync, license users through groups, and sign in to Outlook on the web with an AD password.">
+<meta name="theme-color" content="#0f1419">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-<nav class="band crumb"><div class="wrap"><a href="stage-8.html">← Stage 8</a><a href="index.html#path">Learning path</a><a href="stage-10.html">Stage 10 →</a></div></nav>
-
-<header class="band hero"><div class="wrap">
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#path" aria-current="page">Learning path</a><a href="reference.html">Reference</a></nav>
+<button class="themebtn" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Learning path"><h2>Learning path</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9" aria-current="page"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Course home</a><a href="reference.html">Reference chapters</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#path">Learning path</a><span>/</span><span>Stage 9</span></nav>
+<details class="mobile-stages"><summary>All 10 stages</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9" aria-current="page"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol></details>
+<header class="stage-hero">
 <span class="stagenum">Stage 9 of 10</span>
 <h1>Microsoft 365 hybrid</h1>
 <p class="lede">Your lab AD meets the cloud. You create a test tenant, verify a domain, prepare users, build the sync server, install Entra Connect Sync, license users through groups, and sign in to Outlook on the web with an AD password.</p>
@@ -20,11 +38,10 @@
 <div><b>You need</b>A Microsoft 365 trial tenant and a cheap domain you own</div>
 </div>
 <div class="ready"><b>Ready when</b> Alex signs in to <code>outlook.office.com</code> with his AD password, a password changed in AD works in the cloud within minutes, and moving a student to <code>OU=Disabled</code> removes them from Microsoft 365.</div>
-</div></header>
+</header>
+<article class="doc">
 
-<main class="band"><div class="wrap">
-
-<h2>0. Before you start</h2>
+<h2 id="0-before-you-start">0. Before you start</h2>
 <div class="note warn"><p><b>Never connect the lab to your organisation's real tenant or domains.</b> A domain can be verified in only one tenant. If your organisation's domain is already in its production tenant, you can't add it to yours, and you must not try.</p></div>
 <p>So in this stage:</p>
 <ul>
@@ -34,7 +51,7 @@
 </ul>
 <p>Section 11 shows how each step maps back to the real university setup.</p>
 
-<h2>1. Create the trial tenant</h2>
+<h2 id="1-create-the-trial-tenant">1. Create the trial tenant</h2>
 <p>Sign up for a <b>Microsoft 365 Business Premium</b> free trial yourself (search for it on Microsoft's site). It includes 25 licences for a month with Exchange Online, Office apps, <b>Entra ID P1</b> (needed for password writeback and Conditional Access in stage 10) and Intune.</p>
 <ul>
 <li>You'll choose a tenant name and get an admin account like <code>admin@yourlabtenant.onmicrosoft.com</code>. This <b>cloud-only Global Administrator</b> is your break-glass account: it works even when sync or AD is broken. Never sync over it.</li>
@@ -42,7 +59,7 @@
 <li>Keep the number of lab users small (under 25) so the licences go round.</li>
 </ul>
 
-<h2>2. Add and verify your domain</h2>
+<h2 id="2-add-and-verify-your-domain">2. Add and verify your domain</h2>
 <ol>
 <li>Microsoft 365 admin center → <b>Settings → Domains → Add domain</b> → <code>yourlab.com</code>.</li>
 <li>Choose verification by <b>TXT record</b>. At your registrar's DNS page, add the TXT record shown (<code>MS=ms12345678</code>). Click <b>Verify</b> (DNS can take minutes to an hour).</li>
@@ -51,7 +68,7 @@
 </ol>
 <div class="cb"><span class="on">YOUR PC · check DNS from outside</span><pre>Resolve-DnsName yourlab.com -Type TXT</pre></div>
 
-<h2>3. Prepare AD</h2>
+<h2 id="3-prepare-ad">3. Prepare AD</h2>
 <h3>UPN suffixes and addresses for the lab domains</h3>
 <div class="cb"><span class="on">DC01 · add the lab suffixes</span><pre>Get-ADForest | Set-ADForest -UPNSuffixes @{Add="yourlab.com","students.yourlab.com"}
 (Get-ADForest).UPNSuffixes</pre></div>
@@ -77,7 +94,7 @@ Set-ADUser alex.morgan -ChangePasswordAtLogon $false</pre></div>
 <h3>Check data quality with IdFix</h3>
 <p>Microsoft's free <b>IdFix</b> tool (published on Microsoft's GitHub) scans AD for things the cloud rejects: duplicate addresses, invalid characters, bad UPN formats. Run it on DC01, click <b>Query</b>, and fix anything it reports in the Staff and Students OUs. In a 30,000-student directory this step saves days.</p>
 
-<h2>4. Build SYNC01</h2>
+<h2 id="4-build-sync01">4. Build SYNC01</h2>
 <div class="note"><p>The sync server holds credentials that can change every synced user. Treat it as <b>Tier 0</b>, like a DC: patch it, keep admins few, install nothing else.</p></div>
 <div class="cb"><span class="on">SYNC01 · IP, DNS, name (Windows Server 2025 already installed in stage 2)</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.20 -PrefixLength 24 -DefaultGateway 10.10.10.1
 Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10, 10.10.10.11
@@ -87,7 +104,7 @@ Rename-Computer -NewName SYNC01 -Restart</pre></div>
   -Credential (Get-Credential "CONTOSO\Administrator") -Restart</pre></div>
 <p>Sign in as <code>CONTOSO\Administrator</code> (an Enterprise Admin, which the wizard needs) and install Windows updates.</p>
 
-<h2>5. Install Entra Connect Sync</h2>
+<h2 id="5-install-entra-connect-sync">5. Install Entra Connect Sync</h2>
 <p>On SYNC01, open Edge and sign in to the <b>Microsoft Entra admin center</b> (entra.microsoft.com) with your tenant admin. Go to <i>Identity → Hybrid management → Microsoft Entra Connect → Connect Sync</i> and download the installer. Run it and follow these screens:</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Screen</th><th>Choose</th><th>Why</th></tr></thead>
@@ -106,7 +123,7 @@ Rename-Computer -NewName SYNC01 -Restart</pre></div>
 <tr><td data-l="Screen">Ready to configure</td><td data-l="Choose">Tick <b>Start the synchronization process</b> → Install</td><td data-l="Why">Runs the first full sync immediately</td></tr>
 </tbody></table></div>
 
-<h2>6. Verify the sync</h2>
+<h2 id="6-verify-the-sync">6. Verify the sync</h2>
 <div class="cb"><span class="on">SYNC01 · scheduler and a manual delta sync</span><pre>Get-ADSyncScheduler | Select-Object SyncCycleEnabled, CurrentlyEffectiveSyncCycleInterval, NextSyncCycleStartTimeInUTC
 Start-ADSyncSyncCycle -PolicyType Delta</pre></div>
 <div class="out"><span class="on">Expected</span><pre>SyncCycleEnabled CurrentlyEffectiveSyncCycleInterval NextSyncCycleStartTimeInUTC
@@ -129,7 +146,7 @@ Connect-MgGraph -Scopes "User.Read.All"
 Get-MgUser -All -Property DisplayName, UserPrincipalName, OnPremisesSyncEnabled |
   Where-Object OnPremisesSyncEnabled | Format-Table DisplayName, UserPrincipalName</pre></div>
 
-<h2>7. License users through groups</h2>
+<h2 id="7-license-users-through-groups">7. License users through groups</h2>
 <ol>
 <li>Entra admin center → <b>Groups → All groups → M365-Staff → Licenses → + Assignments</b>.</li>
 <li>Select <b>Microsoft 365 Business Premium</b> → Save. Repeat for <b>M365-Students</b>.</li>
@@ -138,7 +155,7 @@ Get-MgUser -All -Property DisplayName, UserPrincipalName, OnPremisesSyncEnabled 
 <div class="why"><p>From now on, adding someone to the <b>AD</b> group M365-Students licenses them in the cloud at the next sync. Nobody touches the portal per user. Licensing errors (not enough licences, missing usage location) show on the group's Licenses page.</p></div>
 <p>Within about 30 minutes, mailboxes appear in the <b>Exchange admin center → Mailboxes</b>. OneDrive and Teams are created on first use.</p>
 
-<h2>8. Mail DNS records</h2>
+<h2 id="8-mail-dns-records">8. Mail DNS records</h2>
 <p>Add the records the admin center listed in section 2 at your registrar, for <b>both</b> domains:</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Type</th><th>Name</th><th>Value (example)</th></tr></thead>
@@ -153,7 +170,7 @@ Get-MgUser -All -Property DisplayName, UserPrincipalName, OnPremisesSyncEnabled 
 Resolve-DnsName autodiscover.yourlab.com
 Resolve-DnsName yourlab.com -Type TXT</pre></div>
 
-<h2>9. Test sign-in and passwords</h2>
+<h2 id="9-test-sign-in-and-passwords">9. Test sign-in and passwords</h2>
 <ol>
 <li>On your PC, open a private browser window → <code>outlook.office.com</code> → <code>alex.morgan@yourlab.com</code> and his <b>AD password</b>.</li>
 <li>Security defaults asks Alex to set up Authenticator. Do it (stage 10 covers MFA properly).</li>
@@ -178,7 +195,7 @@ Resolve-DnsName yourlab.com -Type TXT</pre></div>
 </ul>
 <p>Sign in to LAB-PC01 as Alex, open Edge → <code>office.com</code> → enter his address: he's signed in without a password prompt. Stage 10's <b>hybrid join</b> gives an even better SSO.</p>
 
-<h2>10. The account lifecycle</h2>
+<h2 id="10-the-account-lifecycle">10. The account lifecycle</h2>
 <div class="cb"><span class="on">DC01 · a student graduates</span><pre>Get-ADUser 2021001003 | Move-ADObject -TargetPath "OU=Disabled,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
 <div class="cb"><span class="on">SYNC01 · sync now instead of waiting</span><pre>Start-ADSyncSyncCycle -PolicyType Delta</pre></div>
 <p>The user leaves scope, so the cloud user is <b>deleted</b>: it appears under <i>Users → Deleted users</i> for 30 days with its mailbox. Move them back and sync again within 30 days and they're restored with their data.</p>
@@ -192,7 +209,7 @@ Resolve-DnsName yourlab.com -Type TXT</pre></div>
 </tbody></table></div>
 <div class="note"><p>Entra Connect refuses to export more than <b>500 deletions</b> in one run by default (accidental-delete protection). If someone unticks an OU with 10,000 students, sync stops instead of deleting them all.</p></div>
 
-<h2>11. Mapping the lab to production</h2>
+<h2 id="11-mapping-the-lab-to-production">11. Mapping the lab to production</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Lab</th><th>Production</th></tr></thead>
 <tbody>
@@ -203,7 +220,7 @@ Resolve-DnsName yourlab.com -Type TXT</pre></div>
 <tr><td data-l="Lab">MX change is instant</td><td data-l="Production">Mail cut-over is planned, announced and done out of hours. If on-prem Exchange exists, it's an Exchange Hybrid migration project.</td></tr>
 </tbody></table></div>
 
-<h2>Troubleshooting</h2>
+<h2 id="troubleshooting">Troubleshooting</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
 <tbody>
@@ -214,7 +231,7 @@ Resolve-DnsName yourlab.com -Type TXT</pre></div>
 <tr><td data-l="Problem">Licence not applied</td><td data-l="Fix">Not enough licences left, or no usage location. See the group's Licenses page for per-user errors.</td></tr>
 </tbody></table></div>
 
-<h2>Self-check</h2>
+<h2 id="self-check">Self-check</h2>
 <details class="q"><summary>Why shouldn't you use your organisation's real domain in a lab tenant?</summary><div>A domain can be verified in only one tenant. If production already has it you can't add it, and a lab must never be able to affect real users.</div></details>
 <details class="q"><summary>Why Customize and not Express in the wizard?</summary><div>Express syncs every OU. You need OU filtering to keep Admins, Disabled and service accounts out.</div></details>
 <details class="q"><summary>Why is the sync server Tier 0?</summary><div>It can change every synced identity and holds a credential that reads AD; compromising it is close to compromising the domain.</div></details>
@@ -222,9 +239,16 @@ Resolve-DnsName yourlab.com -Type TXT</pre></div>
 <details class="q"><summary>A student graduates. Disable or move out of scope?</summary><div>Disable blocks sign-in but keeps the licence and mailbox. Moving out of scope deletes the cloud user (restorable for 30 days). It's a policy decision; many universities give a grace period first.</div></details>
 <details class="q"><summary>What stops a mistaken OU filter change from deleting thousands of users?</summary><div>The accidental-delete threshold (500 by default).</div></details>
 
-</div></main>
-
-<nav class="band"><div class="wrap pager"><a href="stage-8.html"><small>Previous · Stage 8</small><b>← Secure, back up, operate</b></a><a class="next" href="stage-10.html"><small>Next · Stage 10</small><b>What comes next →</b></a></div></nav>
-<script src="tut.js"></script>
+</article>
+<div class="complete"><p>Passed the "Ready when" check?</p><button class="btn" id="mark-done" data-n="9" type="button" aria-pressed="false">Mark stage 9 complete</button></div>
+<nav class="pager" aria-label="Previous and next stage"><a href="stage-8.html"><small>Previous · Stage 8</small><b>← Secure, back up, operate</b></a><a class="next" href="stage-10.html"><small>Next · Stage 10</small><b>What comes next →</b></a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University and every name, domain, IP address and phone number in this course are fictional. Not affiliated with or endorsed by Microsoft. Commands target Windows Server 2025, Windows 11 and Microsoft Entra.</p>
+<p>Made by <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

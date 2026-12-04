@@ -3,14 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stage 3 First Domain Controller</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tut.css">
+<title>Stage 3: Your first domain controller · AD Hybrid Lab</title>
+<meta name="description" content="DC01 becomes the first domain controller of a brand-new forest, ad.contoso.edu. Then you check it&#x27;s healthy, set up DNS properly and make it the time source for the whole domain.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stage 3: Your first domain controller · AD Hybrid Lab">
+<meta property="og:description" content="DC01 becomes the first domain controller of a brand-new forest, ad.contoso.edu. Then you check it&#x27;s healthy, set up DNS properly and make it the time source for the whole domain.">
+<meta name="theme-color" content="#0f1419">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-<nav class="band crumb"><div class="wrap"><a href="stage-2.html">← Stage 2</a><a href="index.html#path">Learning path</a><a href="stage-4.html">Stage 4 →</a></div></nav>
-
-<header class="band hero"><div class="wrap">
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#path" aria-current="page">Learning path</a><a href="reference.html">Reference</a></nav>
+<button class="themebtn" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Learning path"><h2>Learning path</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3" aria-current="page"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Course home</a><a href="reference.html">Reference chapters</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#path">Learning path</a><span>/</span><span>Stage 3</span></nav>
+<details class="mobile-stages"><summary>All 10 stages</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3" aria-current="page"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol></details>
+<header class="stage-hero">
 <span class="stagenum">Stage 3 of 10</span>
 <h1>Your first domain controller</h1>
 <p class="lede">DC01 becomes the first domain controller of a brand-new forest, <code>ad.contoso.edu</code>. Then you check it's healthy, set up DNS properly and make it the time source for the whole domain.</p>
@@ -20,11 +38,10 @@
 <div><b>Starts from</b>DC01 prepared in stage 2, with a checkpoint</div>
 </div>
 <div class="ready"><b>Ready when</b> <code>dcdiag /q</code> prints nothing, the <code>_ldap._tcp.dc._msdcs.ad.contoso.edu</code> SRV lookup returns DC01, reverse lookup of 10.10.10.10 returns its name, and <code>w32tm /query /status</code> shows an internet time source.</div>
-</div></header>
+</header>
+<article class="doc">
 
-<main class="band"><div class="wrap">
-
-<h2>1. What "promotion" actually does</h2>
+<h2 id="1-what-promotion-actually-does">1. What "promotion" actually does</h2>
 <p>Promoting a server to a DC is a big change. When you run the command in step 3, Windows:</p>
 <ul>
 <li>Creates the AD database <code>C:\Windows\NTDS\ntds.dit</code> and its transaction logs.</li>
@@ -36,14 +53,14 @@
 <li>Gives DC01 all five FSMO roles and makes it a Global Catalog.</li>
 </ul>
 
-<h2>2. Install the AD DS role</h2>
+<h2 id="2-install-the-ad-ds-role">2. Install the AD DS role</h2>
 <p>This only copies the binaries. Nothing is configured yet.</p>
 <div class="cb"><span class="on">DC01 (admin PowerShell) · install role and tools</span><pre>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools</pre></div>
 <div class="out"><span class="on">Expected</span><pre>Success Restart Needed Exit Code      Feature Result
 ------- -------------- ---------      --------------
 True    No             Success        {Active Directory Domain Services, Group P...</pre></div>
 
-<h2>3. Create the forest</h2>
+<h2 id="3-create-the-forest">3. Create the forest</h2>
 <h3>First, a dry run</h3>
 <p><code>Test-ADDSForestInstallation</code> takes the same parameters and checks everything without changing anything. Professionals always run it first.</p>
 <div class="cb"><span class="on">DC01 · test promotion</span><pre>$dsrm = Read-Host -AsSecureString "DSRM password"
@@ -84,7 +101,7 @@ Test-ADDSForestInstallation `
 <h3>Sign in for the first time</h3>
 <p>At the sign-in screen, choose <i>Other user</i> and type <code>CONTOSO\Administrator</code> with the same password the local Administrator had.</p>
 
-<h2>4. Check that the DC is healthy</h2>
+<h2 id="4-check-that-the-dc-is-healthy">4. Check that the DC is healthy</h2>
 <p>Wait about 5 minutes after the first sign-in so all services settle. Then:</p>
 <div class="cb"><span class="on">DC01 · domain and forest facts</span><pre>Get-ADDomain | Select-Object DNSRoot, NetBIOSName, PDCEmulator, DomainMode
 Get-ADForest | Select-Object Name, ForestMode, SchemaMaster, GlobalCatalogs
@@ -117,7 +134,7 @@ Get-DnsServerResourceRecord -ZoneName "_msdcs.ad.contoso.edu" -RRType Srv | Sele
 <li><code>dssite.msc</code> (Sites and Services): one site called <i>Default-First-Site-Name</i> with DC01 in it. You rename it in stage 4.</li>
 </ul>
 
-<h2>5. Configure DNS properly</h2>
+<h2 id="5-configure-dns-properly">5. Configure DNS properly</h2>
 <h3>Forwarders</h3>
 <p>Your DC answers for <code>ad.contoso.edu</code> itself. For everything else (microsoft.com, windowsupdate…) it should ask a reliable upstream resolver. Those are <b>forwarders</b>. Without them, it uses the slower <b>root hints</b>.</p>
 <div class="cb"><span class="on">DC01 · forwarders</span><pre>Set-DnsServerForwarder -IPAddress 1.1.1.1, 8.8.8.8
@@ -147,7 +164,7 @@ Get-DnsServerScavenging</pre></div>
 <div class="cb"><span class="on">DC01 · check</span><pre>Get-DnsClientServerAddress -InterfaceAlias "Ethernet" -AddressFamily IPv4</pre></div>
 <p>Promotion set this to <code>127.0.0.1</code> (itself). That's correct for a single DC. In stage 4, with two DCs, each will point to its partner first.</p>
 
-<h2>6. Time sync</h2>
+<h2 id="6-time-sync">6. Time sync</h2>
 <p>Kerberos tickets carry timestamps. If a PC's clock is more than <b>5 minutes</b> away from the DC's, logon fails. AD solves this with a hierarchy:</p>
 <div class="tree">Internet NTP (pool.ntp.org)
    └── PDC Emulator (DC01)          ← the only one you configure
@@ -167,10 +184,10 @@ Source: 0.pool.ntp.org
 <div class="cb"><span class="on">DC01 · compare with the internet clock</span><pre>w32tm /stripchart /computer:0.pool.ntp.org /samples:3 /dataonly</pre></div>
 <div class="why"><p>If the PDC Emulator role ever moves to another DC, that DC must get this configuration too, and the old one must be set back to <code>/syncfromflags:domhier</code>.</p></div>
 
-<h2>7. Checkpoint</h2>
+<h2 id="7-checkpoint">7. Checkpoint</h2>
 <div class="cb"><span class="on">HOST · save this healthy state</span><pre>Checkpoint-VM -Name DC01 -SnapshotName "Forest created, DNS and time configured"</pre></div>
 
-<h2>Troubleshooting</h2>
+<h2 id="troubleshooting">Troubleshooting</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
 <tbody>
@@ -182,7 +199,7 @@ Source: 0.pool.ntp.org
 <tr><td data-l="Problem">Time stays on Local CMOS Clock</td><td data-l="Fix">Re-run the <code>w32tm /config</code> line exactly, restart w32time, <code>w32tm /resync /rediscover</code>.</td></tr>
 </tbody></table></div>
 
-<h2>Self-check</h2>
+<h2 id="self-check">Self-check</h2>
 <details class="q"><summary>What happens to DC01's local Administrator during promotion?</summary><div>It becomes the domain Administrator (CONTOSO\Administrator) with the same password. DCs have no usable local SAM accounts.</div></details>
 <details class="q"><summary>What is the DSRM password for?</summary><div>Booting the DC into Directory Services Restore Mode, where AD is offline, to repair or restore it.</div></details>
 <details class="q"><summary>Why are the DNS zones "AD-integrated"?</summary><div>They're stored in the AD database and replicate with it, so every DC running DNS has the same records without separate zone transfers.</div></details>
@@ -190,9 +207,16 @@ Source: 0.pool.ntp.org
 <details class="q"><summary>What does "no output" from <code>dcdiag /q</code> mean?</summary><div>All tests passed. Quiet mode only prints failures.</div></details>
 <details class="q"><summary>What is krbtgt?</summary><div>The account whose key signs all Kerberos tickets in the domain. It's disabled for logon by design and must never be deleted.</div></details>
 
-</div></main>
-
-<nav class="band"><div class="wrap pager"><a href="stage-2.html"><small>Previous · Stage 2</small><b>← Build the lab</b></a><a class="next" href="stage-4.html"><small>Next · Stage 4</small><b>Redundancy →</b></a></div></nav>
-<script src="tut.js"></script>
+</article>
+<div class="complete"><p>Passed the "Ready when" check?</p><button class="btn" id="mark-done" data-n="3" type="button" aria-pressed="false">Mark stage 3 complete</button></div>
+<nav class="pager" aria-label="Previous and next stage"><a href="stage-2.html"><small>Previous · Stage 2</small><b>← Build the lab</b></a><a class="next" href="stage-4.html"><small>Next · Stage 4</small><b>Redundancy →</b></a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University and every name, domain, IP address and phone number in this course are fictional. Not affiliated with or endorsed by Microsoft. Commands target Windows Server 2025, Windows 11 and Microsoft Entra.</p>
+<p>Made by <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

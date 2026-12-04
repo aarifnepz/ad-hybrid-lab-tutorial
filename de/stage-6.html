@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etappe 6: Clients und Gruppenrichtlinien · AD Hybrid Lab</title>
+<meta name="description" content="Die Domäne trifft endlich auf einen echten PC. Du legst Kennwortrichtlinien fest, installierst Windows 11, nimmst den PC in die Domäne auf, meldest dich als Mitarbeiter und als Student an und steuerst mit Gruppenrichtlinien, was auf diesem PC passiert.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Etappe 6: Clients und Gruppenrichtlinien · AD Hybrid Lab">
+<meta property="og:description" content="Die Domäne trifft endlich auf einen echten PC. Du legst Kennwortrichtlinien fest, installierst Windows 11, nimmst den PC in die Domäne auf, meldest dich als Mitarbeiter und als Student an und steuerst mit Gruppenrichtlinien, was auf diesem PC passiert.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-6.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-6.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-6.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-6.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-6.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-6.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-6.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Hauptnavigation"><a href="index.html#path" aria-current="page">Lernpfad</a><a href="reference.html">Referenz</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>DE</span></summary><ul><li><a href="../stage-6.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-6.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-6.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-6.html" hreflang="de" lang="de" aria-current="true">Deutsch</a></li><li><a href="../fr/stage-6.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-6.html" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Zwischen hellem und dunklem Design wechseln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Lernpfad"><h2>Lernpfad</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Grundlagen</span><small>Etwa 1 Woche</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Das Lab aufbauen</span><small>Etwa 1 Tag</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Dein erster Domänencontroller</span><small>2–3 Tage</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundanz</span><small>2–3 Tage</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Verzeichnisobjekte</span><small>3–4 Tage</small></span></a></li><li><a href="stage-6.html" data-stage-link="6" aria-current="page"><span class="n">6</span><span><span class="t">Clients und Gruppenrichtlinien</span><small>3–4 Tage</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Lokaler Admin, UAC und LAPS</span><small>Etwa 2 Tage</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Absichern, sichern, betreiben</span><small>2–3 Tage</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 Wochen</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Wie es weitergeht</span><small>2–4 Wochen</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Kursstartseite</a><a href="reference.html">Referenzkapitel</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Brotkrumennavigation"><a href="index.html">Start</a><span>/</span><a href="index.html#path">Lernpfad</a><span>/</span><span>Etappe 6</span></nav>
+<details class="mobile-stages"><summary>Alle 10 Etappen</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Grundlagen</span><small>Etwa 1 Woche</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Das Lab aufbauen</span><small>Etwa 1 Tag</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Dein erster Domänencontroller</span><small>2–3 Tage</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundanz</span><small>2–3 Tage</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Verzeichnisobjekte</span><small>3–4 Tage</small></span></a></li><li><a href="stage-6.html" data-stage-link="6" aria-current="page"><span class="n">6</span><span><span class="t">Clients und Gruppenrichtlinien</span><small>3–4 Tage</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Lokaler Admin, UAC und LAPS</span><small>Etwa 2 Tage</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Absichern, sichern, betreiben</span><small>2–3 Tage</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 Wochen</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Wie es weitergeht</span><small>2–4 Wochen</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Etappe 6 von 10</span>
+<h1>Clients und Gruppenrichtlinien</h1>
+<p class="lede">Die Domäne trifft endlich auf einen echten PC. Du legst Kennwortrichtlinien fest, installierst Windows 11, nimmst den PC in die Domäne auf, meldest dich als Mitarbeiter und als Student an und steuerst mit Gruppenrichtlinien, was auf diesem PC passiert.</p>
+<div class="facts">
+<div><b>Zeit</b>3–4 Tage</div>
+<div><b>Kursteile</b>Kapitel 1 · Teile 15–17</div>
+<div><b>Computer</b>DC01, DC02, CLIENT01 (Windows 11)</div>
+</div>
+<div class="ready"><b>Geschafft, wenn</b> du dich an LAB-PC01 als Domänenbenutzer anmeldest, der Anmeldehinweis erscheint, Mitarbeitende ein beschreibbares Laufwerk S: bekommen, Studierende abgewiesen werden und <code>gpresult /r</code> jedes erwartete GPO auflistet.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-password-policies">1. Kennwortrichtlinien</h2>
+<h3>So funktioniert es</h3>
+<ul>
+<li>Eine Domäne hat genau <b>eine</b> normale Kennwort- und Kontosperrungsrichtlinie. Sie stammt aus dem GPO, das mit dem <b>Domänenstamm</b> verknüpft ist, normalerweise der <i>Default Domain Policy</i>.</li>
+<li>Kennworteinstellungen in einem GPO, das mit einer OU verknüpft ist, wirken sich <b>nicht</b> auf Domänenkonten aus. Das überrascht jeden einmal.</li>
+<li>Für unterschiedliche Regeln je Gruppe verwendest du <b>Fine-Grained Password Policies</b> (differenzierte Kennwortrichtlinien, PSOs), die für Benutzer oder globale Gruppen gelten.</li>
+</ul>
+<div class="cb"><span class="on">DC01 · die aktuelle Richtlinie anzeigen</span><pre>Get-ADDefaultDomainPasswordPolicy</pre></div>
+<div class="cb"><span class="on">DC01 · Länge, Komplexität, Chronik und Sperrung festlegen</span><pre>Set-ADDefaultDomainPasswordPolicy -Identity "ad.contoso.edu" `
+  -MinPasswordLength 12 -ComplexityEnabled $true -PasswordHistoryCount 12 `
+  -LockoutThreshold 10 -LockoutDuration 00:15:00 -LockoutObservationWindow 00:15:00
+Get-ADDefaultDomainPasswordPolicy</pre></div>
+<div class="why">
+<p><b>Kontosperrungsschwelle 10, 15 Minuten:</b> genug, um das Erraten von Kennwörtern zu stoppen, aber nicht so niedrig, dass sich ein Student, dessen Handy noch ein altes Kennwort nutzt, jede Stunde aussperrt.</p>
+<p><b>Ablauf:</b> Standard sind 42 Tage. Aktuelle Empfehlungen (NIST, Microsoft) setzen auf lange Kennwörter plus MFA und <i>keinen</i> erzwungenen regelmäßigen Wechsel. Wenn du dich gegen einen Ablauf entscheidest, setz <i>Maximum password age = 0</i> (Maximales Kennwortalter) in der Default Domain Policy: <i>Computer Configuration → Policies → Windows Settings → Security Settings → Account Policies → Password Policy</i> (Computerkonfiguration → Richtlinien → Windows-Einstellungen → Sicherheitseinstellungen → Kontorichtlinien → Kennwortrichtlinien).</p>
+</div>
+<h3>Eine strengere Richtlinie für Admins</h3>
+<div class="cb"><span class="on">DC01 · PSO für Domain Admins</span><pre>New-ADFineGrainedPasswordPolicy -Name "PSO-Admins" -Precedence 10 -MinPasswordLength 16 `
+  -ComplexityEnabled $true -LockoutThreshold 5 -LockoutDuration 00:30:00 -LockoutObservationWindow 00:30:00 `
+  -PasswordHistoryCount 24 -MaxPasswordAge 180.00:00:00 -MinPasswordAge 1.00:00:00 -ReversibleEncryptionEnabled $false
+Add-ADFineGrainedPasswordPolicySubject "PSO-Admins" -Subjects "Domain Admins"
+Get-ADUserResultantPasswordPolicy Administrator
+Get-ADUserResultantPasswordPolicy alex.morgan</pre></div>
+<p>Beim Administrator erscheint <b>PSO-Admins</b>. Bei Alex erscheint nichts, für ihn gilt also die Domänenrichtlinie. Gelten mehrere PSOs, gewinnt die niedrigere Rangfolgenummer (Precedence).</p>
+
+<h2 id="2-install-windows-11-on-client01">2. Windows 11 auf CLIENT01 installieren</h2>
+<div class="cb"><span class="on">HOST · CLIENT01 starten und die Konsole öffnen</span><pre>Start-VM CLIENT01
+vmconnect.exe localhost CLIENT01</pre></div>
+<ol>
+<li>Drück eine Taste, um von der DVD zu starten. Installier <b>Windows 11 Enterprise</b> als benutzerdefinierte Installation auf der leeren Festplatte.</li>
+<li>Wenn die Ersteinrichtung (OOBE) nach einem Microsoft- oder Geschäftskonto fragt, wähl <b>Sign-in options → Domain join instead</b> (Anmeldeoptionen → Stattdessen der Domäne beitreten). Das erstellt ein lokales Konto; der Domäne trittst du danach aus Windows heraus bei.</li>
+<li>Nenn das lokale Konto <code>localadmin</code> und gib ihm ein starkes Kennwort. Lehn die optionalen Datenschutzeinstellungen ab.</li>
+</ol>
+<div class="note"><p>In einigen aktuellen Builds ist die Option „Domain join instead“ ausgeblendet. Drück <b>Shift+F10</b> (Umschalt+F10) für eine Eingabeaufforderung und führ <code>start ms-cxh:localonly</code> aus, um zum Bildschirm für lokale Konten zu gelangen.</p></div>
+<div class="cb"><span class="on">CLIENT01 · hat DHCP funktioniert?</span><pre>ipconfig /all</pre></div>
+<div class="out"><span class="on">Erwartet</span><pre>Connection-specific DNS Suffix  . : ad.contoso.edu
+IPv4 Address. . . . . . . . . . . : 10.10.10.100(Preferred)
+Default Gateway . . . . . . . . . : 10.10.10.1
+DHCP Server . . . . . . . . . . . : 10.10.10.10
+DNS Servers . . . . . . . . . . . : 10.10.10.10
+                                    10.10.10.11</pre></div>
+<div class="cb"><span class="on">DC01 · die Lease von der Serverseite aus sehen</span><pre>Get-DhcpServerv4Lease -ScopeId 10.10.10.0</pre></div>
+
+<h2 id="3-join-the-domain">3. Der Domäne beitreten</h2>
+<div class="cb"><span class="on">CLIENT01 (Admin-PowerShell) · prüfen, dann mit neuem Namen in OU=Lab-PCs beitreten</span><pre>Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.contoso.edu
+Add-Computer -DomainName "ad.contoso.edu" -NewName "LAB-PC01" `
+  -OUPath "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -Credential (Get-Credential "CONTOSO\Administrator") -Restart</pre></div>
+<h3>Was der Beitritt bewirkt</h3>
+<ul>
+<li>Er erstellt ein <b>Computerkonto</b> <code>LAB-PC01$</code> in AD. Auch Computer sind Sicherheitsprinzipale, mit einem eigenen Kennwort, das der PC alle 30 Tage automatisch ändert.</li>
+<li>Er richtet mit diesem Kennwort einen <b>sicheren Kanal</b> (Secure Channel) zwischen PC und Domäne ein.</li>
+<li>Er fügt <b>CONTOSO\Domain Admins</b> zur lokalen Gruppe Administrators des PCs hinzu und <b>CONTOSO\Domain Users</b> zu dessen lokaler Gruppe Users.</li>
+</ul>
+<div class="cb"><span class="on">DC01 · das neue Computerobjekt</span><pre>Get-ADComputer LAB-PC01 -Properties OperatingSystem, whenCreated | Select-Object Name, DistinguishedName, OperatingSystem, whenCreated
+Resolve-DnsName lab-pc01.ad.contoso.edu</pre></div>
+<div class="cb"><span class="on">CLIENT01 (Admin, nach dem Neustart) · ist der sichere Kanal in Ordnung?</span><pre>Test-ComputerSecureChannel -Verbose
+nltest /sc_query:ad.contoso.edu</pre></div>
+
+<h2 id="4-sign-in-as-domain-users">4. Als Domänenbenutzer anmelden</h2>
+<p>Wähl auf dem Anmeldebildschirm <b>Other user</b> (Anderer Benutzer) und gib <code>alex.morgan@contoso.edu</code> mit dem Anfangskennwort ein. Windows erzwingt eine Kennwortänderung (du hast in Etappe 5 <code>-ChangePasswordAtLogon</code> gesetzt). Der UPN funktioniert, weil du <code>contoso.edu</code> als UPN-Suffix hinzugefügt hast.</p>
+<div class="cb"><span class="on">CLIENT01 (als Alex) · wer bin ich, und wer hat mich angemeldet?</span><pre>whoami /upn
+whoami /groups | Select-String "CONTOSO"
+$env:LOGONSERVER
+klist</pre></div>
+<div class="why">
+<p><code>whoami /groups</code> zeigt <b>GG-Staff</b> und <b>DL-Share-Exams-RW</b>. Gruppenmitgliedschaften werden <b>bei der Anmeldung</b> in dein Zugriffstoken gepackt. Nimmst du jetzt jemanden in eine Gruppe auf, ändert sich nichts, bis er sich ab- und wieder anmeldet.</p>
+<p><code>klist</code> zeigt deine Kerberos-Tickets: ein <b>krbtgt</b>-Ticket (dein „Ticket-Granting Ticket“ von der Anmeldung) und ein Ticket pro Dienst, den du genutzt hast.</p>
+</div>
+
+<h3>Die AGDLP-Freigabe aus Etappe 5 testen</h3>
+<div class="cb"><span class="on">CLIENT01 (als Alex) · Mitarbeitende dürfen schreiben</span><pre>"hello from alex" | Set-Content \\DC02\Exams\alex-test.txt
+Get-ChildItem \\DC02\Exams</pre></div>
+<p>Melde dich ab. Melde dich als Student an, z. B. <code>2021001002@students.contoso.edu</code>, und versuch:</p>
+<div class="cb"><span class="on">CLIENT01 (als Student) · Studierende werden abgewiesen</span><pre>Get-ChildItem \\DC02\Exams</pre></div>
+<div class="out"><span class="on">Erwartet</span><pre>Get-ChildItem : Access to the path '\\DC02\Exams' is denied.</pre></div>
+<p>Das ist AGDLP in Aktion: Für keine einzelne Person wurden Berechtigungen gesetzt, nur für die DL-Gruppe.</p>
+
+<h2 id="5-group-policy-concepts">5. Konzepte der Gruppenrichtlinie</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Konzept</th><th>Bedeutung</th></tr></thead>
+<tbody>
+<tr><td data-l="Konzept">GPO</td><td data-l="Bedeutung">Ein Bündel von Einstellungen (Gruppenrichtlinienobjekt). In zwei Hälften gespeichert: ein Objekt in AD und ein Ordner in SYSVOL (<code>\\ad.contoso.edu\SYSVOL\ad.contoso.edu\Policies\{GUID}</code>).</td></tr>
+<tr><td data-l="Konzept">Verknüpfung</td><td data-l="Bedeutung">Ein GPO bewirkt nichts, bis es mit einem Standort, der Domäne oder einer OU verknüpft ist. Ein GPO kann an vielen Stellen verknüpft sein.</td></tr>
+<tr><td data-l="Konzept">Computer- vs. Benutzerkonfiguration</td><td data-l="Bedeutung">Computereinstellungen gelten für <b>Computer</b> in der verknüpften OU, beim Start. Benutzereinstellungen gelten für <b>Benutzer</b> in der verknüpften OU, bei der Anmeldung.</td></tr>
+<tr><td data-l="Konzept">Reihenfolge (LSDOU)</td><td data-l="Bedeutung">Lokal → Standort → Domäne → OU → untergeordnete OU. In dieser Reihenfolge angewendet, daher gewinnt bei Konflikten die nächstgelegene.</td></tr>
+<tr><td data-l="Konzept">Vererbung deaktivieren / Erzwungen</td><td data-l="Bedeutung">Eine OU kann GPOs von oben blockieren (Block Inheritance). Ein als Enforced (Erzwungen) markiertes GPO kann nicht blockiert werden und gewinnt gegen tiefer liegende.</td></tr>
+<tr><td data-l="Konzept">Sicherheitsfilterung</td><td data-l="Bedeutung">Standardmäßig gilt ein GPO für Authenticated Users (Authentifizierte Benutzer). Du kannst es auf eine Gruppe eingrenzen.</td></tr>
+<tr><td data-l="Konzept">Loopback</td><td data-l="Bedeutung">Wendet <i>Benutzer</i>einstellungen anhand der OU des <i>Computers</i> an. Für Rechnerraum-PCs und Kiosksysteme.</td></tr>
+<tr><td data-l="Konzept">Richtlinien vs. Einstellungen</td><td data-l="Bedeutung">Richtlinien (Policies) werden erzwungen und rückgängig gemacht, wenn das GPO wegfällt. Einstellungen (Preferences, z. B. Laufwerkszuordnungen, Verknüpfungen) setzen einen Startwert und bleiben, sofern sie nicht angewiesen sind, sich selbst zu entfernen.</td></tr>
+<tr><td data-l="Konzept">Aktualisierung</td><td data-l="Bedeutung">Auf PCs alle 90 Minuten (± bis zu 30), auf DCs alle 5 Minuten. Manche Einstellungen greifen nur beim Start oder bei der Anmeldung.</td></tr>
+</tbody></table></div>
+<p>Öffne <code>gpmc.msc</code> auf DC01 und erweitere die Domäne. Du siehst deinen OU-Baum, die zwei Standard-GPOs und einen Ordner <i>Group Policy Objects</i> (Gruppenrichtlinienobjekte), der alle GPOs enthält.</p>
+
+<h2 id="6-gpo-1-a-logon-notice-on-lab-pcs-computer-setting">6. GPO 1: ein Anmeldehinweis auf Rechnerraum-PCs (Computereinstellung)</h2>
+<div class="cb"><span class="on">DC01 · erstellen, mit Lab-PCs verknüpfen, zwei registrierungsbasierte Richtlinien setzen</span><pre>$ou = "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+New-GPO -Name "Lab-PCs Baseline" | New-GPLink -Target $ou
+$key = "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System"
+Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key $key -ValueName "LegalNoticeCaption" -Type String -Value "Contoso University"
+Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key $key -ValueName "LegalNoticeText"    -Type String -Value "This computer is for authorized use only."</pre></div>
+<p>Öffne das GPO in <code>gpmc.msc</code> (Rechtsklick → Edit, Bearbeiten) und such dieselben Einstellungen in der GUI: <i>Computer Configuration → Policies → Windows Settings → Security Settings → Local Policies → Security Options → Interactive logon: Message title / text</i> (… → Lokale Richtlinien → Sicherheitsoptionen → Interaktive Anmeldung: Nachrichtentitel / Nachrichtentext).</p>
+<div class="cb"><span class="on">CLIENT01 (Admin) · jetzt anwenden und prüfen</span><pre>gpupdate /force
+gpresult /r /scope computer</pre></div>
+<p>Unter <i>Applied Group Policy Objects</i> sollte <b>Lab-PCs Baseline</b> stehen. Starte neu: Der Hinweis erscheint vor dem Anmeldebildschirm.</p>
+
+<h2 id="7-gpo-2-s-drive-for-staff-user-preference">7. GPO 2: Laufwerk S: für Mitarbeitende (Benutzereinstellung)</h2>
+<p>Laufwerkszuordnungen sind eine <b>Einstellung</b> (Preference) und werden in der GUI angelegt:</p>
+<ol>
+<li>Klick in <code>gpmc.msc</code> mit der rechten Maustaste auf <b>CONTOSO → Users → Staff</b> → <i>Create a GPO in this domain, and Link it here</i> (GPO in dieser Domäne erstellen und hier verknüpfen). Nenn es <b>Staff Drive Maps</b>.</li>
+<li>Rechtsklick darauf → <b>Edit</b> (Bearbeiten). Geh zu <i>User Configuration → Preferences → Windows Settings → Drive Maps</i> (Benutzerkonfiguration → Einstellungen → Windows-Einstellungen → Laufwerkszuordnungen).</li>
+<li>Rechtsklick → <i>New → Mapped Drive</i> (Neu → Zugeordnetes Laufwerk). Aktion: <b>Update</b> (Aktualisieren). Ort: <code>\\DC02\Exams</code>. Bezeichnung: <b>Exams</b>. Laufwerksbuchstabe: <b>S:</b>.</li>
+<li>Aktiviere auf der Registerkarte <b>Common</b> (Gemeinsam) <b>Item-level targeting</b> (Zielgruppenadressierung auf Elementebene) → Targeting… → New Item → <b>Security Group</b> (Sicherheitsgruppe) → <code>CONTOSO\GG-Staff</code>. Das ist zusätzliche Sicherheit: Selbst wenn jemand das GPO woanders verknüpft, bekommen nur Mitarbeitende das Laufwerk.</li>
+<li>OK, Editor schließen.</li>
+</ol>
+<p>Melde dich an LAB-PC01 als <code>alex.morgan@contoso.edu</code> an: <b>S: Exams</b> erscheint im Datei-Explorer. Als Student nicht.</p>
+
+<h2 id="8-gpo-3-screen-lock-for-all-users-user-policy">8. GPO 3: Bildschirmsperre für alle Benutzer (Benutzerrichtlinie)</h2>
+<div class="cb"><span class="on">DC01 · Bildschirm nach 10 Minuten sperren, verknüpft mit OU=Users (Mitarbeitende und Studierende)</span><pre>New-GPO -Name "Users Screen Lock" | New-GPLink -Target "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+$k = "HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop"
+Set-GPRegistryValue -Name "Users Screen Lock" -Key $k -ValueName "ScreenSaveActive"    -Type String -Value "1"
+Set-GPRegistryValue -Name "Users Screen Lock" -Key $k -ValueName "ScreenSaverIsSecure" -Type String -Value "1"
+Set-GPRegistryValue -Name "Users Screen Lock" -Key $k -ValueName "ScreenSaveTimeOut"   -Type String -Value "600"</pre></div>
+<p>Im Editor findest du sie unter <i>User Configuration → Policies → Administrative Templates → Control Panel → Personalization</i> (Benutzerkonfiguration → Richtlinien → Administrative Vorlagen → Systemsteuerung → Anpassung). Beachte, wie die OU Staff das von ihrer übergeordneten OU Users erbt.</p>
+
+<h2 id="9-gpo-4-lock-down-lab-pcs-for-everyone-loopback">9. GPO 4: Rechnerraum-PCs für alle abriegeln (Loopback)</h2>
+<p>Das Problem: Auf Rechnerraum-PCs für Studierende willst du Einschränkungen für <i>jeden</i>, der sich anmeldet, auch für Mitarbeitende. Benutzereinstellungen folgen normalerweise der OU des Benutzers, deshalb nutzt du die <b>Loopbackverarbeitung</b>, damit sie der OU des Computers folgen.</p>
+<div class="cb"><span class="on">DC01 · Loopback (Zusammenführen) + Systemsteuerung sperren, verknüpft mit Lab-PCs</span><pre>$ou = "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+New-GPO -Name "Lab-PCs User Lockdown" | New-GPLink -Target $ou
+# Computer side: enable loopback, mode 1 = Merge (2 = Replace)
+Set-GPRegistryValue -Name "Lab-PCs User Lockdown" -Key "HKLM\Software\Policies\Microsoft\Windows\System" -ValueName "UserPolicyMode" -Type DWord -Value 1
+# User side: no Control Panel / Settings
+Set-GPRegistryValue -Name "Lab-PCs User Lockdown" -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" -ValueName "NoControlPanel" -Type DWord -Value 1</pre></div>
+<p>Starte LAB-PC01 neu, melde dich als beliebiger Benutzer an und versuch, die Einstellungen oder die Systemsteuerung zu öffnen: blockiert. Verschieb LAB-PC01 jetzt nach <code>OU=Staff-PCs</code> (in <code>dsa.msc</code>), starte neu, und die Sperre ist weg. Das ist Loopback. Verschieb ihn danach zurück nach <code>OU=Lab-PCs</code>; Etappe 7 erwartet ihn dort.</p>
+<div class="note"><p><b>Merge</b> (Zusammenführen) = die normalen GPOs des Benutzers + die Benutzereinstellungen der Computer-OU (bei Konflikten gewinnt die des Computers). <b>Replace</b> (Ersetzen) = nur die Benutzereinstellungen der Computer-OU. Rechnerräume für Studierende nutzen oft Replace.</p></div>
+
+<h2 id="10-troubleshoot-group-policy-like-a-pro">10. Gruppenrichtlinien wie ein Profi untersuchen</h2>
+<div class="cb"><span class="on">CLIENT01 · vollständiger HTML-Bericht, was angewendet wurde und warum</span><pre>gpresult /h $env:TEMP\gp.html /f
+Start-Process $env:TEMP\gp.html</pre></div>
+<p>Der Bericht listet angewendete GPOs, <b>verweigerte</b> GPOs mit Grund (z. B. „Empty“, „Security filtering“, „Not linked“) und das GPO, das sich bei jeder Einstellung durchgesetzt hat.</p>
+<ul>
+<li>In der GPMC erstellt <b>Group Policy Results</b> (Gruppenrichtlinienergebnisse, per Rechtsklick) denselben Bericht aus der Ferne. <b>Group Policy Modeling</b> (Gruppenrichtlinienmodellierung) simuliert „Was wäre, wenn sich dieser Benutzer an jenem PC anmeldet?“.</li>
+<li>Das Protokoll <b>Applications and Services Logs → Microsoft → Windows → GroupPolicy → Operational</b> (Anwendungs- und Dienstprotokolle → … → Betriebsbereit) auf dem Client zeigt jeden Verarbeitungsschritt.</li>
+</ul>
+<div class="cb"><span class="on">DC01 · alle GPOs sichern (vor größeren Änderungen)</span><pre>New-Item -ItemType Directory C:\GPOBackup -Force | Out-Null
+Backup-GPO -All -Path C:\GPOBackup
+Get-GPO -All | Select-Object DisplayName, GpoStatus, ModificationTime</pre></div>
+
+<h2 id="11-checkpoint">11. Prüfpunkt</h2>
+<div class="cb"><span class="on">HOST</span><pre>Checkpoint-VM -Name DC01, DC02, CLIENT01 -SnapshotName "Client joined, GPOs working"</pre></div>
+
+<h2 id="troubleshooting">Fehlerbehebung</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problem</th><th>Lösung</th></tr></thead>
+<tbody>
+<tr><td data-l="Problem">Beitritt schlägt fehl: „domain controller could not be contacted“</td><td data-l="Lösung">Der DNS von CLIENT01 sind nicht die DCs. Prüf <code>ipconfig /all</code> und die DHCP-Option 006.</td></tr>
+<tr><td data-l="Problem">GPO fehlt in <code>gpresult</code></td><td data-l="Lösung">Mit der falschen OU verknüpft, das Objekt liegt in einem Container, oder Computer/Benutzer liegt in einer anderen OU, als du denkst. Prüf den DN.</td></tr>
+<tr><td data-l="Problem">GPO wird als „Denied (Empty)“ aufgeführt</td><td data-l="Lösung">Du hast Einstellungen auf der Benutzerseite gesetzt, das GPO aber ohne Loopback mit einer Computer-OU verknüpft (oder umgekehrt).</td></tr>
+<tr><td data-l="Problem">Computereinstellungen ändern sich nicht</td><td data-l="Lösung">Viele brauchen einen Neustart. <code>gpupdate /force</code>, dann neu starten.</td></tr>
+<tr><td data-l="Problem">Neue Gruppenmitgliedschaft wirkt nicht</td><td data-l="Lösung">Ab- und wieder anmelden (bei Gruppenmitgliedschaft eines Computers: neu starten).</td></tr>
+<tr><td data-l="Problem">„The trust relationship between this workstation and the primary domain failed“</td><td data-l="Lösung">Das Computerkennwort ist nicht mehr synchron (oft nach Wiederherstellung eines alten Prüfpunkts). Melde dich mit dem lokalen Konto an und führ <code>Test-ComputerSecureChannel -Repair -Credential CONTOSO\Administrator</code> aus.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Selbsttest</h2>
+<details class="q"><summary>Du verknüpfst ein GPO mit einer Mindestkennwortlänge von 16 Zeichen mit OU=Staff. Gilt es für die Konten der Mitarbeitenden?</summary><div>Nein. Die Kennwortrichtlinie für Domänenkonten kommt nur aus dem GPO am Domänenstamm. Verwende stattdessen ein PSO für eine Gruppe.</div></details>
+<details class="q"><summary>Ein GPO mit Benutzereinstellungen ist mit OU=Lab-PCs verknüpft. Warum passiert nichts?</summary><div>Benutzereinstellungen gelten für Benutzer in der verknüpften OU, und dort liegen nur Computer. Aktiviere Loopback oder verknüpfe es mit der OU der Benutzer.</div></details>
+<details class="q"><summary>Was steckt hinter dem sicheren Kanal des Computerkontos?</summary><div>Eine Vertrauensstellung zwischen PC und Domäne, die auf dem Kennwort des Computerkontos beruht, das der PC automatisch wechselt.</div></details>
+<details class="q"><summary>Warum musste sich Alex abmelden, nachdem er einer Gruppe hinzugefügt wurde?</summary><div>Gruppen-SIDs kommen bei der Anmeldung ins Zugriffstoken.</div></details>
+<details class="q"><summary>Zwei GPOs setzen dieselbe Einstellung: eines mit der Domäne verknüpft, eines mit der OU. Welches gewinnt?</summary><div>Das der OU, weil es später angewendet wird (LSDOU), es sei denn, das der Domäne ist erzwungen (Enforced).</div></details>
+<details class="q"><summary>Welches Tool zeigt, warum ein GPO nicht angewendet wurde?</summary><div><code>gpresult /h</code> oder die Gruppenrichtlinienergebnisse in der GPMC, die verweigerte GPOs mit Grund auflisten.</div></details>
+
+</article>
+<div class="complete"><p>„Geschafft, wenn“-Check bestanden?</p><button class="btn" id="mark-done" data-n="6" type="button" aria-pressed="false">Etappe 6 als abgeschlossen markieren</button></div>
+<p class="reportline">Ist auf dieser Seite etwas falsch, unklar oder veraltet? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BDE%5D%20Stage%206%3A%20&amp;page=de%2Fstage-6.html&amp;language=Deutsch">Problem melden</a></p>
+<nav class="pager" aria-label="Vorherige und nächste Etappe"><a href="stage-5.html"><small>Vorherige · Etappe 5</small><b>← Verzeichnisobjekte</b></a><a class="next" href="stage-7.html"><small>Nächste · Etappe 7</small><b>Lokaler Admin, UAC und LAPS →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Auf dieser Seite"><h2>Auf dieser Seite</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University sowie alle Namen, Domänen, IP-Adressen und Telefonnummern in diesem Kurs sind frei erfunden. Nicht mit Microsoft verbunden und nicht von Microsoft unterstützt. Die Befehle beziehen sich auf Windows Server 2025, Windows 11 und Microsoft Entra.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BDE%5D%20Stage%206%3A%20&amp;page=de%2Fstage-6.html&amp;language=Deutsch">Problem melden</a> · Erstellt von <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aşama 10: Sonraki adımlar · AD Hybrid Lab</title>
+<meta name="description" content="Kimlikler buluta taşındıktan sonra iş, insanların nasıl oturum açtığını ve hangi cihazları kullandığını korumaya kayar: MFA, Koşullu Erişim, hibrit katılımlı cihazlar ve Intune.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aşama 10: Sonraki adımlar · AD Hybrid Lab">
+<meta property="og:description" content="Kimlikler buluta taşındıktan sonra iş, insanların nasıl oturum açtığını ve hangi cihazları kullandığını korumaya kayar: MFA, Koşullu Erişim, hibrit katılımlı cihazlar ve Intune.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-10.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-10.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-10.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-10.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-10.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-10.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-10.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Ana menü"><a href="index.html#path" aria-current="page">Öğrenme yolu</a><a href="reference.html">Referans</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>TR</span></summary><ul><li><a href="../stage-10.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-10.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-10.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-10.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-10.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-10.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Açık ve koyu tema arasında geçiş yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Öğrenme yolu"><h2>Öğrenme yolu</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10" aria-current="page"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Kurs ana sayfası</a><a href="reference.html">Referans bölümleri</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="İçerik haritası"><a href="index.html">Ana sayfa</a><span>/</span><a href="index.html#path">Öğrenme yolu</a><span>/</span><span>Aşama 10</span></nav>
+<details class="mobile-stages"><summary>10 aşamanın tümü</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10" aria-current="page"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Aşama 10 / 10</span>
+<h1>Sonraki adımlar</h1>
+<p class="lede">Kimlikler buluta taşındıktan sonra iş, insanların nasıl oturum açtığını ve hangi cihazları kullandığını korumaya kayar: MFA, Koşullu Erişim, hibrit katılımlı cihazlar ve Intune.</p>
+<div class="facts">
+<div><b>Süre</b>2–4 hafta, kendi hızınızda</div>
+<div><b>Başlangıç noktası</b>9. aşamadaki çalışan hibrit laboratuvar</div>
+<div><b>Lisanslar</b>Entra ID P1 ve Intune (ikisi de Business Premium denemesinde var)</div>
+</div>
+<div class="ready"><b>Hazır olma ölçütü:</b> Alex Authenticator ile oturum açıyor, bir Koşullu Erişim ilkesi MFA gerektiriyor, Microsoft Graph üzerinden yazılan bir telefon numarası Alex'in yöntemlerinde görünüyor, LAB-PC01 <b>AzureAdJoined: YES</b> gösteriyor ve Intune'da yer alıyor.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-mfa-the-methods">1. MFA: yöntemler</h2>
+<p>Tek başına parola yeterli değildir: kimlik avı ve parolaların yeniden kullanılması onu her gün aşar. Çok faktörlü kimlik doğrulama, "sahip olduğunuz bir şey" veya "olduğunuz bir şey" ekler.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Yöntem</th><th>Güç</th><th>Notlar</th></tr></thead>
+<tbody>
+<tr><td data-l="Yöntem">Geçiş anahtarları (passkeys) / FIDO2 güvenlik anahtarları</td><td data-l="Güç">En güçlü, kimlik avına dayanıklı</td><td data-l="Notlar">Microsoft Authenticator'da veya bir donanım anahtarında bulunabilir</td></tr>
+<tr><td data-l="Yöntem">Windows Hello for Business (İş İçin Windows Hello)</td><td data-l="Güç">Kimlik avına dayanıklı</td><td data-l="Notlar">Cihazın TPM'ine bağlı PIN veya yüz/parmak izi</td></tr>
+<tr><td data-l="Yöntem">Microsoft Authenticator (sayı eşleştirmeli anında bildirim)</td><td data-l="Güç">Güçlü</td><td data-l="Notlar">Personel ve öğrenciler için olağan varsayılan</td></tr>
+<tr><td data-l="Yöntem">SMS / sesli arama</td><td data-l="Güç">En zayıf</td><td data-l="Notlar">SIM değiştirme ve araya girme riski; yine de yedek yöntem ve sıfırlama için faydalı</td></tr>
+<tr><td data-l="Yöntem">Temporary Access Pass (Geçici Erişim Geçişi)</td><td data-l="Güç">Süre sınırlı</td><td data-l="Notlar">Diğer yöntemleri kurmak için yardım masasından alınan tek kullanımlık kod</td></tr>
+</tbody></table></div>
+<p>MFA'yı zorunlu kılmanın iki yolu:</p>
+<ul>
+<li><b>Güvenlik varsayılanları:</b> ücretsiz, varsayılan olarak açık, ya hep ya hiç. 9. aşamada Alex'ten Authenticator'ı kurmasını isteyen buydu.</li>
+<li><b>Koşullu Erişim:</b> Entra ID P1 gerektirir. "Herkes için MFA, şunlar hariç…", "eski protokolleri engelle", "yalnızca yönetilen cihazlardan" gibi kurallar. 3. bölümde buna geçeceksiniz.</li>
+</ul>
+<p>Hangi yöntemlere izin verildiği <b>Entra admin center → Protection → Authentication methods → Policies</b> (Koruma → Kimlik doğrulama yöntemleri → İlkeler) altında ayarlanır. Açın ve nelerin etkin olduğuna bakın.</p>
+<div class="check"><p>Alex olarak <code>aka.ms/mysecurityinfo</code> adresini açın: 9. aşamadaki Authenticator yöntemini görürsünüz. Yönetici olarak Entra yönetim merkezinde Alex'i açın → <b>Authentication methods</b> (Kimlik doğrulama yöntemleri): aynı liste, öbür taraftan.</p></div>
+
+<h2 id="2-pre-registering-phone-numbers-with-microsoft-graph">2. Telefon numaralarını Microsoft Graph ile önceden kaydetme</h2>
+<p>İlk kez oturum açan 30.000 öğrenciyi düşünün. Her biri bir şey yapabilmeden önce bir MFA veya parola sıfırlama yöntemi kaydetmek zorundadır ve yardım masası boğulur. Oysa öğrenci bilgi sistemi (ÖBS) her öğrencinin cep telefonu numarasını zaten tutar.</p>
+<p>Bu yüzden numarayı Microsoft Graph üzerinden bir kimlik doğrulama yöntemi olarak <b>önceden kaydedersiniz</b>. Öğrenci oturum açtığında SMS doğrulaması zaten kuruludur ve self servis parola sıfırlama ilk günden çalışır. AD'nin <code>mobile</code> özniteliği bunu <b>yapmaz</b>: Entra Connect onu asla bir kimlik doğrulama yöntemine dönüştürmez.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Graph çağrısı</th><th>Ne zaman</th></tr></thead>
+<tbody>
+<tr><td data-l="Çağrı"><code>GET /users/{id}/authentication/phoneMethods</code></td><td data-l="Ne zaman">Kullanıcının şu anda neye sahip olduğunu okuyun</td></tr>
+<tr><td data-l="Çağrı"><code>POST /users/{id}/authentication/phoneMethods</code></td><td data-l="Ne zaman">Henüz cep telefonu yöntemi yok: bir tane oluşturun</td></tr>
+<tr><td data-l="Çağrı"><code>PATCH …/phoneMethods/3179e48a-750b-4051-897c-87b9720928f7</code></td><td data-l="Ne zaman">Bir cep telefonu numarası var ama farklı: güncelleyin. Bu sabit kimlik her zaman <b>cep telefonu</b> yöntemi anlamına gelir.</td></tr>
+</tbody></table></div>
+<p>Bir eşitleme aracı, ÖBS'den alınan numaralarla her öğrenci için bu GET → POST veya PATCH mantığını çalıştırır. Laboratuvarda elle deneyin:</p>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · laboratuvar kiracınıza karşı Graph PowerShell (örnek numara, SMS gelmez)</span><pre>Install-Module Microsoft.Graph.Identity.SignIns -Scope CurrentUser
+Connect-MgGraph -Scopes "UserAuthenticationMethod.ReadWrite.All"
+$u = "alex.morgan@yourlab.com"
+Get-MgUserAuthenticationPhoneMethod -UserId $u
+New-MgUserAuthenticationPhoneMethod -UserId $u -BodyParameter @{ phoneNumber = "+1 5555550100"; phoneType = "mobile" }
+Get-MgUserAuthenticationPhoneMethod -UserId $u | Select-Object Id, PhoneNumber, PhoneType</pre></div>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · numarayı güncelleyin (PATCH durumu)</span><pre>Update-MgUserAuthenticationPhoneMethod -UserId $u -PhoneAuthenticationMethodId "3179e48a-750b-4051-897c-87b9720928f7" `
+  -BodyParameter @{ phoneNumber = "+1 5555550101"; phoneType = "mobile" }</pre></div>
+<div class="why">
+<p>Numara biçimi <code>+&lt;country code&gt; &lt;number&gt;</code> şeklindedir (ülke kodu ve numara). Etkileşimli oturum açma, izne ek olarak <b>Authentication Administrator</b> (Kimlik Doğrulama Yöneticisi) rolünü (veya daha yükseğini) gerektirir. Arka planda çalışan bir eşitleme hizmeti ise bunun yerine bir <b>uygulama kaydı</b> kullanır; bu kayda bir yönetici tarafından <i>application</i> (uygulama) türünde <code>UserAuthenticationMethod.ReadWrite.All</code> izni verilir.</p>
+<p>Öğrencilerin SMS'i gerçekten kullanabilmesi için SMS yönteminin Authentication methods ilkesinde etkin olması gerekir.</p>
+</div>
+
+<h2 id="3-conditional-access">3. Koşullu Erişim</h2>
+<p>Koşullu Erişim, her oturum açmada değerlendirilen bir eğer-ise motorudur: <b>eğer</b> bu kullanıcılar, bu uygulamalar, bu koşullar (konum, cihaz, risk, istemci türü) söz konusuysa <b>o zaman</b> engelle veya gereksinimlerle (MFA, uyumlu cihaz…) izin ver.</p>
+<h3>1. adım: güvenlik varsayılanlarını kapatın</h3>
+<p>Koşullu Erişim ile bir arada bulunamazlar. Entra admin center → <b>Overview → Properties → Manage security defaults → Disabled</b> (Genel bakış → Özellikler → Güvenlik varsayılanlarını yönet → Devre dışı) ("My organization is planning to use Conditional Access" seçeneğini seçin). MFA'sız kalmamak için aşağıdaki ilkeleri <b>hemen</b> oluşturun.</p>
+<h3>2. adım: üç temel ilke</h3>
+<p><b>Protection → Conditional Access → Create new policy</b> (Koruma → Koşullu Erişim → Yeni ilke oluştur). Her birini önce <b>Report-only</b> (Yalnızca rapor) modunda oluşturun.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>İlke</th><th>Kullanıcılar</th><th>Hedef kaynaklar</th><th>Koşullar</th><th>İzin</th></tr></thead>
+<tbody>
+<tr><td data-l="İlke"><b>CA001 Require MFA for all users</b></td><td data-l="Kullanıcılar">Tüm kullanıcılar; acil durum yöneticisini <b>hariç tutun</b></td><td data-l="Kaynaklar">Tüm kaynaklar</td><td data-l="Koşullar">Yok</td><td data-l="İzin">Require multifactor authentication (Çok faktörlü kimlik doğrulaması gerektir)</td></tr>
+<tr><td data-l="İlke"><b>CA002 Block legacy authentication</b></td><td data-l="Kullanıcılar">Tüm kullanıcılar; acil durum hesabını hariç tutun</td><td data-l="Kaynaklar">Tüm kaynaklar</td><td data-l="Koşullar">Client apps (İstemci uygulamaları): Exchange ActiveSync clients, Other clients</td><td data-l="İzin">Block access (Erişimi engelle)</td></tr>
+<tr><td data-l="İlke"><b>CA003 Require MFA for admins</b></td><td data-l="Kullanıcılar">Directory roles (Dizin rolleri): Global Administrator, Authentication Administrator ve diğer yönetici rolleri; acil durum hesabını hariç tutun</td><td data-l="Kaynaklar">Tüm kaynaklar</td><td data-l="Koşullar">Yok</td><td data-l="İzin">MFA gerektir</td></tr>
+</tbody></table></div>
+<div class="why">
+<p><b>Eski kimlik doğrulama</b> (legacy authentication: eski POP, IMAP, SMTP temel kimlik doğrulama istemcileri) hiç MFA yapamaz; bu yüzden saldırganlar onu parola püskürtme için kullanır. Onu engellemek, en yüksek değere sahip ilkelerden biridir.</p>
+<p><b>Acil durum (break-glass) hesabı</b>, bozuk bir ilke herkesi asla dışarıda bırakamasın diye hariç tutulur. Onu çevrimdışı saklanan çok uzun bir parolayla koruyun ve üretimde her kullanımında uyarı oluşturun.</p>
+</div>
+<h3>3. adım: zorlamadan önce test edin</h3>
+<ul>
+<li><b>What If</b> (Koşullu Erişim sayfasında): Alex'i, bir uygulamayı ve koşulları seçin; hangi ilkelerin uygulanacağını görün.</li>
+<li>Alex olarak oturum açın, ardından <b>Monitoring → Sign-in logs</b> (İzleme → Oturum açma günlükleri) → onun oturum açma kaydı → <b>Report-only</b> sekmesini açın: her ilkenin ne yapmış <i>olacağını</i> görürsünüz.</li>
+<li>Sonuçlar doğru göründüğünde her ilkeyi Report-only'den <b>On</b> (Açık) durumuna getirin.</li>
+</ul>
+<p>İsteğe bağlı sonraki adımlar: kampüs IP aralıkları için <b>Named locations</b> (Adlandırılmış konumlar) ve personel için uyumlu veya hibrit katılımlı cihaz gerektiren bir ilke (4. ve 5. bölümlerden sonra).</p>
+
+<h2 id="4-hybrid-joined-devices">4. Hibrit katılımlı cihazlar</h2>
+<p>LAB-PC01 şu anda yalnızca AD'de var. <b>Microsoft Entra hibrit katılım</b> (Microsoft Entra hybrid join) ona Entra'da da bir kimlik verir. Bu da bir <b>Primary Refresh Token</b> (Birincil Yenileme Belirteci; oturum açan herkes için Microsoft 365'e sessiz SSO), cihaz tabanlı Koşullu Erişim ve Intune kaydı olanağı sağlar.</p>
+<h3>1. adım: bilgisayarları eşitleyin</h3>
+<p>SYNC01'de <b>Microsoft Entra Connect</b>'i çalıştırın → <i>Customize synchronization options</i> (Eşitleme seçeneklerini özelleştir) → Next ile <b>Domain and OU filtering</b> ekranına gelin → <b>Computers</b> öğesini de işaretleyin (Lab-PCs ve Staff-PCs) → bitirin.</p>
+<h3>2. adım: cihaz seçeneklerini yapılandırın</h3>
+<p>Sihirbazı yeniden çalıştırın → <b>Configure device options</b> (Cihaz seçeneklerini yapılandır) → <b>Configure Hybrid Microsoft Entra ID join</b> → <b>Windows 10 or later domain-joined devices</b> seçeneğini işaretleyin → <code>ad.contoso.edu</code> ormanı için kimlik doğrulama hizmeti olarak <b>Microsoft Entra ID</b>'yi seçin ve Enterprise Admin kimlik bilgilerini girin → Configure.</p>
+<div class="why"><p>Bu, AD'nin yapılandırma bölümüne, etki alanı bilgisayarlarına hangi kiracıya katılacaklarını söyleyen bir <b>Service Connection Point</b> (Hizmet Bağlantı Noktası) yazar. Ardından her bilgisayardaki zamanlanmış bir görev (<i>Automatic-Device-Join</i>), bilgisayar nesnesi eşitlendiğinde onu kaydeder.</p></div>
+<h3>3. adım: bilgisayarda kontrol edin</h3>
+<div class="cb"><span class="on">SYNC01 · bilgisayar nesnelerini şimdi gönderin</span><pre>Start-ADSyncSyncCycle -PolicyType Delta</pre></div>
+<p>LAB-PC01'i yeniden başlatın, Alex olarak oturum açın (gerekirse bir kez daha tekrarlayın; 30 dakikaya kadar sürebilir), ardından:</p>
+<div class="cb"><span class="on">LAB-PC01 (Alex olarak) · cihaz durumu</span><pre>dsregcmd /status</pre></div>
+<div class="out"><span class="on">Aradığınız şey</span><pre>+----------------------------------------------------------------------+
+| Device State                                                         |
++----------------------------------------------------------------------+
+             AzureAdJoined : YES
+          EnterpriseJoined : NO
+              DomainJoined : YES
+                DomainName : CONTOSO
+...
+             AzureAdPrt : YES</pre></div>
+<p>Entra yönetim merkezinde → <b>Devices → All devices</b> (Cihazlar → Tüm cihazlar) altında LAB-PC01 katılım türü olarak <b>Microsoft Entra hybrid joined</b> (Microsoft Entra hibrit katılımlı) gösterir.</p>
+
+<h2 id="5-intune">5. Intune</h2>
+<p>Intune cihazları buluttan yönetir: ayarlar, uygulamalar, uyumluluk, güncelleştirmeler. Hibrit katılımlı bilgisayarlarda Grup İlkesi ile yan yana çalışır.</p>
+<h3>1. adım: otomatik kayda izin verin</h3>
+<p>Intune admin center (Intune yönetim merkezi, intune.microsoft.com) → <b>Devices → Enrollment → Windows → Automatic Enrollment</b> (Cihazlar → Kayıt → Windows → Otomatik Kayıt): MDM user scope = <b>Some</b> (Bazıları) → grup <b>M365-Staff</b> (veya laboratuvarda All).</p>
+<h3>2. adım: etki alanı bilgisayarlarına GPO ile kaydolmalarını söyleyin</h3>
+<div class="cb"><span class="on">DC01 · Computers'a bağlı GPO</span><pre>New-GPO -Name "Intune Auto-Enrollment" | New-GPLink -Target "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p>Düzenleyin: <i>Computer Configuration → Policies → Administrative Templates → Windows Components → MDM → Enable automatic MDM enrollment using default Microsoft Entra credentials</i> (… → Varsayılan Microsoft Entra kimlik bilgilerini kullanarak otomatik MDM kaydını etkinleştir) → Enabled, kimlik bilgisi türü <b>User Credential</b> (Kullanıcı Kimlik Bilgisi).</p>
+<div class="cb"><span class="on">LAB-PC01 (yönetici) · uygulayın, ardından oturumu kapatıp Alex olarak açın</span><pre>gpupdate /force</pre></div>
+<p>15–60 dakika içinde LAB-PC01 <b>Intune → Devices → Windows</b> altında görünür. Bilgisayarda <i>Settings → Accounts → Access work or school</i> (Ayarlar → Hesaplar → İşe veya okula eriş) bağlantıyı gösterir; <i>Applications and Services → Microsoft → Windows → DeviceManagement-Enterprise-Diagnostics-Provider → Admin</i> olay günlüğü ilerlemeyi gösterir.</p>
+<h3>3. adım: yönetici parolası olmadan bir uygulama dağıtın</h3>
+<p>Bu, kullanıcıların yazılım yüklemek için <code>.\administrator</code>'a ihtiyaç duyduğu 7. aşamadaki döngüyü kapatır.</p>
+<ol>
+<li>Intune → <b>Apps → Windows → Add → Microsoft 365 Apps (Windows 10 and later)</b> (Uygulamalar → Windows → Ekle → …).</li>
+<li>Uygulamaları seçin (Word, Excel, Outlook, Teams…), <b>Required</b> (Gerekli) olarak <b>M365-Staff</b> grubuna atayın.</li>
+<li>Uygulamalar LAB-PC01'e SYSTEM olarak yüklenir. Alex hiçbir UAC istemi görmez.</li>
+</ol>
+<h3>Deneyebileceğiniz diğer şeyler</h3>
+<ul>
+<li><b>Uyumluluk ilkesi:</b> güvenlik duvarı, Defender ve BitLocker gerektirin; ardından personel için uyumlu cihaz gerektiren bir Koşullu Erişim ilkesi.</li>
+<li><b>Intune üzerinden Windows LAPS:</b> <i>Endpoint security → Account protection</i> (Uç nokta güvenliği → Hesap koruması); 7. aşamada GPO ile yaptığınızı yönetmenin bulut yolu.</li>
+<li><b>Company Portal (Şirket Portalı):</b> kullanıcıların kendi kendine yükleyebilmesi için uygulamaları Required yerine <i>Available</i> (Kullanılabilir) yapın.</li>
+</ul>
+<div class="note"><p>Aynı bilgisayarda aynı ayarı hem Grup İlkesi hem de Intune ile yönetmeyin. Her ayar için hangisinin sahibi olacağına karar verin, yoksa çakışmaların peşinde koşarsınız.</p></div>
+
+<h2 id="6-where-to-go-after-this">6. Bundan sonra nereye?</h2>
+<h3>Gerçek beceri kazandıran projeler</h3>
+<ul>
+<li><b>Bir DC'yi Server Core üzerinde yeniden kurun</b> ve yalnızca PowerShell ile uzak araçlarla yönetin.</li>
+<li><b>Hesap oluşturmayı otomatikleştirin</b>: bir öğrenci bilgi sistemi dışa aktarımının çalışacağı gibi, ayrılanlar dâhil bir CSV dışa aktarımından.</li>
+<li><b>AD Certificate Services (PKI)</b> (AD Sertifika Hizmetleri), ardından 802.1X Wi-Fi için <b>NPS/RADIUS</b>. <b>eduroam</b> kullanan üniversiteler tam olarak buna dayanır.</li>
+<li>DC'lerdeki paylaşımlar yerine <b>DFS Namespaces</b> (DFS Ad Alanları) ve düzgün bir dosya sunucusu.</li>
+<li>AD'ye yönelik saldırıları algılamak için <b>Microsoft Defender for Identity</b> (deneme sürümüyle).</li>
+<li>İkisini karşılaştırmak için Connect Sync'in yanında <b>Entra Cloud Sync</b>.</li>
+</ul>
+<h3>Bu yola uyan sertifikalar</h3>
+<p>Hepsinin Microsoft Learn'de ücretsiz öğrenme yolları vardır. Sınav adları değişir; güncel listeyi orada kontrol edin.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Sınav</th><th>Kapsam</th></tr></thead>
+<tbody>
+<tr><td data-l="Sınav">SC-900</td><td data-l="Kapsam">Güvenlik, uyumluluk ve kimlik temelleri: yumuşak bir başlangıç</td></tr>
+<tr><td data-l="Sınav">AZ-800 / AZ-801</td><td data-l="Kapsam">Windows Server Hybrid Administrator: 2–8. aşamalar ve hibrit</td></tr>
+<tr><td data-l="Sınav">SC-300</td><td data-l="Kapsam">Identity and Access Administrator: 9–10. aşamalar, Koşullu Erişim</td></tr>
+<tr><td data-l="Sınav">MD-102</td><td data-l="Kapsam">Endpoint Administrator: Intune ve cihaz yönetimi</td></tr>
+<tr><td data-l="Sınav">MS-102</td><td data-l="Kapsam">Microsoft 365 Administrator: kiracının bütünü</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Kendinizi test edin</h2>
+<details class="q"><summary>AD'deki mobile özniteliğini eşitlemek kullanıcılara neden bir MFA yöntemi vermez?</summary><div>Entra Connect onu yalnızca bir profil özniteliği olarak eşitler. Kimlik doğrulama yöntemleri, Graph (phoneMethods) üzerinden veya kullanıcı tarafından ayarlanan ayrı bir nesnedir.</div></details>
+<details class="q"><summary>3179e48a-750b-4051-897c-87b9720928f7 kimliğinin özelliği nedir?</summary><div>Cep telefonu kimlik doğrulama yönteminin sabit kimliğidir; onu PATCH ile güncellemek için kullanılır.</div></details>
+<details class="q"><summary>Acil durum hesabı neden Koşullu Erişim'in dışında tutulur?</summary><div>Yanlış yapılandırılmış bir ilke veya bir MFA kesintisi tüm yöneticileri dışarıda bırakamasın diye.</div></details>
+<details class="q"><summary>Eski kimlik doğrulama neden engellenir?</summary><div>Bu protokoller MFA yapamaz; bu yüzden parola püskürtme için en sevilen yoldur.</div></details>
+<details class="q"><summary>Çalışan bir hibrit katılım için dsregcmd /status ne göstermelidir?</summary><div><code>AzureAdJoined : YES</code>, <code>DomainJoined : YES</code> ve SSO için <code>AzureAdPrt : YES</code>.</div></details>
+<details class="q"><summary>Intune, kullanıcıların yazılım yüklemek için yönetici hakkına ihtiyaç duyduğu 7. aşama sorununu nasıl çözer?</summary><div>Uygulamalar Intune tarafından dağıtılır ve SYSTEM olarak yüklenir; böylece kimsenin yükseltme yapması gerekmez.</div></details>
+
+</article>
+<div class="complete"><p>"Hazır olma ölçütü" kontrolünü geçtiniz mi?</p><button class="btn" id="mark-done" data-n="10" type="button" aria-pressed="false">10. aşamayı tamamlandı olarak işaretle</button></div>
+<p class="reportline">Bu sayfada yanlış, anlaşılmayan veya güncelliğini yitirmiş bir şey mi var? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%2010%3A%20&amp;page=tr%2Fstage-10.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a></p>
+<nav class="pager" aria-label="Önceki ve sonraki aşama"><a href="stage-9.html"><small>Önceki · Aşama 9</small><b>← Microsoft 365 ile hibrit</b></a><a class="next" href="reference.html"><small>Yolu bitirdiniz mi?</small><b>Referans bölümleri →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Bu sayfada"><h2>Bu sayfada</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University ve bu kurstaki tüm adlar, etki alanları, IP adresleri ve telefon numaraları kurgusaldır. Microsoft ile bağlantılı değildir ve Microsoft tarafından onaylanmamıştır. Komutlar Windows Server 2025, Windows 11 ve Microsoft Entra'yı hedefler.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%2010%3A%20&amp;page=tr%2Fstage-10.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a> · Hazırlayan: <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

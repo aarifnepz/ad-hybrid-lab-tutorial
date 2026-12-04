@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aşama 3: İlk etki alanı denetleyiciniz · AD Hybrid Lab</title>
+<meta name="description" content="DC01, yepyeni bir ormanın (ad.contoso.edu) ilk etki alanı denetleyicisi olur. Ardından sağlıklı olduğunu kontrol eder, DNS'i doğru şekilde ayarlar ve onu tüm etki alanının saat kaynağı yaparsınız.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aşama 3: İlk etki alanı denetleyiciniz · AD Hybrid Lab">
+<meta property="og:description" content="DC01, yepyeni bir ormanın (ad.contoso.edu) ilk etki alanı denetleyicisi olur. Ardından sağlıklı olduğunu kontrol eder, DNS'i doğru şekilde ayarlar ve onu tüm etki alanının saat kaynağı yaparsınız.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-3.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-3.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-3.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-3.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-3.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-3.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-3.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Ana menü"><a href="index.html#path" aria-current="page">Öğrenme yolu</a><a href="reference.html">Referans</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>TR</span></summary><ul><li><a href="../stage-3.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-3.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-3.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-3.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-3.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-3.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Açık ve koyu tema arasında geçiş yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Öğrenme yolu"><h2>Öğrenme yolu</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3" aria-current="page"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Kurs ana sayfası</a><a href="reference.html">Referans bölümleri</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="İçerik haritası"><a href="index.html">Ana sayfa</a><span>/</span><a href="index.html#path">Öğrenme yolu</a><span>/</span><span>Aşama 3</span></nav>
+<details class="mobile-stages"><summary>10 aşamanın tümü</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3" aria-current="page"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Aşama 3 / 10</span>
+<h1>İlk etki alanı denetleyiciniz</h1>
+<p class="lede">DC01, yepyeni bir ormanın (<code>ad.contoso.edu</code>) ilk etki alanı denetleyicisi olur. Ardından sağlıklı olduğunu kontrol eder, DNS'i doğru şekilde ayarlar ve onu tüm etki alanının saat kaynağı yaparsınız.</p>
+<div class="facts">
+<div><b>Süre</b>2–3 gün</div>
+<div><b>Kılavuz kısımları</b>1. Bölüm · Kısım 4–7</div>
+<div><b>Başlangıç noktası</b>2. aşamada hazırlanan, denetim noktası alınmış DC01</div>
+</div>
+<div class="ready"><b>Hazır olma ölçütü:</b> <code>dcdiag /q</code> hiçbir şey yazdırmıyor, <code>_ldap._tcp.dc._msdcs.ad.contoso.edu</code> SRV sorgusu DC01'i döndürüyor, 10.10.10.10 için ters sorgu adını döndürüyor ve <code>w32tm /query /status</code> bir internet saat kaynağı gösteriyor.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-what-promotion-actually-does">1. "Yükseltme" aslında ne yapar?</h2>
+<p>Bir sunucuyu DC'ye yükseltmek büyük bir değişikliktir. 3. adımdaki komutu çalıştırdığınızda Windows:</p>
+<ul>
+<li>AD veritabanını (<code>C:\Windows\NTDS\ntds.dit</code>) ve işlem günlüklerini oluşturur.</li>
+<li><b>SYSVOL</b> klasörünü (<code>C:\Windows\SYSVOL</code>) oluşturur ve <code>\\ad.contoso.edu\SYSVOL</code> olarak paylaşır. Grup İlkesi dosyaları ve oturum açma betikleri burada bulunur ve DC'ler arasında çoğaltılır.</li>
+<li>Yerleşik grupları oluşturur: <b>Domain Admins</b>, <b>Enterprise Admins</b>, <b>Schema Admins</b>, <b>Domain Users</b>, <b>Domain Computers</b> ve daha fazlası.</li>
+<li>Yerel <b>Administrator</b> hesabını aynı parolayla <b>etki alanı</b> Administrator hesabına dönüştürür. Bundan sonra bir DC'de kullanılabilir yerel hesap kalmaz.</li>
+<li>DNS'i yükler ve <code>ad.contoso.edu</code> ile <code>_msdcs.ad.contoso.edu</code> bölgelerini oluşturur. Bu bölgeler <b>AD'nin içinde</b> saklanır (AD ile tümleşik), böylece diğer DC'lere otomatik olarak çoğaltılır.</li>
+<li>İstemcilerin bu DC'yi bulabilmesi için 1. aşamada tanıdığınız SRV kayıtlarını kaydeder.</li>
+<li>Beş FSMO rolünün tamamını DC01'e verir ve onu Genel Katalog yapar.</li>
+</ul>
+
+<h2 id="2-install-the-ad-ds-role">2. AD DS rolünü yükleyin</h2>
+<p>Bu yalnızca ikili dosyaları kopyalar. Henüz hiçbir şey yapılandırılmaz.</p>
+<div class="cb"><span class="on">DC01 (yönetici PowerShell) · rolü ve araçları yükleyin</span><pre>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools</pre></div>
+<div class="out"><span class="on">Beklenen</span><pre>Success Restart Needed Exit Code      Feature Result
+------- -------------- ---------      --------------
+True    No             Success        {Active Directory Domain Services, Group P...</pre></div>
+
+<h2 id="3-create-the-forest">3. Ormanı oluşturun</h2>
+<h3>Önce bir deneme çalıştırması</h3>
+<p><code>Test-ADDSForestInstallation</code> aynı parametreleri alır ve hiçbir şeyi değiştirmeden her şeyi kontrol eder. Profesyoneller her zaman önce bunu çalıştırır.</p>
+<div class="cb"><span class="on">DC01 · yükseltmeyi test edin</span><pre>$dsrm = Read-Host -AsSecureString "DSRM password"
+Test-ADDSForestInstallation `
+  -DomainName "ad.contoso.edu" `
+  -DomainNetbiosName "CONTOSO" `
+  -ForestMode "WinThreshold" -DomainMode "WinThreshold" `
+  -InstallDns `
+  -SafeModeAdministratorPassword $dsrm</pre></div>
+<p><code>Status : Success</code> satırını arayın. Uyarılar normaldir (aşağıya bakın). Herhangi bir <b>Error</b> (hata) önce düzeltilmelidir.</p>
+
+<h3>Şimdi gerçekten</h3>
+<div class="cb"><span class="on">DC01 · ad.contoso.edu ormanını oluşturun (yukarıdaki $dsrm yeniden kullanılır)</span><pre>Install-ADDSForest `
+  -DomainName "ad.contoso.edu" `
+  -DomainNetbiosName "CONTOSO" `
+  -ForestMode "WinThreshold" -DomainMode "WinThreshold" `
+  -InstallDns `
+  -SafeModeAdministratorPassword $dsrm `
+  -Force</pre></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Parametre</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td data-l="Parametre"><code>-DomainName</code></td><td data-l="Anlamı">Yeni etki alanının (ve orman kökünün) DNS adı</td></tr>
+<tr><td data-l="Parametre"><code>-DomainNetbiosName</code></td><td data-l="Anlamı">Windows 2000 öncesi kısa ad; örneğin <code>CONTOSO\alex</code> içindeki gibi</td></tr>
+<tr><td data-l="Parametre"><code>-ForestMode / -DomainMode</code></td><td data-l="Anlamı">İşlev düzeyi. <code>WinThreshold</code> = Windows Server 2016; çoğu özelliğin gerektirdiği en yüksek düzey. Server 2025'in kendi düzeyi (<code>Win2025</code>) vardır, ancak o zaman her DC'nin 2025 olması gerekir.</td></tr>
+<tr><td data-l="Parametre"><code>-InstallDns</code></td><td data-l="Anlamı">Bu DC'ye DNS'i yükler ve bölgeleri oluşturur</td></tr>
+<tr><td data-l="Parametre"><code>-SafeModeAdministratorPassword</code></td><td data-l="Anlamı"><b>DSRM</b> parolası: AD'nin kendisi bozulduğunda DC'yi onarım modunda başlatmak için kullanılan acil durum yerel parolası</td></tr>
+<tr><td data-l="Parametre"><code>-Force</code></td><td data-l="Anlamı">"Emin misiniz?" diye sormaz</td></tr>
+</tbody></table></div>
+<p>İki sarı uyarı bekleyin. İkisi de laboratuvar için normaldir:</p>
+<ul>
+<li><b>"Allow cryptography algorithms compatible with Windows NT 4.0"</b> hakkındaki uyarı: güvenli bir varsayılan, yapılacak bir şey yok.</li>
+<li><b>"A delegation for this DNS server cannot be created…"</b>: internetteki <code>contoso.edu</code> sunucuları laboratuvar DNS'inizi göstermez. Bu beklenen ve doğru bir durumdur.</li>
+</ul>
+<p>Sunucu kendiliğinden yeniden başlar. İlk açılış daha uzun sürer ("Applying computer settings" / "Bilgisayar ayarları uygulanıyor").</p>
+<div class="note"><p>DSRM parolasını bir parola yöneticisinde saklayın. 8. aşamada geri yükleme alıştırması yaparsanız kullanacaksınız.</p></div>
+
+<h3>İlk kez oturum açın</h3>
+<p>Oturum açma ekranında <i>Other user</i> (Diğer kullanıcı) seçeneğini seçin ve yerel Administrator'ın sahip olduğu parolayla <code>CONTOSO\Administrator</code> yazın.</p>
+
+<h2 id="4-check-that-the-dc-is-healthy">4. DC'nin sağlıklı olduğunu kontrol edin</h2>
+<p>Tüm hizmetlerin yerine oturması için ilk oturum açmadan sonra yaklaşık 5 dakika bekleyin. Ardından:</p>
+<div class="cb"><span class="on">DC01 · etki alanı ve orman bilgileri</span><pre>Get-ADDomain | Select-Object DNSRoot, NetBIOSName, PDCEmulator, DomainMode
+Get-ADForest | Select-Object Name, ForestMode, SchemaMaster, GlobalCatalogs
+netdom query fsmo</pre></div>
+<div class="out"><span class="on">Beklenen</span><pre>DNSRoot           NetBIOSName PDCEmulator              DomainMode
+-------           ----------- -----------              ----------
+ad.contoso.edu CONTOSO     DC01.ad.contoso.edu   Windows2016Domain
+
+Schema master               DC01.ad.contoso.edu
+Domain naming master        DC01.ad.contoso.edu
+PDC                         DC01.ad.contoso.edu
+RID pool manager            DC01.ad.contoso.edu
+Infrastructure master       DC01.ad.contoso.edu</pre></div>
+
+<div class="cb"><span class="on">DC01 · dcdiag (sessiz mod yalnızca sorunları yazdırır)</span><pre>dcdiag /q</pre></div>
+<p><b>Hedef, hiç çıktı olmamasıdır.</b> Neleri test ettiğini görmek için <code>dcdiag</code> komutunu <code>/q</code> olmadan çalıştırın: her test (Connectivity, Advertising, FsmoCheck, KccEvent, NetLogons, Services, SysVolCheck…) <i>passed test</i> demelidir.</p>
+<div class="note"><p>Yükseltmeden sonraki ilk 10–15 dakikada, SYSVOL ilk kurulumunu tamamlarken <code>dcdiag</code> çoğu zaman <b>DFSREvent</b>, <b>SystemLog</b> veya <b>SysVolCheck</b> hakkında şikâyet eder. Sorun gidermeye başlamadan önce bekleyin ve yeniden çalıştırın.</p></div>
+
+<div class="cb"><span class="on">DC01 · istemcilerin sizi bulmak için kullandığı SRV kayıtları</span><pre>Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.contoso.edu
+Resolve-DnsName -Type SRV _kerberos._tcp.ad.contoso.edu
+Get-DnsServerResourceRecord -ZoneName "_msdcs.ad.contoso.edu" -RRType Srv | Select-Object -First 10 HostName, @{n='Target';e={$_.RecordData.DomainName}}</pre></div>
+<div class="cb"><span class="on">DC01 · bir DC'yi DC yapan hizmetler</span><pre>Get-Service NTDS, DNS, Netlogon, KDC, DFSR, W32Time | Format-Table Name, Status, StartType</pre></div>
+<p>Hepsi <code>Running</code> olmalıdır. <b>NTDS</b> dizindir, <b>KDC</b> Kerberos'tur, <b>Netlogon</b> SRV kayıtlarını kaydeder ve oturum açmaları işler, <b>DFSR</b> SYSVOL'u çoğaltır.</p>
+
+<h3>Konsolları gezin</h3>
+<ul>
+<li><code>dsa.msc</code> (Active Directory Users and Computers / Active Directory Kullanıcıları ve Bilgisayarları): etki alanını açın. <b>Builtin</b>, <b>Computers</b>, <b>Domain Controllers</b>, <b>Users</b> ve diğer kapsayıcıları göreceksiniz. <b>Users</b> içinde <b>Administrator</b>, <b>Guest</b> (devre dışı) ve <b>krbtgt</b> (devre dışı; her Kerberos biletini imzalayan anahtarı tutar, asla silmeyin) hesaplarını bulun.</li>
+<li><code>dnsmgmt.msc</code> (DNS Manager / DNS Yöneticisi): <i>Forward Lookup Zones → _msdcs.ad.contoso.edu → dc → _tcp</i> (İleriye Doğru Arama Bölgeleri) yolunu açın ve az önce sorguladığınız <code>_ldap</code> kaydını bulun.</li>
+<li><code>gpmc.msc</code> (Group Policy Management / Grup İlkesi Yönetimi): zaten iki GPO var: <b>Default Domain Policy</b> ve <b>Default Domain Controllers Policy</b>.</li>
+<li><code>dssite.msc</code> (Sites and Services / Siteler ve Hizmetler): içinde DC01 bulunan <i>Default-First-Site-Name</i> adlı tek bir site. 4. aşamada yeniden adlandıracaksınız.</li>
+</ul>
+
+<h2 id="5-configure-dns-properly">5. DNS'i doğru yapılandırın</h2>
+<h3>İleticiler</h3>
+<p>DC'niz <code>ad.contoso.edu</code> için kendisi yanıt verir. Diğer her şey için (microsoft.com, windowsupdate…) güvenilir bir üst çözümleyiciye sormalıdır. Bunlara <b>iletici</b> (forwarder) denir. İleticiler olmadan daha yavaş olan <b>kök ipuçlarını</b> (root hints) kullanır.</p>
+<div class="cb"><span class="on">DC01 · ileticiler</span><pre>Set-DnsServerForwarder -IPAddress 1.1.1.1, 8.8.8.8
+Get-DnsServerForwarder
+Resolve-DnsName www.microsoft.com</pre></div>
+<p>Gerçek bir üniversitede genel çözümleyiciler yerine kampüsün veya internet servis sağlayıcısının çözümleyicilerini kullanırsınız.</p>
+
+<h3>Geriye doğru arama bölgesi</h3>
+<p>Bir IP'yi yeniden ada çevirir (PTR kayıtları). Birçok araç ve günlük buna bağlıdır ve <code>nslookup</code> bu bölge olmadan şikâyet eder.</p>
+<div class="cb"><span class="on">DC01 · 10.10.10.0/24 için ters bölge, ardından DC01'in PTR kaydını kaydedin</span><pre>Add-DnsServerPrimaryZone -NetworkId "10.10.10.0/24" -ReplicationScope Forest
+ipconfig /registerdns
+Start-Sleep -Seconds 20
+Resolve-DnsName 10.10.10.10</pre></div>
+<div class="out"><span class="on">Beklenen</span><pre>Name                       Type   TTL   Section    NameHost
+----                       ----   ---   -------    --------
+10.10.10.10.in-addr.arpa   PTR    1200  Answer     DC01.ad.contoso.edu</pre></div>
+
+<h3>Eskime ve temizleme</h3>
+<p>Bilgisayarlar kendi A kayıtlarını kaydeder. Bir bilgisayar yeniden adlandırıldığında veya kullanımdan kaldırıldığında, <b>temizleme</b> (scavenging) onu silmedikçe eski kaydı sonsuza kadar kalır. Kayıtlara bir zaman damgası verilir; 14 gün boyunca yenilenmeyen her kayıt (varsayılan olarak 7 gün yenilememe + 7 gün yenileme) eskimiş sayılır ve silinir.</p>
+<div class="cb"><span class="on">DC01 · eskime ve temizlemeyi etkinleştirin</span><pre>Set-DnsServerScavenging -ScavengingState $true -ScavengingInterval 7.00:00:00 -ApplyOnAllZones
+Set-DnsServerZoneAging -Name "ad.contoso.edu" -Aging $true
+Set-DnsServerZoneAging -Name "10.10.10.in-addr.arpa" -Aging $true
+Get-DnsServerScavenging</pre></div>
+<div class="note warn"><p>Elle oluşturduğunuz statik kayıtların zaman damgası yoktur ve asla temizlenmez. Ancak üretim ortamında temizlemeyi dikkatli açın: aralıklar DHCP kira sürelerinden kısaysa canlı kayıtlar kaybolabilir.</p></div>
+
+<h3>DC01'in kendi DNS ayarları</h3>
+<div class="cb"><span class="on">DC01 · kontrol edin</span><pre>Get-DnsClientServerAddress -InterfaceAlias "Ethernet" -AddressFamily IPv4</pre></div>
+<p>Yükseltme bunu <code>127.0.0.1</code> (kendisi) olarak ayarladı. Tek DC için bu doğrudur. 4. aşamada iki DC olduğunda her biri önce ortağını gösterecek.</p>
+
+<h2 id="6-time-sync">6. Saat eşitlemesi</h2>
+<p>Kerberos biletleri zaman damgası taşır. Bir bilgisayarın saati DC'ninkinden <b>5 dakikadan</b> fazla saparsa oturum açma başarısız olur. AD bunu bir hiyerarşiyle çözer:</p>
+<div class="tree">İnternet NTP (pool.ntp.org)
+   └── PDC Emulator (DC01)          ← yapılandırdığınız tek sunucu
+         ├── diğer DC'ler (DC02)
+         └── üye sunucular ve bilgisayarlar  ← otomatik olarak izler</div>
+<div class="cb"><span class="on">DC01 (PDC Emulator) · dış saat kaynağı</span><pre>w32tm /config /manualpeerlist:"0.pool.ntp.org 1.pool.ntp.org" /syncfromflags:manual /reliable:yes /update
+Restart-Service w32time
+w32tm /resync
+w32tm /query /status
+w32tm /query /source</pre></div>
+<div class="out"><span class="on">Beklenen (değerler değişebilir)</span><pre>Leap Indicator: 0(no warning)
+Stratum: 3 (secondary reference - syncd by (S)NTP)
+Source: 0.pool.ntp.org
+...
+0.pool.ntp.org</pre></div>
+<p><code>Source</code> değeri <code>Local CMOS Clock</code> veya <code>VM IC Time Synchronization Provider</code> ise yapılandırma uygulanmamıştır; komutu ve UDP 123'ün engellenmediğini kontrol edin. Sapmayı canlı olarak şununla görebilirsiniz:</p>
+<div class="cb"><span class="on">DC01 · internet saatiyle karşılaştırın</span><pre>w32tm /stripchart /computer:0.pool.ntp.org /samples:3 /dataonly</pre></div>
+<div class="why"><p>PDC Emulator rolü bir gün başka bir DC'ye taşınırsa o DC de bu yapılandırmayı almalı, eskisi ise yeniden <code>/syncfromflags:domhier</code> olarak ayarlanmalıdır.</p></div>
+
+<h2 id="7-checkpoint">7. Denetim noktası</h2>
+<div class="cb"><span class="on">HOST · bu sağlıklı durumu kaydedin</span><pre>Checkpoint-VM -Name DC01 -SnapshotName "Forest created, DNS and time configured"</pre></div>
+
+<h2 id="troubleshooting">Sorun giderme</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Sorun</th><th>Çözüm</th></tr></thead>
+<tbody>
+<tr><td data-l="Sorun">Yükseltme başarısız: yerel Administrator parolası gereksinimleri karşılamıyor</td><td data-l="Çözüm">Güçlü bir parola belirleyin: <code>net user Administrator *</code>, ardından yeniden deneyin.</td></tr>
+<tr><td data-l="Sorun">Yükseltme başarısız: ad zaten kullanımda / NetBIOS çakışması</td><td data-l="Çözüm">Başka bir etki alanının bulunduğu bir ağdasınız. Laboratuvar yalıtılmış LabNAT anahtarını kullanmalıdır.</td></tr>
+<tr><td data-l="Sorun">Yeniden başlatmadan sonra oturum açılamıyor</td><td data-l="Çözüm"><code>CONTOSO\Administrator</code> kullanın, yalnızca <code>Administrator</code> değil. Parola eski yerel paroladır.</td></tr>
+<tr><td data-l="Sorun">SRV sorgusu başarısız</td><td data-l="Çözüm">DC01'in DNS istemcisinin 127.0.0.1'i gösterdiğini kontrol edin. Kayıtları yeniden kaydetmek için <code>Restart-Service Netlogon</code> çalıştırın, ardından <code>dcdiag /test:dns</code>.</td></tr>
+<tr><td data-l="Sorun">İnternet adları çözümlenmiyor</td><td data-l="Çözüm"><code>Get-DnsServerForwarder</code> çalıştırın; sanal makinenin internet erişimi olduğunu kontrol edin (<code>Test-NetConnection 1.1.1.1 -Port 53</code>).</td></tr>
+<tr><td data-l="Sorun">Saat Local CMOS Clock üzerinde kalıyor</td><td data-l="Çözüm"><code>w32tm /config</code> satırını aynen yeniden çalıştırın, w32time hizmetini yeniden başlatın, <code>w32tm /resync /rediscover</code>.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Kendinizi test edin</h2>
+<details class="q"><summary>Yükseltme sırasında DC01'in yerel Administrator hesabına ne olur?</summary><div>Aynı parolayla etki alanı Administrator hesabı (CONTOSO\Administrator) olur. DC'lerde kullanılabilir yerel SAM hesabı yoktur.</div></details>
+<details class="q"><summary>DSRM parolası ne içindir?</summary><div>DC'yi, AD'nin çevrimdışı olduğu Directory Services Restore Mode (Dizin Hizmetleri Geri Yükleme Modu) ile başlatıp onarmak veya geri yüklemek için.</div></details>
+<details class="q"><summary>DNS bölgeleri neden "AD ile tümleşik"?</summary><div>AD veritabanında saklanır ve onunla birlikte çoğaltılırlar; böylece DNS çalıştıran her DC, ayrı bölge aktarımlarına gerek kalmadan aynı kayıtlara sahip olur.</div></details>
+<details class="q"><summary>Hangi DC saati internetle eşitlemeli ve neden yalnızca o?</summary><div>PDC Emulator. Diğer herkes etki alanı hiyerarşisini izler; böylece tam olarak tek bir doğru kaynak olur.</div></details>
+<details class="q"><summary><code>dcdiag /q</code> komutunun "hiç çıktı vermemesi" ne anlama gelir?</summary><div>Tüm testler başarılı oldu. Sessiz mod yalnızca başarısızlıkları yazdırır.</div></details>
+<details class="q"><summary>krbtgt nedir?</summary><div>Anahtarı etki alanındaki tüm Kerberos biletlerini imzalayan hesap. Tasarım gereği oturum açmaya kapalıdır ve asla silinmemelidir.</div></details>
+
+</article>
+<div class="complete"><p>"Hazır olma ölçütü" kontrolünü geçtiniz mi?</p><button class="btn" id="mark-done" data-n="3" type="button" aria-pressed="false">3. aşamayı tamamlandı olarak işaretle</button></div>
+<p class="reportline">Bu sayfada yanlış, anlaşılmayan veya güncelliğini yitirmiş bir şey mi var? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%203%3A%20&amp;page=tr%2Fstage-3.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a></p>
+<nav class="pager" aria-label="Önceki ve sonraki aşama"><a href="stage-2.html"><small>Önceki · Aşama 2</small><b>← Laboratuvarı kurma</b></a><a class="next" href="stage-4.html"><small>Sonraki · Aşama 4</small><b>Yedeklilik →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Bu sayfada"><h2>Bu sayfada</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University ve bu kurstaki tüm adlar, etki alanları, IP adresleri ve telefon numaraları kurgusaldır. Microsoft ile bağlantılı değildir ve Microsoft tarafından onaylanmamıştır. Komutlar Windows Server 2025, Windows 11 ve Microsoft Entra'yı hedefler.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%203%3A%20&amp;page=tr%2Fstage-3.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a> · Hazırlayan: <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

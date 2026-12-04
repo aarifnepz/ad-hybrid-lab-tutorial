@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etapa 10: Próximos passos · AD Hybrid Lab</title>
+<meta name="description" content="Com as identidades na nuvem, o trabalho passa a ser proteger como as pessoas entram e quais dispositivos usam: MFA, Acesso Condicional, dispositivos com ingresso híbrido e Intune.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Etapa 10: Próximos passos · AD Hybrid Lab">
+<meta property="og:description" content="Com as identidades na nuvem, o trabalho passa a ser proteger como as pessoas entram e quais dispositivos usam: MFA, Acesso Condicional, dispositivos com ingresso híbrido e Intune.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-10.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-10.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-10.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-10.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-10.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-10.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-10.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Principal"><a href="index.html#path" aria-current="page">Trilha</a><a href="reference.html">Referência</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Idioma: Português (Brasil)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>PT</span></summary><ul><li><a href="../stage-10.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-10.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-10.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../de/stage-10.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-10.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-10.html" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Alternar entre tema claro e escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Trilha de aprendizagem"><h2>Trilha de aprendizagem</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Cerca de 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monte o laboratório</span><small>Cerca de 1 dia</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Seu primeiro controlador de domínio</span><small>2–3 dias</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundância</span><small>2–3 dias</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos do diretório</span><small>3–4 dias</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes e Política de Grupo</span><small>3–4 dias</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC e LAPS</span><small>Cerca de 2 dias</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Proteja, faça backup, opere</span><small>2–3 dias</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10" aria-current="page"><span class="n">10</span><span><span class="t">Próximos passos</span><small>2–4 semanas</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Início do curso</a><a href="reference.html">Capítulos de referência</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Trilha de navegação"><a href="index.html">Início</a><span>/</span><a href="index.html#path">Trilha de aprendizagem</a><span>/</span><span>Etapa 10</span></nav>
+<details class="mobile-stages"><summary>Todas as 10 etapas</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Cerca de 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monte o laboratório</span><small>Cerca de 1 dia</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Seu primeiro controlador de domínio</span><small>2–3 dias</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundância</span><small>2–3 dias</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos do diretório</span><small>3–4 dias</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes e Política de Grupo</span><small>3–4 dias</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC e LAPS</span><small>Cerca de 2 dias</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Proteja, faça backup, opere</span><small>2–3 dias</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10" aria-current="page"><span class="n">10</span><span><span class="t">Próximos passos</span><small>2–4 semanas</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Etapa 10 de 10</span>
+<h1>Próximos passos</h1>
+<p class="lede">Com as identidades na nuvem, o trabalho passa a ser proteger como as pessoas entram e quais dispositivos usam: MFA, Acesso Condicional, dispositivos com ingresso híbrido e Intune.</p>
+<div class="facts">
+<div><b>Tempo</b>2–4 semanas, no seu ritmo</div>
+<div><b>Ponto de partida</b>O laboratório híbrido funcionando da etapa 9</div>
+<div><b>Licenças</b>Entra ID P1 e Intune (ambos na avaliação do Business Premium)</div>
+</div>
+<div class="ready"><b>Pronto quando</b> o Alex entrar com o Authenticator, uma política de Acesso Condicional exigir MFA, um número de telefone gravado pelo Microsoft Graph aparecer nos métodos do Alex, o LAB-PC01 mostrar <b>AzureAdJoined: YES</b> e ele aparecer no Intune.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-mfa-the-methods">1. MFA: os métodos</h2>
+<p>Só a senha não basta: phishing e reutilização de senhas a derrotam todos os dias. A autenticação multifator acrescenta "algo que você tem" ou "algo que você é".</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Método</th><th>Força</th><th>Observações</th></tr></thead>
+<tbody>
+<tr><td data-l="Método">Chaves de acesso (passkeys) / chaves de segurança FIDO2</td><td data-l="Força">O mais forte, resistente a phishing</td><td data-l="Observações">Podem ficar no Microsoft Authenticator ou em uma chave de hardware</td></tr>
+<tr><td data-l="Método">Windows Hello para Empresas</td><td data-l="Força">Resistente a phishing</td><td data-l="Observações">PIN ou rosto/impressão digital vinculados ao TPM do dispositivo</td></tr>
+<tr><td data-l="Método">Microsoft Authenticator (notificação por push com correspondência de números)</td><td data-l="Força">Forte</td><td data-l="Observações">O padrão habitual para funcionários e alunos</td></tr>
+<tr><td data-l="Método">SMS / chamada de voz</td><td data-l="Força">O mais fraco</td><td data-l="Observações">Troca de chip (SIM swap) e interceptação; ainda útil como alternativa e para redefinição</td></tr>
+<tr><td data-l="Método">Passe de Acesso Temporário (Temporary Access Pass)</td><td data-l="Força">Com prazo limitado</td><td data-l="Observações">Um código de uso único fornecido pelo helpdesk para configurar outros métodos</td></tr>
+</tbody></table></div>
+<p>Duas maneiras de exigir MFA:</p>
+<ul>
+<li><b>Padrões de segurança:</b> gratuitos, ativados por padrão, tudo ou nada. Foram eles que pediram ao Alex para configurar o Authenticator na etapa 9.</li>
+<li><b>Acesso Condicional:</b> exige Entra ID P1. Regras como "MFA para todos, exceto…", "bloquear protocolos antigos", "somente a partir de dispositivos gerenciados". Você vai mudar para ele na seção 3.</li>
+</ul>
+<p>Os métodos permitidos são definidos em <b>Entra admin center → Protection → Authentication methods → Policies</b> (Centro de administração do Entra → Proteção → Métodos de autenticação → Políticas). Abra e veja o que está habilitado.</p>
+<div class="check"><p>Como Alex, abra <code>aka.ms/mysecurityinfo</code>: você vê o método do Authenticator da etapa 9. Como administrador, abra o Alex no centro de administração do Entra → <b>Authentication methods</b> (Métodos de autenticação): a mesma lista vista do outro lado.</p></div>
+
+<h2 id="2-pre-registering-phone-numbers-with-microsoft-graph">2. Pré-registro de números de telefone com o Microsoft Graph</h2>
+<p>Imagine 30.000 alunos entrando pela primeira vez. Cada um precisa registrar um método de MFA ou de redefinição de senha antes de fazer qualquer coisa, e o helpdesk se afoga. Mas o sistema acadêmico (SIS) já guarda o celular de todos os alunos.</p>
+<p>Então você <b>pré-registra</b> o número como método de autenticação pelo Microsoft Graph. Quando o aluno entra, a verificação por SMS já está configurada, e a redefinição de senha por autoatendimento funciona desde o primeiro dia. O atributo <code>mobile</code> do AD <b>não</b> faz isso: o Entra Connect nunca o transforma em método de autenticação.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Chamada do Graph</th><th>Quando</th></tr></thead>
+<tbody>
+<tr><td data-l="Chamada"><code>GET /users/{id}/authentication/phoneMethods</code></td><td data-l="Quando">Ler o que o usuário tem agora</td></tr>
+<tr><td data-l="Chamada"><code>POST /users/{id}/authentication/phoneMethods</code></td><td data-l="Quando">Ainda não há método de celular: criar um</td></tr>
+<tr><td data-l="Chamada"><code>PATCH …/phoneMethods/3179e48a-750b-4051-897c-87b9720928f7</code></td><td data-l="Quando">Já existe um celular, mas diferente: atualizá-lo. Esse ID fixo sempre corresponde ao método de telefone <b>celular</b>.</td></tr>
+</tbody></table></div>
+<p>Uma ferramenta de sincronização executa essa lógica GET → POST ou PATCH para cada aluno, com os números vindos do SIS. Experimente à mão no laboratório:</p>
+<div class="cb"><span class="on">SEU PC · Graph PowerShell no locatário do laboratório (número de exemplo, nenhum SMS vai chegar)</span><pre>Install-Module Microsoft.Graph.Identity.SignIns -Scope CurrentUser
+Connect-MgGraph -Scopes "UserAuthenticationMethod.ReadWrite.All"
+$u = "alex.morgan@yourlab.com"
+Get-MgUserAuthenticationPhoneMethod -UserId $u
+New-MgUserAuthenticationPhoneMethod -UserId $u -BodyParameter @{ phoneNumber = "+1 5555550100"; phoneType = "mobile" }
+Get-MgUserAuthenticationPhoneMethod -UserId $u | Select-Object Id, PhoneNumber, PhoneType</pre></div>
+<div class="cb"><span class="on">SEU PC · atualize o número (o caso do PATCH)</span><pre>Update-MgUserAuthenticationPhoneMethod -UserId $u -PhoneAuthenticationMethodId "3179e48a-750b-4051-897c-87b9720928f7" `
+  -BodyParameter @{ phoneNumber = "+1 5555550101"; phoneType = "mobile" }</pre></div>
+<div class="why">
+<p>O formato do número é <code>+&lt;country code&gt; &lt;number&gt;</code>, ou seja, +código do país, espaço e o número (no Brasil, por exemplo, +55 seguido do DDD e do número). A entrada interativa exige a função <b>Administrador de Autenticação</b> (ou superior), além da permissão. Já um serviço de sincronização em segundo plano usa um <b>registro de aplicativo</b> com a permissão de <i>aplicativo</i> <code>UserAuthenticationMethod.ReadWrite.All</code>, concedida por um administrador.</p>
+<p>Para que os alunos usem SMS de fato, o método SMS precisa estar habilitado na política de métodos de autenticação.</p>
+</div>
+
+<h2 id="3-conditional-access">3. Acesso Condicional</h2>
+<p>O Acesso Condicional é um mecanismo de "se-então" avaliado a cada entrada: <b>se</b> estes usuários, estes aplicativos, estas condições (local, dispositivo, risco, tipo de cliente) <b>então</b> bloquear, ou conceder com requisitos (MFA, dispositivo em conformidade…).</p>
+<h3>Passo 1: desative os padrões de segurança</h3>
+<p>Eles não podem coexistir com o Acesso Condicional. Centro de administração do Entra → <b>Overview → Properties → Manage security defaults → Disabled</b> (Visão geral → Propriedades → Gerenciar padrões de segurança → Desabilitado); escolha "My organization is planning to use Conditional Access" (Minha organização está planejando usar o Acesso Condicional). Crie as políticas abaixo <b>imediatamente</b> para não ficar sem MFA.</p>
+<h3>Passo 2: três políticas de base</h3>
+<p><b>Protection → Conditional Access → Create new policy</b> (Proteção → Acesso Condicional → Criar nova política). Crie cada uma primeiro em <b>Report-only</b> (Somente relatório).</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Política</th><th>Usuários</th><th>Recursos de destino</th><th>Condições</th><th>Conceder</th></tr></thead>
+<tbody>
+<tr><td data-l="Política"><b>CA001 Require MFA for all users</b></td><td data-l="Usuários">Todos os usuários; <b>exclua</b> o administrador de emergência</td><td data-l="Recursos">Todos os recursos</td><td data-l="Condições">Nenhuma</td><td data-l="Conceder">Exigir autenticação multifator</td></tr>
+<tr><td data-l="Política"><b>CA002 Block legacy authentication</b></td><td data-l="Usuários">Todos os usuários; exclua a conta de emergência</td><td data-l="Recursos">Todos os recursos</td><td data-l="Condições">Aplicativos cliente: clientes do Exchange ActiveSync, outros clientes</td><td data-l="Conceder">Bloquear acesso</td></tr>
+<tr><td data-l="Política"><b>CA003 Require MFA for admins</b></td><td data-l="Usuários">Funções de diretório: Administrador Global, Administrador de Autenticação e outras funções administrativas; exclua a conta de emergência</td><td data-l="Recursos">Todos os recursos</td><td data-l="Condições">Nenhuma</td><td data-l="Conceder">Exigir MFA</td></tr>
+</tbody></table></div>
+<div class="why">
+<p>A <b>autenticação herdada</b> (clientes antigos de POP, IMAP e SMTP com autenticação básica) não consegue fazer MFA de jeito nenhum, então os invasores a usam para ataques de pulverização de senhas. Bloqueá-la é uma das políticas de maior valor que existem.</p>
+<p><b>A conta de emergência</b> (break-glass) fica excluída para que uma política quebrada nunca bloqueie todo mundo. Proteja-a com uma senha muito longa guardada offline e, em produção, gere um alerta a cada uso dela.</p>
+</div>
+<h3>Passo 3: teste antes de impor</h3>
+<ul>
+<li><b>What If</b> (na página do Acesso Condicional): escolha o Alex, um aplicativo e as condições; veja quais políticas seriam aplicadas.</li>
+<li>Entre como Alex e depois abra <b>Monitoring → Sign-in logs</b> (Monitoramento → Logs de entrada) → a entrada dele → guia <b>Report-only</b>: o que cada política <i>teria</i> feito.</li>
+<li>Quando os resultados parecerem corretos, mude cada política de Report-only para <b>On</b> (Ativado).</li>
+</ul>
+<p>Próximos passos opcionais: <b>Named locations</b> (Locais nomeados) para os intervalos de IP do campus e uma política que exija dispositivo em conformidade ou com ingresso híbrido para os funcionários (depois das seções 4 e 5).</p>
+
+<h2 id="4-hybrid-joined-devices">4. Dispositivos com ingresso híbrido</h2>
+<p>Neste momento, o LAB-PC01 só existe no AD. O <b>ingresso híbrido no Microsoft Entra</b> (Microsoft Entra hybrid join) dá a ele uma identidade também no Entra. Isso habilita um <b>Primary Refresh Token</b> (PRT, que dá SSO silencioso ao Microsoft 365 para quem entrar), o Acesso Condicional baseado em dispositivo e o registro no Intune.</p>
+<h3>Passo 1: sincronize os computadores</h3>
+<p>No SYNC01, execute o <b>Microsoft Entra Connect</b> → <i>Customize synchronization options</i> (Personalizar opções de sincronização) → Next até <b>Domain and OU filtering</b> → marque também <b>Computers</b> (Lab-PCs e Staff-PCs) → conclua.</p>
+<h3>Passo 2: configure as opções de dispositivo</h3>
+<p>Execute o assistente de novo → <b>Configure device options</b> (Configurar opções de dispositivo) → <b>Configure Hybrid Microsoft Entra ID join</b> (Configurar o ingresso híbrido no Microsoft Entra ID) → marque <b>Windows 10 or later domain-joined devices</b> (dispositivos com Windows 10 ou posterior ingressados no domínio) → para a floresta <code>ad.contoso.edu</code>, escolha <b>Microsoft Entra ID</b> como serviço de autenticação e informe credenciais de Enterprise Admin → Configure.</p>
+<div class="why"><p>Isso grava um <b>Ponto de Conexão de Serviço</b> (Service Connection Point) na partição de configuração do AD, dizendo aos PCs do domínio em qual locatário ingressar. Uma tarefa agendada em cada PC (<i>Automatic-Device-Join</i>) então o registra assim que o objeto de computador dele tiver sido sincronizado.</p></div>
+<h3>Passo 3: verifique no PC</h3>
+<div class="cb"><span class="on">SYNC01 · envie os objetos de computador agora</span><pre>Start-ADSyncSyncCycle -PolicyType Delta</pre></div>
+<p>Reinicie o LAB-PC01, entre como Alex (repita mais uma vez se necessário; pode levar até 30 minutos) e depois:</p>
+<div class="cb"><span class="on">LAB-PC01 (como Alex) · estado do dispositivo</span><pre>dsregcmd /status</pre></div>
+<div class="out"><span class="on">O que você está procurando</span><pre>+----------------------------------------------------------------------+
+| Device State                                                         |
++----------------------------------------------------------------------+
+             AzureAdJoined : YES
+          EnterpriseJoined : NO
+              DomainJoined : YES
+                DomainName : CONTOSO
+...
+             AzureAdPrt : YES</pre></div>
+<p>No centro de administração do Entra → <b>Devices → All devices</b> (Dispositivos → Todos os dispositivos), o LAB-PC01 aparece com o tipo de ingresso <b>Microsoft Entra hybrid joined</b> (ingressado no Microsoft Entra híbrido).</p>
+
+<h2 id="5-intune">5. Intune</h2>
+<p>O Intune gerencia dispositivos a partir da nuvem: configurações, aplicativos, conformidade, atualizações. Em PCs com ingresso híbrido, ele trabalha ao lado da Política de Grupo.</p>
+<h3>Passo 1: permita o registro automático</h3>
+<p>Intune admin center (Centro de administração do Intune, intune.microsoft.com) → <b>Devices → Enrollment → Windows → Automatic Enrollment</b> (Dispositivos → Registro → Windows → Registro automático): MDM user scope (Escopo do usuário MDM) = <b>Some</b> (Alguns) → grupo <b>M365-Staff</b> (ou All, Todos, no laboratório).</p>
+<h3>Passo 2: mande os PCs do domínio se registrarem, via GPO</h3>
+<div class="cb"><span class="on">DC01 · GPO vinculado a Computers</span><pre>New-GPO -Name "Intune Auto-Enrollment" | New-GPLink -Target "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p>Edite-o: <i>Computer Configuration → Policies → Administrative Templates → Windows Components → MDM → Enable automatic MDM enrollment using default Microsoft Entra credentials</i> (Configuração do Computador → Políticas → Modelos Administrativos → Componentes do Windows → MDM → Habilitar o registro automático no MDM usando as credenciais padrão do Microsoft Entra) → Enabled, tipo de credencial <b>User Credential</b> (Credencial do Usuário).</p>
+<div class="cb"><span class="on">LAB-PC01 (administrador) · aplique e depois saia e entre como Alex</span><pre>gpupdate /force</pre></div>
+<p>Em 15–60 minutos, o LAB-PC01 aparece em <b>Intune → Devices → Windows</b>. No PC, <i>Settings → Accounts → Access work or school</i> (Configurações → Contas → Acessar trabalho ou escola) mostra a conexão; o log de eventos <i>Applications and Services → Microsoft → Windows → DeviceManagement-Enterprise-Diagnostics-Provider → Admin</i> mostra o andamento.</p>
+<h3>Passo 3: implante um aplicativo sem senha de administrador</h3>
+<p>Isso fecha o ciclo da etapa 7, em que os usuários precisavam de <code>.\administrator</code> para instalar software.</p>
+<ol>
+<li>Intune → <b>Apps → Windows → Add → Microsoft 365 Apps (Windows 10 and later)</b> (Aplicativos → Windows → Adicionar).</li>
+<li>Escolha os aplicativos (Word, Excel, Outlook, Teams…) e atribua como <b>Required</b> (Necessário) a <b>M365-Staff</b>.</li>
+<li>Os aplicativos são instalados no LAB-PC01 como SYSTEM. O Alex nunca vê um prompt do UAC.</li>
+</ol>
+<h3>Mais para experimentar</h3>
+<ul>
+<li><b>Política de conformidade:</b> exija firewall, Defender e BitLocker; depois, uma política de Acesso Condicional que exija dispositivo em conformidade para os funcionários.</li>
+<li><b>Windows LAPS via Intune:</b> <i>Endpoint security → Account protection</i> (Segurança de ponto de extremidade → Proteção de conta), a forma de nuvem de gerenciar o que você fez com GPO na etapa 7.</li>
+<li><b>Portal da Empresa (Company Portal):</b> deixe os aplicativos como <i>Available</i> (Disponível) em vez de Required, para que os usuários se sirvam sozinhos.</li>
+</ul>
+<div class="note"><p>Não gerencie a mesma configuração pela Política de Grupo e pelo Intune no mesmo PC. Decida, configuração por configuração, quem é o responsável, ou você vai ficar caçando conflitos.</p></div>
+
+<h2 id="6-where-to-go-after-this">6. Para onde ir depois disto</h2>
+<h3>Projetos que desenvolvem habilidade de verdade</h3>
+<ul>
+<li><b>Reconstrua um DC no Server Core</b>, gerenciado só com PowerShell e ferramentas remotas.</li>
+<li><b>Automatize o provisionamento de contas</b> a partir de uma exportação CSV, do jeito que funcionaria uma exportação de um sistema acadêmico, incluindo desligamentos.</li>
+<li><b>AD Certificate Services (PKI)</b> e depois <b>NPS/RADIUS</b> para Wi-Fi 802.1X. Universidades que usam <b>eduroam</b> dependem exatamente disso.</li>
+<li><b>Namespaces DFS</b> e um servidor de arquivos de verdade em vez de compartilhamentos nos DCs.</li>
+<li><b>Microsoft Defender for Identity</b> para detectar ataques contra o AD (com uma avaliação).</li>
+<li><b>Entra Cloud Sync</b> ao lado do Connect Sync, para comparar os dois.</li>
+</ul>
+<h3>Certificações que combinam com esta trilha</h3>
+<p>Todas têm trilhas de aprendizagem gratuitas no Microsoft Learn. Os nomes dos exames mudam, então confira a lista atual lá.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Exame</th><th>Abrange</th></tr></thead>
+<tbody>
+<tr><td data-l="Exame">SC-900</td><td data-l="Abrange">Fundamentos de segurança, conformidade e identidade: um começo suave</td></tr>
+<tr><td data-l="Exame">AZ-800 / AZ-801</td><td data-l="Abrange">Windows Server Hybrid Administrator: etapas 2–8 e ambiente híbrido</td></tr>
+<tr><td data-l="Exame">SC-300</td><td data-l="Abrange">Identity and Access Administrator: etapas 9–10, Acesso Condicional</td></tr>
+<tr><td data-l="Exame">MD-102</td><td data-l="Abrange">Endpoint Administrator: Intune e gerenciamento de dispositivos</td></tr>
+<tr><td data-l="Exame">MS-102</td><td data-l="Abrange">Microsoft 365 Administrator: o locatário como um todo</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Autoavaliação</h2>
+<details class="q"><summary>Por que sincronizar o atributo mobile do AD não dá aos usuários um método de MFA?</summary><div>O Entra Connect o sincroniza apenas como atributo de perfil. Os métodos de autenticação são um objeto separado, definido pelo Graph (phoneMethods) ou pelo próprio usuário.</div></details>
+<details class="q"><summary>O que o ID 3179e48a-750b-4051-897c-87b9720928f7 tem de especial?</summary><div>É o ID fixo do método de autenticação por telefone celular, usado para fazer o PATCH (atualizá-lo).</div></details>
+<details class="q"><summary>Por que excluir a conta de emergência do Acesso Condicional?</summary><div>Para que uma política mal configurada ou uma indisponibilidade da MFA não bloqueie todos os administradores.</div></details>
+<details class="q"><summary>Por que bloquear a autenticação herdada?</summary><div>Esses protocolos não conseguem fazer MFA, então são o caminho preferido para a pulverização de senhas.</div></details>
+<details class="q"><summary>O que o dsregcmd /status precisa mostrar para um ingresso híbrido funcionando?</summary><div><code>AzureAdJoined : YES</code>, <code>DomainJoined : YES</code> e, para o SSO, <code>AzureAdPrt : YES</code>.</div></details>
+<details class="q"><summary>Como o Intune resolve o problema da etapa 7, em que os usuários precisavam de administrador para instalar software?</summary><div>Os aplicativos são implantados pelo Intune e instalados como SYSTEM, então ninguém precisa elevar.</div></details>
+
+</article>
+<div class="complete"><p>Passou na verificação "Pronto quando"?</p><button class="btn" id="mark-done" data-n="10" type="button" aria-pressed="false">Marcar a etapa 10 como concluída</button></div>
+<p class="reportline">Algo errado, confuso ou desatualizado nesta página? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BPT%5D%20Stage%2010%3A%20&amp;page=pt-br%2Fstage-10.html&amp;language=Portugu%C3%AAs%20%28Brasil%29">Relatar um problema</a></p>
+<nav class="pager" aria-label="Etapa anterior e próxima"><a href="stage-9.html"><small>Anterior · Etapa 9</small><b>← Microsoft 365 híbrido</b></a><a class="next" href="reference.html"><small>Terminou a trilha?</small><b>Capítulos de referência →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Nesta página"><h2>Nesta página</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>A Contoso University e todos os nomes, domínios, endereços IP e números de telefone deste curso são fictícios. Sem afiliação com a Microsoft nem endosso dela. Os comandos são voltados ao Windows Server 2025, Windows 11 e Microsoft Entra.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BPT%5D%20Stage%2010%3A%20&amp;page=pt-br%2Fstage-10.html&amp;language=Portugu%C3%AAs%20%28Brasil%29">Relatar um problema</a> · Feito por <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

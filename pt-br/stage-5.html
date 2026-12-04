@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etapa 5: Objetos do diretório · AD Hybrid Lab</title>
+<meta name="description" content="Agora você preenche o diretório: uma estrutura de OUs pensada em como a universidade é administrada, sufixos UPN que correspondem aos domínios de e-mail, grupos que seguem o modelo AGDLP e contas de funcionários e alunos criadas uma a uma e em massa.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Etapa 5: Objetos do diretório · AD Hybrid Lab">
+<meta property="og:description" content="Agora você preenche o diretório: uma estrutura de OUs pensada em como a universidade é administrada, sufixos UPN que correspondem aos domínios de e-mail, grupos que seguem o modelo AGDLP e contas de funcionários e alunos criadas uma a uma e em massa.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-5.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-5.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-5.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-5.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-5.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-5.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-5.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Principal"><a href="index.html#path" aria-current="page">Trilha</a><a href="reference.html">Referência</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Idioma: Português (Brasil)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>PT</span></summary><ul><li><a href="../stage-5.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-5.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-5.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../de/stage-5.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-5.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-5.html" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Alternar entre tema claro e escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Trilha de aprendizagem"><h2>Trilha de aprendizagem</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Cerca de 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monte o laboratório</span><small>Cerca de 1 dia</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Seu primeiro controlador de domínio</span><small>2–3 dias</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundância</span><small>2–3 dias</small></span></a></li><li><a href="stage-5.html" data-stage-link="5" aria-current="page"><span class="n">5</span><span><span class="t">Objetos do diretório</span><small>3–4 dias</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes e Política de Grupo</span><small>3–4 dias</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC e LAPS</span><small>Cerca de 2 dias</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Proteja, faça backup, opere</span><small>2–3 dias</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Próximos passos</span><small>2–4 semanas</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Início do curso</a><a href="reference.html">Capítulos de referência</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Trilha de navegação"><a href="index.html">Início</a><span>/</span><a href="index.html#path">Trilha de aprendizagem</a><span>/</span><span>Etapa 5</span></nav>
+<details class="mobile-stages"><summary>Todas as 10 etapas</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Cerca de 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monte o laboratório</span><small>Cerca de 1 dia</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Seu primeiro controlador de domínio</span><small>2–3 dias</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundância</span><small>2–3 dias</small></span></a></li><li><a href="stage-5.html" data-stage-link="5" aria-current="page"><span class="n">5</span><span><span class="t">Objetos do diretório</span><small>3–4 dias</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes e Política de Grupo</span><small>3–4 dias</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC e LAPS</span><small>Cerca de 2 dias</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Proteja, faça backup, opere</span><small>2–3 dias</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Próximos passos</span><small>2–4 semanas</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Etapa 5 de 10</span>
+<h1>Objetos do diretório</h1>
+<p class="lede">Agora você preenche o diretório: uma estrutura de OUs pensada em como a universidade é administrada, sufixos UPN que correspondem aos domínios de e-mail, grupos que seguem o modelo AGDLP e contas de funcionários e alunos criadas uma a uma e em massa.</p>
+<div class="facts">
+<div><b>Tempo</b>3–4 dias</div>
+<div><b>Partes do guia</b>Capítulo 1 · Partes 11–14</div>
+<div><b>Executar em</b>DC01, salvo indicação, como CONTOSO\Administrator</div>
+</div>
+<div class="ready"><b>Pronto quando</b> os funcionários estiverem em <code>OU=Staff</code> com <code>name@contoso.edu</code>, os alunos em <code>OU=Students</code> com <code>studentno@students.contoso.edu</code>, ambos com <code>mail</code> e <code>proxyAddresses</code> correspondentes, e o grupo de helpdesk puder redefinir senhas de alunos.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-reading-distinguished-names">1. Lendo nomes distintos</h2>
+<p>Todo objeto no AD tem um <b>nome distinto (DN, distinguished name)</b>: o caminho completo, escrito do objeto até o domínio.</p>
+<div class="out"><span class="on">Anatomia</span><pre>CN=Alex Morgan,OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu
+│             │        │        │          └──────────── the domain ad.contoso.edu
+│             │        │        └ top-level OU
+│             │        └ parent OU
+│             └ the OU the user is in
+└ the object's own name (CN = common name)</pre></div>
+<p>No diagrama, da direita para a esquerda: o domínio ad.contoso.edu, a OU de nível superior, a OU pai, a OU onde o usuário está e o nome do próprio objeto (CN = nome comum). Leia o DN da direita para a esquerda para descer pela árvore. A maioria dos cmdlets recebe um DN em <code>-Path</code> ou <code>-SearchBase</code>, então você vai digitá-los o tempo todo. Um erro de digitação resulta em "Directory object not found" (objeto de diretório não encontrado).</p>
+
+<h2 id="2-design-and-create-the-ous">2. Planeje e crie as OUs</h2>
+<div class="why"><p>Monte as OUs em torno de <b>duas perguntas</b>: qual Política de Grupo deve ser aplicada aqui e quem deve poder gerenciar esses objetos? Não em torno do organograma. Faculdades mudam de nome; "os PCs de laboratório dos alunos recebem esta política, o helpdesk gerencia os alunos" continua valendo por anos.</p></div>
+<div class="tree">ad.contoso.edu
+└── CONTOSO
+    ├── Users
+    │   ├── Staff            ← docentes + funcionários administrativos
+    │   ├── Students
+    │   └── Disabled         ← desligados e formados, não sincronizados com o M365
+    ├── Groups
+    ├── Computers
+    │   ├── Staff-PCs
+    │   └── Lab-PCs          ← política rígida (etapas 6–7)
+    ├── Servers
+    ├── ServiceAccounts
+    └── Admins               ← contas privilegiadas (etapa 8)</div>
+<div class="cb"><span class="on">DC01 · crie a árvore</span><pre>$root = "DC=ad,DC=contoso,DC=edu"
+New-ADOrganizationalUnit -Name "CONTOSO" -Path $root
+$base = "OU=CONTOSO,$root"
+"Users","Groups","Computers","Servers","ServiceAccounts","Admins" | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path $base }
+"Staff","Students","Disabled" | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path "OU=Users,$base" }
+"Staff-PCs","Lab-PCs"         | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path "OU=Computers,$base" }
+Get-ADOrganizationalUnit -Filter * -SearchBase $base | Select-Object DistinguishedName</pre></div>
+
+<h3>Redirecione os contêineres padrão</h3>
+<p>Computadores novos que ingressam sem destino e usuários criados sem <code>-Path</code> vão parar nos contêineres internos <b>Computers</b> e <b>Users</b>. Eles não são OUs: não dá para vincular um GPO a eles. Redirecione-os:</p>
+<div class="cb"><span class="on">DC01 · locais padrão para objetos novos</span><pre>redircmp "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+redirusr "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p>Os dois devem imprimir <i>"Redirection was successful."</i> (o redirecionamento foi bem-sucedido).</p>
+
+<h3>Proteção contra exclusão acidental</h3>
+<p>OUs novas são protegidas. Excluir uma delas falha com "acesso negado" até você desativar a proteção, e é justamente essa a ideia. Se você errou e precisa excluir uma OU no laboratório:</p>
+<div class="cb"><span class="on">DC01 · só se você quiser mesmo excluir uma OU</span><pre>$dn = "OU=Typo,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+Set-ADOrganizationalUnit -Identity $dn -ProtectedFromAccidentalDeletion $false
+Remove-ADOrganizationalUnit -Identity $dn -Recursive -Confirm:$false</pre></div>
+
+<h2 id="3-upn-suffixes">3. Sufixos UPN</h2>
+<p>A conta de um usuário tem vários "nomes". Saber qual é qual faz muita diferença na etapa 9.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Atributo</th><th>Exemplo</th><th>Usado para</th></tr></thead>
+<tbody>
+<tr><td data-l="Atributo"><code>sAMAccountName</code></td><td data-l="Exemplo">alex.morgan</td><td data-l="Usado para">Logon no estilo antigo <code>CONTOSO\alex.morgan</code>. Máximo de 20 caracteres.</td></tr>
+<tr><td data-l="Atributo"><code>userPrincipalName</code></td><td data-l="Exemplo">alex.morgan@contoso.edu</td><td data-l="Usado para">Logon moderno; torna-se o <b>nome de entrada no Microsoft 365</b></td></tr>
+<tr><td data-l="Atributo"><code>mail</code></td><td data-l="Exemplo">alex.morgan@contoso.edu</td><td data-l="Usado para">O endereço de e-mail exibido no catálogo de endereços</td></tr>
+<tr><td data-l="Atributo"><code>proxyAddresses</code></td><td data-l="Exemplo">SMTP:alex.morgan@contoso.edu</td><td data-l="Usado para">Todos os endereços de e-mail. <code>SMTP:</code> maiúsculo = principal, <code>smtp:</code> minúsculo = aliases.</td></tr>
+<tr><td data-l="Atributo"><code>displayName</code></td><td data-l="Exemplo">Alex Morgan</td><td data-l="Usado para">O que as pessoas veem; letras acentuadas ficam aqui</td></tr>
+<tr><td data-l="Atributo"><code>cn</code> / Name</td><td data-l="Exemplo">Alex Morgan</td><td data-l="Usado para">O nome do objeto na OU (precisa ser único nessa OU)</td></tr>
+<tr><td data-l="Atributo"><code>employeeID</code></td><td data-l="Exemplo">2021001001</td><td data-l="Usado para">Vínculo com os registros do sistema acadêmico ou de RH</td></tr>
+</tbody></table></div>
+<p>Por padrão, um UPN só pode terminar em <code>@ad.contoso.edu</code>. Para usar os domínios de e-mail, adicione-os como <b>sufixos UPN alternativos</b> da floresta:</p>
+<div class="cb"><span class="on">DC01 · adicione os dois domínios de e-mail</span><pre>Get-ADForest | Set-ADForest -UPNSuffixes @{Add="contoso.edu","students.contoso.edu"}
+(Get-ADForest).UPNSuffixes</pre></div>
+<p>No <code>dsa.msc</code>, a guia <i>Account</i> (Conta) de um usuário agora oferece os dois sufixos na lista suspensa. Alternativa pela interface gráfica: <code>domain.msc</code> (Domínios e Relações de Confiança do Active Directory) → clique com o botão direito na raiz → Properties (Propriedades).</p>
+
+<h2 id="4-groups">4. Grupos</h2>
+<h3>Tipos e escopos</h3>
+<p>Grupos de <b>segurança</b> podem receber permissões. Grupos de <b>distribuição</b> servem só para listas de e-mail. O escopo controla quem pode ser membro e onde o grupo pode ser usado:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Escopo</th><th>Pode conter</th><th>Pode receber permissões em</th><th>Use para</th></tr></thead>
+<tbody>
+<tr><td data-l="Escopo"><b>Global</b></td><td data-l="Contém">Usuários e grupos globais do próprio domínio</td><td data-l="Usado em">Qualquer domínio da floresta</td><td data-l="Use para">Pessoas por função: GG-Staff, GG-Students</td></tr>
+<tr><td data-l="Escopo"><b>Domínio local</b></td><td data-l="Contém">Usuários e grupos de qualquer lugar da floresta</td><td data-l="Usado em">Somente o próprio domínio</td><td data-l="Use para">Acesso a um recurso: DL-Share-Exams-RW</td></tr>
+<tr><td data-l="Escopo"><b>Universal</b></td><td data-l="Contém">Usuários e grupos de qualquer lugar da floresta</td><td data-l="Usado em">Qualquer domínio da floresta</td><td data-l="Use para">Florestas com vários domínios; grupos do Exchange</td></tr>
+</tbody></table></div>
+
+<h3>AGDLP</h3>
+<p><b>A</b>ccounts (contas) entram em grupos <b>G</b>lobais, os grupos Globais entram em grupos de <b>D</b>omínio <b>L</b>ocal, e só os grupos de Domínio Local recebem <b>P</b>ermissões. Quando a María deixa de ser aluna e vira assistente de pesquisa, você muda a associação dela ao grupo global e todas as permissões acompanham. Você nunca edita permissões de pasta para uma pessoa.</p>
+<div class="tree">alex.morgan ─► GG-Staff ─► DL-Share-Exams-RW ─► Modificar em \\DC02\Exams
+2021001001 ─► GG-Students   (não está em DL-Share-Exams-RW → sem acesso)</div>
+<div class="cb"><span class="on">DC01 · crie os grupos usados neste guia</span><pre>$g = "OU=Groups,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+"GG-Staff","GG-Students","GG-Helpdesk","M365-Staff","M365-Students" | ForEach-Object {
+  New-ADGroup -Name $_ -GroupScope Global -GroupCategory Security -Path $g
+}
+New-ADGroup -Name "DL-Share-Exams-RW" -GroupScope DomainLocal -GroupCategory Security -Path $g -Description "Modify on \\DC02\Exams"
+Add-ADGroupMember "DL-Share-Exams-RW" -Members "GG-Staff"
+Get-ADGroup -Filter * -SearchBase $g | Select-Object Name, GroupScope</pre></div>
+
+<h3>Uma pasta compartilhada para testar</h3>
+<p>Em produção, os compartilhamentos ficam em um servidor de arquivos, nunca nos DCs. No laboratório, o DC02 serve.</p>
+<div class="cb"><span class="on">DC02 · pasta, compartilhamento e permissão NTFS para o grupo DL</span><pre>New-Item -ItemType Directory -Path C:\Shares\Exams -Force | Out-Null
+New-SmbShare -Name "Exams" -Path "C:\Shares\Exams" -FullAccess "CONTOSO\Domain Admins" -ChangeAccess "CONTOSO\DL-Share-Exams-RW"
+icacls C:\Shares\Exams /grant "CONTOSO\DL-Share-Exams-RW:(OI)(CI)M"
+Get-SmbShareAccess -Name Exams</pre></div>
+<div class="why"><p>Um compartilhamento tem duas camadas de permissão: <b>permissões de compartilhamento</b> e <b>permissões NTFS</b>. Pela rede, vale a <b>mais restritiva</b> das duas. Aqui só Domain Admins e DL-Share-Exams-RW passam pela camada de compartilhamento, então os alunos ficam bloqueados. <code>(OI)(CI)M</code> significa Modificar, herdado por arquivos (herança de objeto) e subpastas (herança de contêiner). Você testa isso a partir de um PC na etapa 6.</p></div>
+
+<h3>Delegue: o helpdesk redefine senhas de alunos</h3>
+<p>A equipe de helpdesk não deveria ser Domain Admin só para redefinir senhas. A <b>delegação</b> dá a um grupo exatamente um direito em uma OU.</p>
+<ol>
+<li>Abra o <code>dsa.msc</code>, clique com o botão direito em <b>CONTOSO → Users → Students</b> → <b>Delegate Control…</b> (Delegar Controle…)</li>
+<li>Adicione <b>GG-Helpdesk</b> → Next (Avançar).</li>
+<li>Marque <b>Reset user passwords and force password change at next logon</b> (Redefinir senhas de usuários e forçar a alteração de senha no próximo logon) → Next → Finish (Concluir).</li>
+</ol>
+<p>A mesma coisa pela linha de comando (bom para documentar):</p>
+<div class="cb"><span class="on">DC01 · delegação equivalente com dsacls</span><pre>$ou = "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+dsacls $ou /I:S /G "CONTOSO\GG-Helpdesk:CA;Reset Password;user"
+dsacls $ou /I:S /G "CONTOSO\GG-Helpdesk:RPWP;pwdLastSet;user"
+dsacls $ou /I:S /G "CONTOSO\GG-Helpdesk:RPWP;lockoutTime;user"</pre></div>
+<p><code>lockoutTime</code> permite que eles também desbloqueiem contas. Para ver quem tem direitos em uma OU: <i>Properties → Security → Advanced</i> (Propriedades → Segurança → Avançado); ative antes <i>View → Advanced Features</i> (Exibir → Recursos Avançados).</p>
+
+<h2 id="5-create-users">5. Crie usuários</h2>
+<h3>Um funcionário</h3>
+<div class="cb"><span class="on">DC01 · um único usuário funcionário</span><pre>New-ADUser -Name "Alex Morgan" -GivenName "Alex" -Surname "Morgan" -DisplayName "Alex Morgan" `
+  -SamAccountName "alex.morgan" -UserPrincipalName "alex.morgan@contoso.edu" `
+  -EmailAddress "alex.morgan@contoso.edu" -Department "Computer Science" -Title "Assistant Professor" `
+  -Path "OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -AccountPassword (Read-Host -AsSecureString "Initial password") -ChangePasswordAtLogon $true -Enabled $true
+Set-ADUser "alex.morgan" -Add @{proxyAddresses = "SMTP:alex.morgan@contoso.edu"}
+Add-ADGroupMember "GG-Staff"   -Members "alex.morgan"
+Add-ADGroupMember "M365-Staff" -Members "alex.morgan"</pre></div>
+<div class="note"><p>Digitar caracteres acentuados no console funciona bem. Se você salvar comandos em um arquivo <code>.ps1</code>, salve-o como <b>UTF-8 com BOM</b>, senão o Windows PowerShell 5.1 transforma <code>é</code> em lixo.</p></div>
+
+<h3>Alunos em massa a partir de um CSV</h3>
+<div class="cb"><span class="on">DC01 · crie um CSV de exemplo</span><pre>New-Item -ItemType Directory -Path C:\Import -Force | Out-Null
+@"
+StudentNo,FirstName,LastName
+2021001001,María,García
+2021001002,Lukas,Müller
+2021001003,Aisha,Khan
+2022002001,Wei,Chen
+2022002002,Zoë,Dubois
+"@ | Set-Content -Path C:\Import\students.csv -Encoding UTF8</pre></div>
+<div class="cb"><span class="on">DC01 · crie uma conta por linha, com senhas iniciais aleatórias</span><pre>Add-Type -AssemblyName System.Web
+$ou = "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+$out = foreach ($s in Import-Csv C:\Import\students.csv) {
+    $upn = "$($s.StudentNo)@students.contoso.edu"
+    $pwd = [System.Web.Security.Membership]::GeneratePassword(14, 2)
+    New-ADUser -Name "$($s.FirstName) $($s.LastName) ($($s.StudentNo))" `
+      -GivenName $s.FirstName -Surname $s.LastName -DisplayName "$($s.FirstName) $($s.LastName)" `
+      -SamAccountName $s.StudentNo -UserPrincipalName $upn -EmailAddress $upn -EmployeeID $s.StudentNo `
+      -Path $ou -AccountPassword (ConvertTo-SecureString $pwd -AsPlainText -Force) `
+      -ChangePasswordAtLogon $true -Enabled $true
+    Set-ADUser $s.StudentNo -Add @{proxyAddresses = "SMTP:$upn"}
+    Add-ADGroupMember "GG-Students"   -Members $s.StudentNo
+    Add-ADGroupMember "M365-Students" -Members $s.StudentNo
+    [pscustomobject]@{ StudentNo = $s.StudentNo; UPN = $upn; InitialPassword = $pwd }
+}
+$out | Export-Csv C:\Import\initial-passwords.csv -NoTypeInformation -Encoding UTF8
+$out | Format-Table</pre></div>
+<div class="why">
+<p>O número de matrícula vai no CN (<code>María García (2021001001)</code>) porque dois alunos podem ter o mesmo nome, e um CN precisa ser único na OU.</p>
+<p><code>Add-ADGroupMember</code> recebe um grupo por vez, e é por isso que há duas linhas para os dois grupos.</p>
+<p>O arquivo de senhas é sensível. Entregue as senhas e depois exclua o arquivo.</p>
+</div>
+
+<h3>Funcionários em massa com nomes acentuados</h3>
+<p>Os nomes de usuário dos funcionários vêm dos nomes, então você precisa converter letras acentuadas em ASCII simples e lidar com duas pessoas com o mesmo nome.</p>
+<div class="cb"><span class="on">DC01 · CSV de exemplo de funcionários (repare nas duas Zoë Martin)</span><pre>@"
+FirstName,LastName,Department,Title
+José,Álvarez,Business,Professor
+Zoë,Martin,Law,Assistant Professor
+Søren,Nielsen,Computer Science,Research Assistant
+Zoë,Martin,Economics,Lecturer
+"@ | Set-Content -Path C:\Import\staff.csv -Encoding UTF8</pre></div>
+<div class="cb"><span class="on">DC01 · crie as contas dos funcionários</span><pre>function ConvertTo-Ascii([string]$s) {
+  # letters that don't split into base letter + accent are mapped by hand first
+  $pairs = @(('ø','o'),('Ø','O'),('ł','l'),('Ł','L'),('ß','ss'),('æ','ae'),('Æ','AE'),('đ','d'),('Đ','D'),('ı','i'))
+  foreach ($p in $pairs) { $s = $s -creplace $p[0], $p[1] }
+  # é -> e + accent mark; then drop the accent marks
+  $d = $s.Normalize([Text.NormalizationForm]::FormD)
+  -join ($d.ToCharArray() | Where-Object { [Globalization.CharUnicodeInfo]::GetUnicodeCategory($_) -ne 'NonSpacingMark' })
+}
+Add-Type -AssemblyName System.Web
+$ou = "OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+$out = foreach ($p in Import-Csv C:\Import\staff.csv) {
+    $base = (ConvertTo-Ascii "$($p.FirstName).$($p.LastName)").ToLowerInvariant() -replace '[^a-z0-9.]', ''
+    if ($base.Length -gt 18) { $base = $base.Substring(0, 18) }
+    $sam = $base; $i = 2
+    while (Get-ADUser -Filter "SamAccountName -eq '$sam'") { $sam = "$base$i"; $i++ }
+    $upn = "$sam@contoso.edu"
+    $cn  = "$($p.FirstName) $($p.LastName)"
+    if (Get-ADUser -Filter "Name -eq '$cn'" -SearchBase $ou) { $cn = "$cn ($sam)" }
+    $pwd = [System.Web.Security.Membership]::GeneratePassword(14, 2)
+    New-ADUser -Name $cn -GivenName $p.FirstName -Surname $p.LastName -DisplayName "$($p.FirstName) $($p.LastName)" `
+      -SamAccountName $sam -UserPrincipalName $upn -EmailAddress $upn `
+      -Department $p.Department -Title $p.Title -Path $ou `
+      -AccountPassword (ConvertTo-SecureString $pwd -AsPlainText -Force) -ChangePasswordAtLogon $true -Enabled $true
+    Set-ADUser $sam -Add @{proxyAddresses = "SMTP:$upn"}
+    Add-ADGroupMember "GG-Staff"   -Members $sam
+    Add-ADGroupMember "M365-Staff" -Members $sam
+    [pscustomobject]@{ Name = "$($p.FirstName) $($p.LastName)"; Sam = $sam; UPN = $upn; InitialPassword = $pwd }
+}
+$out | Export-Csv C:\Import\staff-initial-passwords.csv -NoTypeInformation -Encoding UTF8
+$out | Format-Table</pre></div>
+<div class="out"><span class="on">Nomes de usuário esperados</span><pre>Name           Sam             UPN
+----           ---             ---
+José Álvarez   jose.alvarez    jose.alvarez@contoso.edu
+Zoë Martin     zoe.martin      zoe.martin@contoso.edu
+Søren Nielsen  soren.nielsen   soren.nielsen@contoso.edu
+Zoë Martin     zoe.martin2     zoe.martin2@contoso.edu</pre></div>
+<div class="why"><p>A forma de normalização Unicode D separa uma letra como <code>é</code> em <code>e</code> mais um acento separado, e o filtro descarta os acentos. Algumas letras (<code>ø</code>, <code>ł</code>, <code>ß</code>, o <code>ı</code> sem pingo) não se separam assim, então são mapeadas à mão primeiro. <code>-creplace</code> diferencia maiúsculas de minúsculas, então <code>ø</code> e <code>Ø</code> são mapeados separadamente.</p></div>
+
+<h2 id="6-explore-what-you-built">6. Explore o que você construiu</h2>
+<div class="cb"><span class="on">DC01 · todos com seus atributos de nome</span><pre>Get-ADUser -Filter * -SearchBase "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Properties mail, proxyAddresses |
+  Select-Object SamAccountName, UserPrincipalName, mail, @{n='proxy';e={$_.proxyAddresses -join ';'}} | Format-Table -AutoSize</pre></div>
+<div class="cb"><span class="on">DC01 · consultas úteis</span><pre>(Get-ADGroupMember GG-Students).Count
+Get-ADUser -Filter "UserPrincipalName -like '*@students.contoso.edu'" | Measure-Object
+Get-ADUser -Filter "Department -eq 'Law'" -Properties Department, Title | Select-Object Name, Title
+Get-ADUser -Filter * -Properties mail | Where-Object { $_.mail -ne $_.UserPrincipalName } | Select-Object SamAccountName, UserPrincipalName, mail</pre></div>
+<p>A última consulta não deve retornar nada: uma divergência entre <code>mail</code> e UPN causa confusão no Microsoft 365 mais tarde.</p>
+<p>No <code>dsa.msc</code>, ative <b>View → Advanced Features</b> (Exibir → Recursos Avançados), abra um usuário e veja a guia <b>Attribute Editor</b> (Editor de Atributos). Encontre <code>proxyAddresses</code>, <code>userPrincipalName</code> e <code>employeeID</code>. Essa guia mostra todos os atributos, que as guias normais escondem.</p>
+
+<h3>Prática: um aluno se forma</h3>
+<div class="cb"><span class="on">DC01 · desabilite e mova para Disabled</span><pre>Disable-ADAccount -Identity 2021001001
+Get-ADUser 2021001001 | Move-ADObject -TargetPath "OU=Disabled,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+Search-ADAccount -AccountDisabled -UsersOnly | Select-Object Name, DistinguishedName</pre></div>
+<p>Na etapa 9, esta OU fica fora da sincronização, então mover alguém para cá remove a conta dessa pessoa no Microsoft 365. Mova a aluna de volta e habilite a conta se quiser usá-la em testes futuros.</p>
+
+<h2 id="7-checkpoint">7. Ponto de verificação</h2>
+<div class="cb"><span class="on">HOST</span><pre>Checkpoint-VM -Name DC01, DC02 -SnapshotName "OUs, groups and users"</pre></div>
+
+<h2 id="troubleshooting">Solução de problemas</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Erro</th><th>Causa e solução</th></tr></thead>
+<tbody>
+<tr><td data-l="Erro">"The password does not meet the length, complexity, or history requirement"</td><td data-l="Solução">O usuário pode ter sido <b>criado desabilitado e sem senha</b>. Exclua-o (<code>Remove-ADUser</code>) e tente de novo com uma senha mais forte.</td></tr>
+<tr><td data-l="Erro">"The specified account already exists"</td><td data-l="Solução">O sAMAccountName ou o UPN já está em uso. Pesquise com <code>Get-ADUser -Filter "UserPrincipalName -eq '…'"</code>.</td></tr>
+<tr><td data-l="Erro">"An attempt was made to add an object… name that is already in use"</td><td data-l="Solução">O CN já existe nessa OU. Torne o Name único.</td></tr>
+<tr><td data-l="Erro">"Directory object not found"</td><td data-l="Solução">Erro de digitação no caminho da OU. Copie o DN de <code>Get-ADOrganizationalUnit</code>.</td></tr>
+<tr><td data-l="Erro">Os nomes aparecem como "JosÃ©"</td><td data-l="Solução">O CSV não foi lido como UTF-8. Salve-o como UTF-8 (com BOM) ou use <code>Import-Csv -Encoding UTF8</code>.</td></tr>
+<tr><td data-l="Erro">sAMAccountName rejeitado</td><td data-l="Solução">Mais de 20 caracteres ou contém <code>" / \ [ ] : ; | = , + * ? &lt; &gt;</code>.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Autoavaliação</h2>
+<details class="q"><summary>Por que não dá para vincular um GPO ao contêiner interno Users?</summary><div>Ele é um contêiner (CN=Users), não uma OU. GPOs só podem ser vinculados a sites, domínios e OUs.</div></details>
+<details class="q"><summary>Qual atributo se torna o nome de entrada no Microsoft 365?</summary><div><code>userPrincipalName</code>.</div></details>
+<details class="q"><summary>O que significa "SMTP:" em maiúsculas em proxyAddresses?</summary><div>Que esse endereço é o principal (o endereço de resposta). As entradas <code>smtp:</code> em minúsculas são aliases.</div></details>
+<details class="q"><summary>No AGDLP, qual grupo recebe a permissão da pasta?</summary><div>O grupo de domínio local (DL-…). Os usuários entram em grupos globais, que entram no grupo DL.</div></details>
+<details class="q"><summary>Uma aluna está só no GG-Students. Ela consegue abrir \\DC02\Exams?</summary><div>Não. As permissões de compartilhamento só permitem Domain Admins e DL-Share-Exams-RW, e vale a mais restritiva entre compartilhamento e NTFS.</div></details>
+<details class="q"><summary>Por que delegar em vez de tornar o helpdesk Domain Admin?</summary><div>Privilégio mínimo: eles recebem exatamente "redefinir senhas em Students", nada que possa danificar o domínio.</div></details>
+
+</article>
+<div class="complete"><p>Passou na verificação "Pronto quando"?</p><button class="btn" id="mark-done" data-n="5" type="button" aria-pressed="false">Marcar a etapa 5 como concluída</button></div>
+<p class="reportline">Algo errado, confuso ou desatualizado nesta página? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BPT%5D%20Stage%205%3A%20&amp;page=pt-br%2Fstage-5.html&amp;language=Portugu%C3%AAs%20%28Brasil%29">Relatar um problema</a></p>
+<nav class="pager" aria-label="Etapa anterior e próxima"><a href="stage-4.html"><small>Anterior · Etapa 4</small><b>← Redundância</b></a><a class="next" href="stage-6.html"><small>Próxima · Etapa 6</small><b>Clientes e Política de Grupo →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Nesta página"><h2>Nesta página</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>A Contoso University e todos os nomes, domínios, endereços IP e números de telefone deste curso são fictícios. Sem afiliação com a Microsoft nem endosso dela. Os comandos são voltados ao Windows Server 2025, Windows 11 e Microsoft Entra.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BPT%5D%20Stage%205%3A%20&amp;page=pt-br%2Fstage-5.html&amp;language=Portugu%C3%AAs%20%28Brasil%29">Relatar um problema</a> · Feito por <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

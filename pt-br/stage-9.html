@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etapa 9: Microsoft 365 híbrido · AD Hybrid Lab</title>
+<meta name="description" content="O AD do seu laboratório encontra a nuvem. Você cria um locatário de teste, verifica um domínio, prepara os usuários, monta o servidor de sincronização, instala o Entra Connect Sync, licencia usuários por meio de grupos e entra no Outlook na Web com uma senha do AD.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Etapa 9: Microsoft 365 híbrido · AD Hybrid Lab">
+<meta property="og:description" content="O AD do seu laboratório encontra a nuvem. Você cria um locatário de teste, verifica um domínio, prepara os usuários, monta o servidor de sincronização, instala o Entra Connect Sync, licencia usuários por meio de grupos e entra no Outlook na Web com uma senha do AD.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-9.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-9.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-9.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-9.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-9.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-9.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-9.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Principal"><a href="index.html#path" aria-current="page">Trilha</a><a href="reference.html">Referência</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Idioma: Português (Brasil)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>PT</span></summary><ul><li><a href="../stage-9.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-9.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-9.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../de/stage-9.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-9.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-9.html" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Alternar entre tema claro e escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Trilha de aprendizagem"><h2>Trilha de aprendizagem</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Cerca de 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monte o laboratório</span><small>Cerca de 1 dia</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Seu primeiro controlador de domínio</span><small>2–3 dias</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundância</span><small>2–3 dias</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos do diretório</span><small>3–4 dias</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes e Política de Grupo</span><small>3–4 dias</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC e LAPS</span><small>Cerca de 2 dias</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Proteja, faça backup, opere</span><small>2–3 dias</small></span></a></li><li><a href="stage-9.html" data-stage-link="9" aria-current="page"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Próximos passos</span><small>2–4 semanas</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Início do curso</a><a href="reference.html">Capítulos de referência</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Trilha de navegação"><a href="index.html">Início</a><span>/</span><a href="index.html#path">Trilha de aprendizagem</a><span>/</span><span>Etapa 9</span></nav>
+<details class="mobile-stages"><summary>Todas as 10 etapas</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Cerca de 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monte o laboratório</span><small>Cerca de 1 dia</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Seu primeiro controlador de domínio</span><small>2–3 dias</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundância</span><small>2–3 dias</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos do diretório</span><small>3–4 dias</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes e Política de Grupo</span><small>3–4 dias</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC e LAPS</span><small>Cerca de 2 dias</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Proteja, faça backup, opere</span><small>2–3 dias</small></span></a></li><li><a href="stage-9.html" data-stage-link="9" aria-current="page"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Próximos passos</span><small>2–4 semanas</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Etapa 9 de 10</span>
+<h1>Microsoft 365 híbrido</h1>
+<p class="lede">O AD do seu laboratório encontra a nuvem. Você cria um locatário de teste, verifica um domínio, prepara os usuários, monta o servidor de sincronização, instala o Entra Connect Sync, licencia usuários por meio de grupos e entra no Outlook na Web com uma senha do AD.</p>
+<div class="facts">
+<div><b>Tempo</b>1–2 semanas (o DNS e a criação das caixas de correio envolvem espera)</div>
+<div><b>Partes do guia</b>Capítulo 1 · Parte 21, depois o Capítulo 3</div>
+<div><b>Você precisa de</b>Um locatário de avaliação do Microsoft 365 e um domínio barato que seja seu</div>
+</div>
+<div class="ready"><b>Pronto quando</b> o Alex entrar em <code>outlook.office.com</code> com a senha do AD, uma senha alterada no AD funcionar na nuvem em poucos minutos e mover um aluno para <code>OU=Disabled</code> removê-lo do Microsoft 365.</div>
+</header>
+<article class="doc">
+
+<h2 id="0-before-you-start">0. Antes de começar</h2>
+<div class="note warn"><p><b>Nunca conecte o laboratório ao locatário ou aos domínios reais da sua organização.</b> Um domínio só pode ser verificado em um locatário. Se o domínio da sua organização já está no locatário de produção dela, você não pode adicioná-lo ao seu, e não deve tentar.</p></div>
+<p>Então, nesta etapa:</p>
+<ul>
+<li><b><code>yourlab.com</code></b> representa o domínio barato que você compra para o laboratório (qualquer registrador, qualquer terminação). Substitua-o em tudo o que vem abaixo.</li>
+<li>Os funcionários usam <code>name@yourlab.com</code> (no lugar de <code>contoso.edu</code>).</li>
+<li>Os alunos usam <code>studentno@students.yourlab.com</code> (no lugar de <code>students.contoso.edu</code>). Um subdomínio é gratuito e se comporta da mesma forma para fins de aprendizado.</li>
+</ul>
+<p>A seção 11 mostra como cada passo corresponde ao ambiente real da universidade.</p>
+
+<h2 id="1-create-the-trial-tenant">1. Crie o locatário de avaliação</h2>
+<p>Inscreva-se você mesmo em uma avaliação gratuita do <b>Microsoft 365 Business Premium</b> (pesquise no site da Microsoft). Ela inclui 25 licenças por um mês com Exchange Online, aplicativos do Office, <b>Entra ID P1</b> (necessário para o write-back de senha e para o Acesso Condicional na etapa 10) e Intune.</p>
+<ul>
+<li>Você vai escolher um nome de locatário e receber uma conta de administrador como <code>admin@yourlabtenant.onmicrosoft.com</code>. Esse <b>Administrador Global somente na nuvem</b> é sua conta de emergência: funciona mesmo quando a sincronização ou o AD estão quebrados. Nunca sincronize nada por cima dela.</li>
+<li>Locatários novos vêm com os <b>Security defaults</b> (Padrões de segurança) ativados, então todo usuário é solicitado a configurar o aplicativo Microsoft Authenticator. Tudo bem; a etapa 10 explica isso.</li>
+<li>Mantenha pequeno o número de usuários do laboratório (menos de 25) para que as licenças sejam suficientes.</li>
+</ul>
+
+<h2 id="2-add-and-verify-your-domain">2. Adicione e verifique seu domínio</h2>
+<ol>
+<li>Microsoft 365 admin center (Centro de administração do Microsoft 365) → <b>Settings → Domains → Add domain</b> (Configurações → Domínios → Adicionar domínio) → <code>yourlab.com</code>.</li>
+<li>Escolha a verificação por <b>registro TXT</b>. Na página de DNS do seu registrador, adicione o registro TXT exibido (<code>MS=ms12345678</code>). Clique em <b>Verify</b> (Verificar); o DNS pode levar de minutos a uma hora.</li>
+<li>Quando perguntado como conectar, escolha <b>Add your own DNS records</b> (Adicionar seus próprios registros DNS). Anote os registros listados; você os adiciona na seção 8.</li>
+<li>Repita <b>Add domain</b> para <code>students.yourlab.com</code>. Um subdomínio de um domínio verificado normalmente é verificado automaticamente.</li>
+</ol>
+<div class="cb"><span class="on">SEU PC · verifique o DNS de fora</span><pre>Resolve-DnsName yourlab.com -Type TXT</pre></div>
+
+<h2 id="3-prepare-ad">3. Prepare o AD</h2>
+<h3>Sufixos UPN e endereços para os domínios do laboratório</h3>
+<div class="cb"><span class="on">DC01 · adicione os sufixos do laboratório</span><pre>Get-ADForest | Set-ADForest -UPNSuffixes @{Add="yourlab.com","students.yourlab.com"}
+(Get-ADForest).UPNSuffixes</pre></div>
+<div class="cb"><span class="on">DC01 · passe funcionários e alunos para os domínios do laboratório</span><pre>$staff    = "OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+$students = "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+Get-ADUser -SearchBase $staff -Filter * | ForEach-Object {
+  $n = "$($_.SamAccountName)@yourlab.com"
+  Set-ADUser $_ -UserPrincipalName $n -EmailAddress $n -Replace @{ proxyAddresses = "SMTP:$n"; c = "US" }
+}
+Get-ADUser -SearchBase $students -Filter * | ForEach-Object {
+  $n = "$($_.SamAccountName)@students.yourlab.com"
+  Set-ADUser $_ -UserPrincipalName $n -EmailAddress $n -Replace @{ proxyAddresses = "SMTP:$n"; c = "US" }
+}
+Get-ADUser -Filter * -SearchBase "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Properties mail |
+  Select-Object SamAccountName, UserPrincipalName, mail</pre></div>
+<div class="why"><p><code>c = "US"</code> é o código de país de duas letras; use o seu (por exemplo, BR). Todo usuário licenciado precisa de um <b>local de uso</b>; o licenciamento baseado em grupo usa o país do locatário quando o usuário não tem um, mas defini-lo no AD é uma boa prática.</p></div>
+
+<h3>Garanta que os usuários consigam entrar com uma senha conhecida</h3>
+<p>Usuários criados com "deve alterar a senha no próximo logon" sincronizam a senha <i>temporária</i>. Entre uma vez no LAB-PC01 como Alex e como um aluno para que eles definam senhas reais, ou redefina-as:</p>
+<div class="cb"><span class="on">DC01 · dê ao Alex uma senha que você conheça, sem troca obrigatória</span><pre>Set-ADAccountPassword alex.morgan -Reset -NewPassword (Read-Host -AsSecureString "New password")
+Set-ADUser alex.morgan -ChangePasswordAtLogon $false</pre></div>
+
+<h3>Verifique a qualidade dos dados com o IdFix</h3>
+<p>A ferramenta gratuita <b>IdFix</b> da Microsoft (publicada no GitHub da Microsoft) varre o AD em busca do que a nuvem rejeita: endereços duplicados, caracteres inválidos, formatos de UPN incorretos. Execute-a no DC01, clique em <b>Query</b> e corrija tudo o que ela apontar nas OUs Staff e Students. Em um diretório com 30.000 alunos, este passo economiza dias.</p>
+
+<h2 id="4-build-sync01">4. Monte o SYNC01</h2>
+<div class="note"><p>O servidor de sincronização guarda credenciais que podem alterar qualquer usuário sincronizado. Trate-o como <b>Camada 0</b>, igual a um DC: mantenha-o atualizado, tenha poucos administradores e não instale mais nada nele.</p></div>
+<div class="cb"><span class="on">SYNC01 · IP, DNS, nome (Windows Server 2025 já instalado na etapa 2)</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.20 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10, 10.10.10.11
+Set-TimeZone -Id "UTC"   # or your own zone: Get-TimeZone -ListAvailable
+Rename-Computer -NewName SYNC01 -Restart</pre></div>
+<div class="cb"><span class="on">SYNC01 · ingresse em OU=Servers</span><pre>Add-Computer -DomainName "ad.contoso.edu" -OUPath "OU=Servers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -Credential (Get-Credential "CONTOSO\Administrator") -Restart</pre></div>
+<p>Entre como <code>CONTOSO\Administrator</code> (um Enterprise Admin, que o assistente exige) e instale as atualizações do Windows.</p>
+
+<h2 id="5-install-entra-connect-sync">5. Instale o Entra Connect Sync</h2>
+<p>No SYNC01, abra o Edge e entre no <b>Microsoft Entra admin center</b> (Centro de administração do Microsoft Entra, entra.microsoft.com) com o administrador do locatário. Vá para <i>Identity → Hybrid management → Microsoft Entra Connect → Connect Sync</i> (Identidade → Gerenciamento híbrido → Microsoft Entra Connect → Connect Sync) e baixe o instalador. Execute-o e siga estas telas:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tela</th><th>Escolha</th><th>Por quê</th></tr></thead>
+<tbody>
+<tr><td data-l="Tela">Express Settings (Configurações Expressas)</td><td data-l="Escolha"><b>Customize</b> (Personalizar)</td><td data-l="Por quê">O modo expresso sincroniza todas as OUs, inclusive Admins e Disabled</td></tr>
+<tr><td data-l="Tela">Install required components (Instalar componentes necessários)</td><td data-l="Escolha">Padrões → Install</td><td data-l="Por quê">Instala um pequeno banco de dados SQL local para o mecanismo de sincronização</td></tr>
+<tr><td data-l="Tela">User sign-in (Entrada do usuário)</td><td data-l="Escolha"><b>Password Hash Synchronization</b> (Sincronização de Hash de Senha), marque <b>Enable single sign-on</b> (Habilitar logon único)</td><td data-l="Por quê">A opção mais simples e resiliente; SSO para os PCs do domínio</td></tr>
+<tr><td data-l="Tela">Connect to Microsoft Entra ID (Conectar ao Microsoft Entra ID)</td><td data-l="Escolha"><code>admin@yourlabtenant.onmicrosoft.com</code></td><td data-l="Por quê">Exige Administrador Global ou Administrador de Identidade Híbrida</td></tr>
+<tr><td data-l="Tela">Connect your directories (Conectar seus diretórios)</td><td data-l="Escolha">Floresta <code>ad.contoso.edu</code> → Add Directory → <b>Create new AD account</b> (Criar nova conta do AD) → <code>CONTOSO\Administrator</code></td><td data-l="Por quê">O assistente cria uma conta de conector com poucos privilégios (MSOL_…) para ler o AD</td></tr>
+<tr><td data-l="Tela">Entra sign-in configuration (Configuração de entrada do Entra)</td><td data-l="Escolha">Atributo <b>userPrincipalName</b>; marque <b>Continue without matching all UPN suffixes</b> (Continuar sem corresponder todos os sufixos UPN)</td><td data-l="Por quê">yourlab.com aparece como Verified; os domínios contoso aparecem como Not Added, o que não é problema porque nenhum usuário sincronizado os usa agora</td></tr>
+<tr><td data-l="Tela">Domain and OU filtering (Filtragem de domínio e OU)</td><td data-l="Escolha"><b>Sync selected</b>: marque só <b>Staff</b>, <b>Students</b>, <b>Groups</b></td><td data-l="Por quê">Disabled, Admins, ServiceAccounts e Servers ficam de fora</td></tr>
+<tr><td data-l="Tela">Uniquely identifying your users (Identificar seus usuários de forma exclusiva)</td><td data-l="Escolha">Padrões (usuários representados uma única vez; deixar o Azure gerenciar a âncora de origem)</td><td data-l="Por quê">Usa <code>ms-DS-ConsistencyGuid</code> para ligar cada usuário da nuvem ao seu objeto do AD para sempre</td></tr>
+<tr><td data-l="Tela">Filter users and devices (Filtrar usuários e dispositivos)</td><td data-l="Escolha">Synchronize all users and devices (Sincronizar todos os usuários e dispositivos)</td><td data-l="Por quê">O filtro de OU já limita o escopo</td></tr>
+<tr><td data-l="Tela">Optional features (Recursos opcionais)</td><td data-l="Escolha">Password hash sync ✓, <b>Password writeback</b> (write-back de senha) ✓</td><td data-l="Por quê">O write-back permite que redefinições de senha na nuvem cheguem ao AD</td></tr>
+<tr><td data-l="Tela">Enable single sign-on (Habilitar logon único)</td><td data-l="Escolha">Enter credentials → <code>CONTOSO\Administrator</code></td><td data-l="Por quê">Cria a conta de computador AZUREADSSOACC para o SSO Contínuo (Seamless SSO)</td></tr>
+<tr><td data-l="Tela">Ready to configure (Pronto para configurar)</td><td data-l="Escolha">Marque <b>Start the synchronization process</b> (Iniciar o processo de sincronização) → Install</td><td data-l="Por quê">Executa a primeira sincronização completa imediatamente</td></tr>
+</tbody></table></div>
+
+<h2 id="6-verify-the-sync">6. Verifique a sincronização</h2>
+<div class="cb"><span class="on">SYNC01 · agendador e uma sincronização delta manual</span><pre>Get-ADSyncScheduler | Select-Object SyncCycleEnabled, CurrentlyEffectiveSyncCycleInterval, NextSyncCycleStartTimeInUTC
+Start-ADSyncSyncCycle -PolicyType Delta</pre></div>
+<div class="out"><span class="on">Esperado</span><pre>SyncCycleEnabled CurrentlyEffectiveSyncCycleInterval NextSyncCycleStartTimeInUTC
+---------------- ----------------------------------- ---------------------------
+            True 00:30:00                            03/12/2026 13:12:44
+
+Result
+------
+Success</pre></div>
+<p>Abra o <b>Synchronization Service</b> (Serviço de Sincronização) pelo menu Iniciar. A guia <b>Operations</b> (Operações) lista cada execução (Import, Synchronization, Export) com um status. <i>success</i> é o que você quer; clique em qualquer linha com erros para ver qual objeto falhou e por quê.</p>
+<h3>Na nuvem</h3>
+<ul>
+<li>Centro de administração do Entra → <b>Users → All users</b> (Usuários → Todos os usuários): o Alex e os alunos aparecem com <b>On-premises sync enabled: Yes</b> (Sincronização local habilitada: Sim). O adm-alex.morgan <b>não</b> aparece (OU Admins).</li>
+<li><b>Groups → All groups</b> (Grupos → Todos os grupos): GG-Staff, M365-Staff, M365-Students… com origem <i>Windows Server AD</i>.</li>
+<li><i>Identity → Hybrid management → Microsoft Entra Connect</i>: status da sincronização, horário da última sincronização, Password Hash Sync e Seamless SSO habilitados.</li>
+</ul>
+<p>Tente editar o nome de um usuário sincronizado no portal: o campo fica esmaecido. A fonte de autoridade é o AD.</p>
+<div class="cb"><span class="on">SEU PC (opcional) · liste os usuários sincronizados com o Microsoft Graph PowerShell</span><pre>Install-Module Microsoft.Graph.Users -Scope CurrentUser
+Connect-MgGraph -Scopes "User.Read.All"
+Get-MgUser -All -Property DisplayName, UserPrincipalName, OnPremisesSyncEnabled |
+  Where-Object OnPremisesSyncEnabled | Format-Table DisplayName, UserPrincipalName</pre></div>
+
+<h2 id="7-license-users-through-groups">7. Licencie usuários por meio de grupos</h2>
+<ol>
+<li>Centro de administração do Entra → <b>Groups → All groups → M365-Staff → Licenses → + Assignments</b> (Grupos → Todos os grupos → M365-Staff → Licenças → + Atribuições).</li>
+<li>Selecione <b>Microsoft 365 Business Premium</b> → Save (Salvar). Repita para <b>M365-Students</b>.</li>
+<li>Abra o Alex → <b>Licenses</b> (Licenças): aparece <i>Inherited (M365-Staff)</i> (Herdada).</li>
+</ol>
+<div class="why"><p>A partir de agora, adicionar alguém ao grupo M365-Students do <b>AD</b> licencia essa pessoa na nuvem na próxima sincronização. Ninguém mexe no portal usuário por usuário. Erros de licenciamento (licenças insuficientes, local de uso ausente) aparecem na página Licenses do grupo.</p></div>
+<p>Em cerca de 30 minutos, as caixas de correio aparecem no <b>Exchange admin center → Mailboxes</b> (Centro de administração do Exchange → Caixas de correio). O OneDrive e o Teams são criados no primeiro uso.</p>
+
+<h2 id="8-mail-dns-records">8. Registros DNS de e-mail</h2>
+<p>Adicione no seu registrador os registros que o centro de administração listou na seção 2, para os <b>dois</b> domínios:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tipo</th><th>Nome</th><th>Valor (exemplo)</th></tr></thead>
+<tbody>
+<tr><td data-l="Tipo">MX</td><td data-l="Nome">@</td><td data-l="Valor"><code>yourlab-com.mail.protection.outlook.com</code>, prioridade 0</td></tr>
+<tr><td data-l="Tipo">CNAME</td><td data-l="Nome">autodiscover</td><td data-l="Valor"><code>autodiscover.outlook.com</code></td></tr>
+<tr><td data-l="Tipo">TXT</td><td data-l="Nome">@</td><td data-l="Valor"><code>v=spf1 include:spf.protection.outlook.com -all</code></td></tr>
+<tr><td data-l="Tipo">CNAME ×2</td><td data-l="Nome">selector1._domainkey, selector2._domainkey</td><td data-l="Valor">No portal do Defender → Email authentication (Autenticação de email) → DKIM</td></tr>
+<tr><td data-l="Tipo">TXT</td><td data-l="Nome">_dmarc</td><td data-l="Valor"><code>v=DMARC1; p=none</code> para começar; endureça depois</td></tr>
+</tbody></table></div>
+<div class="cb"><span class="on">SEU PC · confirme que estão no ar</span><pre>Resolve-DnsName yourlab.com -Type MX
+Resolve-DnsName autodiscover.yourlab.com
+Resolve-DnsName yourlab.com -Type TXT</pre></div>
+
+<h2 id="9-test-sign-in-and-passwords">9. Teste a entrada e as senhas</h2>
+<ol>
+<li>No seu PC, abra uma janela privada do navegador → <code>outlook.office.com</code> → <code>alex.morgan@yourlab.com</code> e a <b>senha do AD</b> dele.</li>
+<li>Os padrões de segurança pedem ao Alex que configure o Authenticator. Faça isso (a etapa 10 trata de MFA com calma).</li>
+<li>Envie um e-mail do Alex para um aluno; entre como o aluno e responda.</li>
+</ol>
+<div class="cb"><span class="on">DC01 · troque a senha do Alex no AD e teste a nova na nuvem depois de ~2 minutos</span><pre>Set-ADAccountPassword alex.morgan -Reset -NewPassword (Read-Host -AsSecureString "Another new password")</pre></div>
+<div class="why"><p>A sincronização de hash de senha roda a cada <b>2 minutos</b>, separada da sincronização de objetos de 30 minutos. O que é enviado é um hash do hash, nunca a própria senha.</p></div>
+
+<h3>Redefinição de senha por autoatendimento com write-back</h3>
+<ol>
+<li>Centro de administração do Entra → <b>Protection → Password reset → Properties</b> (Proteção → Redefinição de senha → Propriedades): Selected (Selecionado) → <b>M365-Staff</b>.</li>
+<li><b>On-premises integration</b> (Integração local): <i>Enable password write back for synced users</i> (Habilitar o write-back de senha para usuários sincronizados) = Yes.</li>
+<li>Como Alex, acesse <code>aka.ms/sspr</code>, confirme a identidade com o Authenticator e defina uma nova senha.</li>
+<li>Entre no LAB-PC01 com essa nova senha: ela chegou ao AD.</li>
+</ol>
+
+<h3>SSO Contínuo no LAB-PC01</h3>
+<p>O SSO Contínuo (Seamless SSO) precisa de uma URL na zona de Intranet do navegador. Crie um GPO vinculado a <b>OU=Users</b>:</p>
+<ul>
+<li><i>User Configuration → Policies → Administrative Templates → Windows Components → Internet Explorer → Internet Control Panel → Security Page → Site to Zone Assignment List</i> (Configuração do Usuário → Políticas → Modelos Administrativos → Componentes do Windows → Internet Explorer → Painel de Controle da Internet → Página de Segurança → Lista de Atribuições de Site a Zona): adicione <code>https://autologon.microsoftazuread-sso.com</code> com o valor <code>1</code>.</li>
+<li><i>… → Security Page → Intranet Zone → Allow updates to status bar via script</i> (Zona da Intranet → Permitir atualizações da barra de status por script): Enabled (Habilitado).</li>
+</ul>
+<p>Entre no LAB-PC01 como Alex, abra o Edge → <code>office.com</code> → informe o endereço dele: ele entra sem pedido de senha. O <b>ingresso híbrido</b> da etapa 10 oferece um SSO ainda melhor.</p>
+
+<h2 id="10-the-account-lifecycle">10. O ciclo de vida das contas</h2>
+<div class="cb"><span class="on">DC01 · um aluno se forma</span><pre>Get-ADUser 2021001003 | Move-ADObject -TargetPath "OU=Disabled,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<div class="cb"><span class="on">SYNC01 · sincronize agora em vez de esperar</span><pre>Start-ADSyncSyncCycle -PolicyType Delta</pre></div>
+<p>O usuário sai do escopo, então o usuário na nuvem é <b>excluído</b>: ele aparece em <i>Users → Deleted users</i> (Usuários → Usuários excluídos) por 30 dias, com a caixa de correio. Mova-o de volta e sincronize de novo em até 30 dias, e ele é restaurado com os dados.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Ação no AD</th><th>Efeito no Microsoft 365</th></tr></thead>
+<tbody>
+<tr><td data-l="AD">Desabilitar a conta</td><td data-l="Nuvem">Entrada bloqueada, licença e caixa de correio mantidas</td></tr>
+<tr><td data-l="AD">Mover para fora das OUs sincronizadas</td><td data-l="Nuvem">Usuário excluído temporariamente (exclusão reversível), recuperável por 30 dias</td></tr>
+<tr><td data-l="AD">Remover de M365-Students</td><td data-l="Nuvem">Licença removida; caixa de correio excluída após um período de carência</td></tr>
+<tr><td data-l="AD">Excluir a conta</td><td data-l="Nuvem">Exclusão reversível, como sair do escopo</td></tr>
+</tbody></table></div>
+<div class="note"><p>Por padrão, o Entra Connect se recusa a exportar mais de <b>500 exclusões</b> em uma execução (proteção contra exclusão acidental). Se alguém desmarcar uma OU com 10.000 alunos, a sincronização para em vez de excluir todos.</p></div>
+
+<h2 id="11-mapping-the-lab-to-production">11. Do laboratório para a produção</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Laboratório</th><th>Produção</th></tr></thead>
+<tbody>
+<tr><td data-l="Laboratório">Avaliação do Business Premium</td><td data-l="Produção">O locatário da organização; para uma instituição de ensino, licenças educacionais A1/A3/A5. <b>A1 = só Office para web e dispositivos móveis</b>; os aplicativos da área de trabalho exigem A3/A5 ou o benefício para estudantes.</td></tr>
+<tr><td data-l="Laboratório"><code>yourlab.com</code></td><td data-l="Produção"><code>contoso.edu</code> (funcionários), verificado no locatário da universidade</td></tr>
+<tr><td data-l="Laboratório"><code>students.yourlab.com</code></td><td data-l="Produção"><code>students.contoso.edu</code> (ou um domínio separado para alunos), verificado no mesmo locatário</td></tr>
+<tr><td data-l="Laboratório">Um único SYNC01</td><td data-l="Produção">Um servidor ativo mais um segundo em <b>modo de preparo</b> (staging mode) como reserva; Entra Connect Health para monitoramento</td></tr>
+<tr><td data-l="Laboratório">A troca do MX é instantânea</td><td data-l="Produção">A migração do e-mail é planejada, comunicada e feita fora do horário de expediente. Se existir Exchange local, é um projeto de migração Exchange Hybrid.</td></tr>
+</tbody></table></div>
+
+<h2 id="troubleshooting">Solução de problemas</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problema</th><th>Solução</th></tr></thead>
+<tbody>
+<tr><td data-l="Problema">Os usuários aparecem como <code>…@yourlabtenant.onmicrosoft.com</code></td><td data-l="Solução">O sufixo UPN deles não estava verificado no momento da sincronização. Verifique o domínio e execute uma sincronização delta; o UPN é atualizado.</td></tr>
+<tr><td data-l="Problema">Um usuário não aparece de jeito nenhum</td><td data-l="Solução">Ele está fora das OUs sincronizadas, ou o objeto tem um erro de exportação. Verifique a guia Operations e o IdFix.</td></tr>
+<tr><td data-l="Problema">Erro de sincronização "AttributeValueMustBeUnique"</td><td data-l="Solução">Dois objetos compartilham um proxyAddress ou UPN. Encontre o duplicado com <code>Get-ADUser -Filter "proxyAddresses -eq 'smtp:x@yourlab.com'"</code>.</td></tr>
+<tr><td data-l="Problema">A nova senha do AD não funciona na nuvem</td><td data-l="Solução">Aguarde 2–5 minutos. Procure eventos de sincronização de senha no log de eventos de Aplicativo do SYNC01; execute de novo o assistente → <i>Troubleshoot</i> (Solucionar problemas).</td></tr>
+<tr><td data-l="Problema">A licença não foi aplicada</td><td data-l="Solução">Não sobraram licenças suficientes ou não há local de uso. Veja os erros por usuário na página Licenses do grupo.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Autoavaliação</h2>
+<details class="q"><summary>Por que você não deve usar o domínio real da sua organização em um locatário de laboratório?</summary><div>Um domínio só pode ser verificado em um locatário. Se a produção já o tem, você não consegue adicioná-lo, e um laboratório nunca deve conseguir afetar usuários reais.</div></details>
+<details class="q"><summary>Por que Customize e não Express no assistente?</summary><div>O Express sincroniza todas as OUs. Você precisa da filtragem por OU para manter de fora Admins, Disabled e as contas de serviço.</div></details>
+<details class="q"><summary>Por que o servidor de sincronização é Camada 0?</summary><div>Ele pode alterar todas as identidades sincronizadas e guarda uma credencial que lê o AD; comprometê-lo é quase comprometer o domínio.</div></details>
+<details class="q"><summary>Com que frequência senhas e objetos são sincronizados?</summary><div>Hashes de senha a cada 2 minutos; objetos a cada 30 minutos (ou sob demanda com <code>Start-ADSyncSyncCycle</code>).</div></details>
+<details class="q"><summary>Um aluno se forma. Desabilitar ou tirar do escopo?</summary><div>Desabilitar bloqueia a entrada, mas mantém a licença e a caixa de correio. Tirar do escopo exclui o usuário na nuvem (recuperável por 30 dias). É uma decisão de política; muitas universidades dão um período de carência antes.</div></details>
+<details class="q"><summary>O que impede que uma alteração errada no filtro de OU exclua milhares de usuários?</summary><div>O limite de exclusão acidental (500 por padrão).</div></details>
+
+</article>
+<div class="complete"><p>Passou na verificação "Pronto quando"?</p><button class="btn" id="mark-done" data-n="9" type="button" aria-pressed="false">Marcar a etapa 9 como concluída</button></div>
+<p class="reportline">Algo errado, confuso ou desatualizado nesta página? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BPT%5D%20Stage%209%3A%20&amp;page=pt-br%2Fstage-9.html&amp;language=Portugu%C3%AAs%20%28Brasil%29">Relatar um problema</a></p>
+<nav class="pager" aria-label="Etapa anterior e próxima"><a href="stage-8.html"><small>Anterior · Etapa 8</small><b>← Proteja, faça backup, opere</b></a><a class="next" href="stage-10.html"><small>Próxima · Etapa 10</small><b>Próximos passos →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Nesta página"><h2>Nesta página</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>A Contoso University e todos os nomes, domínios, endereços IP e números de telefone deste curso são fictícios. Sem afiliação com a Microsoft nem endosso dela. Os comandos são voltados ao Windows Server 2025, Windows 11 e Microsoft Entra.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BPT%5D%20Stage%209%3A%20&amp;page=pt-br%2Fstage-9.html&amp;language=Portugu%C3%AAs%20%28Brasil%29">Relatar um problema</a> · Feito por <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

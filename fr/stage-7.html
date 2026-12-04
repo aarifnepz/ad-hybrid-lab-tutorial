@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Étape 7 : Admin local, UAC et LAPS · AD Hybrid Lab</title>
+<meta name="description" content="Vous vivez vous-même la situation « taper .\administrator à l'invite UAC », voyez exactement ce qu'elle fait, comprenez pourquoi un mot de passe partagé est dangereux, et le remplacez par Windows LAPS : un mot de passe unique et renouvelé pour chaque PC, que le support lit dans AD.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Étape 7 : Admin local, UAC et LAPS · AD Hybrid Lab">
+<meta property="og:description" content="Vous vivez vous-même la situation « taper .\administrator à l'invite UAC », voyez exactement ce qu'elle fait, comprenez pourquoi un mot de passe partagé est dangereux, et le remplacez par Windows LAPS : un mot de passe unique et renouvelé pour chaque PC, que le support lit dans AD.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-7.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-7.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-7.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-7.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-7.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-7.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-7.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Navigation principale"><a href="index.html#path" aria-current="page">Parcours</a><a href="reference.html">Référence</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Langue : Français"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>FR</span></summary><ul><li><a href="../stage-7.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-7.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-7.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-7.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-7.html" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="../tr/stage-7.html" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Basculer entre le thème clair et le thème sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Parcours d'apprentissage"><h2>Parcours d'apprentissage</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Les fondamentaux</span><small>Environ 1 semaine</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monter le labo</span><small>Environ 1 jour</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Votre premier contrôleur de domaine</span><small>2–3 jours</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redondance</span><small>2–3 jours</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objets de l'annuaire</span><small>3–4 jours</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients et stratégie de groupe</span><small>3–4 jours</small></span></a></li><li><a href="stage-7.html" data-stage-link="7" aria-current="page"><span class="n">7</span><span><span class="t">Admin local, UAC et LAPS</span><small>Environ 2 jours</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Sécuriser, sauvegarder, exploiter</span><small>2–3 jours</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 en hybride</span><small>1–2 semaines</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Et ensuite ?</span><small>2–4 semaines</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Accueil du cours</a><a href="reference.html">Chapitres de référence</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><a href="index.html#path">Parcours d'apprentissage</a><span>/</span><span>Étape 7</span></nav>
+<details class="mobile-stages"><summary>Les 10 étapes</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Les fondamentaux</span><small>Environ 1 semaine</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monter le labo</span><small>Environ 1 jour</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Votre premier contrôleur de domaine</span><small>2–3 jours</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redondance</span><small>2–3 jours</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objets de l'annuaire</span><small>3–4 jours</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients et stratégie de groupe</span><small>3–4 jours</small></span></a></li><li><a href="stage-7.html" data-stage-link="7" aria-current="page"><span class="n">7</span><span><span class="t">Admin local, UAC et LAPS</span><small>Environ 2 jours</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Sécuriser, sauvegarder, exploiter</span><small>2–3 jours</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 en hybride</span><small>1–2 semaines</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Et ensuite ?</span><small>2–4 semaines</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Étape 7 sur 10</span>
+<h1>Admin local, UAC et LAPS</h1>
+<p class="lede">Vous vivez vous-même la situation « taper <code>.\administrator</code> à l'invite UAC », voyez exactement ce qu'elle fait, comprenez pourquoi un mot de passe partagé est dangereux, et le remplacez par Windows LAPS : un mot de passe unique et renouvelé pour chaque PC, que le support lit dans AD.</p>
+<div class="facts">
+<div><b>Durée</b>Environ 2 jours</div>
+<div><b>Partie du guide</b>Chapitre 2</div>
+<div><b>Machines</b>DC01, LAB-PC01 (dans OU=Lab-PCs)</div>
+</div>
+<div class="ready"><b>Validé quand</b> <code>Get-LapsADPassword LAB-PC01 -AsPlainText</code> renvoie un mot de passe, vous l'utilisez pour une élévation en tant qu'Alex, le mot de passe change de lui-même après le délai de grâce, et un compte du support peut le lire alors qu'Alex ne le peut pas.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-two-account-databases-on-one-pc">1. Deux bases de comptes sur un même PC</h2>
+<p>Un PC joint à un domaine possède toujours sa propre petite base de comptes, la <b>SAM</b>. Un nom de compte peut donc désigner deux choses différentes :</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Compte local</th><th>Compte de domaine</th></tr></thead>
+<tbody>
+<tr><td data-l="">Stocké dans</td><td data-l="Local">La SAM propre au PC</td><td data-l="Domaine">AD, sur les DC</td></tr>
+<tr><td data-l="">Existe sur</td><td data-l="Local">Ce seul PC</td><td data-l="Domaine">Tous les PC joints au domaine</td></tr>
+<tr><td data-l="">S'écrit</td><td data-l="Local"><code>.\Administrator</code> = <code>LAB-PC01\Administrator</code></td><td data-l="Domaine"><code>CONTOSO\alex.morgan</code> ou <code>alex.morgan@contoso.edu</code></td></tr>
+<tr><td data-l="">Besoin d'un DC pour se connecter</td><td data-l="Local">Non</td><td data-l="Domaine">Oui (ou informations d'identification mises en cache)</td></tr>
+</tbody></table></div>
+<p><b>Le point signifie « cet ordinateur ».</b> Sur un PC du domaine, un simple <code>Administrator</code> est généralement interprété comme <code>CONTOSO\Administrator</code>, l'administrateur du <i>domaine</i>. Taper un mot de passe Domain Admin sur un PC étudiant est exactement ce que vous ne devez jamais faire (l'étape 8 explique pourquoi).</p>
+
+<h3>Observez-le</h3>
+<p>Connectez-vous à LAB-PC01 avec le compte local de l'étape 6 : nom d'utilisateur <code>.\localadmin</code>.</p>
+<div class="cb"><span class="on">LAB-PC01 (en tant que .\localadmin, PowerShell administrateur) · utilisateurs et administrateurs locaux</span><pre>Get-LocalUser | Select-Object Name, Enabled, SID
+Get-LocalGroupMember -Group "Administrators"</pre></div>
+<div class="out"><span class="on">Résultat attendu (SID raccourcis)</span><pre>Name               Enabled SID
+----               ------- ---
+Administrator      False   S-1-5-21-…-500
+DefaultAccount     False   S-1-5-21-…-503
+Guest              False   S-1-5-21-…-501
+localadmin         True    S-1-5-21-…-1001
+WDAGUtilityAccount False   S-1-5-21-…-504
+
+ObjectClass Name                      PrincipalSource
+----------- ----                      ---------------
+User        LAB-PC01\Administrator    Local
+User        LAB-PC01\localadmin       Local
+Group       CONTOSO\Domain Admins     ActiveDirectory</pre></div>
+<p>L'<b>Administrator</b> intégré (son SID se termine toujours par <b>-500</b>) est désactivé par défaut sous Windows 11. <b>CONTOSO\Domain Admins</b> a été ajouté quand le PC a rejoint le domaine.</p>
+
+<h2 id="2-experience-over-the-shoulder-elevation">2. Vivre l'élévation « par-dessus l'épaule »</h2>
+<p>Pour cet exercice, activez l'Administrator intégré avec un mot de passe temporaire. LAPS prendra le contrôle de ce mot de passe à la section 4.</p>
+<div class="cb"><span class="on">LAB-PC01 (en tant que .\localadmin, admin) · activer l'Administrator intégré</span><pre>Enable-LocalUser -Name Administrator
+Set-LocalUser -Name Administrator -Password (Read-Host -AsSecureString "Temporary password")</pre></div>
+<p>Déconnectez-vous et connectez-vous en tant que <code>alex.morgan@contoso.edu</code> (un utilisateur standard). Ouvrez une fenêtre PowerShell normale :</p>
+<div class="cb"><span class="on">LAB-PC01 (en tant qu'Alex, fenêtre normale) · notez ces valeurs</span><pre>whoami
+$env:USERPROFILE
+whoami /groups | Select-String "Mandatory"
+Get-PSDrive S</pre></div>
+<p>Demandez maintenant une fenêtre élevée :</p>
+<div class="cb"><span class="on">LAB-PC01 (en tant qu'Alex) · déclenche l'UAC</span><pre>Start-Process powershell -Verb RunAs</pre></div>
+<p>Comme Alex n'est pas administrateur, l'UAC affiche une <b>demande d'informations d'identification</b> au lieu de Oui/Non. Choisissez <i>More choices → Use a different account</i> (Plus de choix → Utiliser un autre compte), tapez <code>.\Administrator</code> et le mot de passe temporaire. Dans la nouvelle fenêtre :</p>
+<div class="cb"><span class="on">LAB-PC01 (fenêtre élevée) · comparer</span><pre>whoami
+$env:USERPROFILE
+whoami /groups | Select-String "Mandatory"
+Get-PSDrive S</pre></div>
+<div class="out"><span class="on">Ce que vous verrez</span><pre>                 Alex's window                  Elevated window
+whoami           contoso\alex.morgan            lab-pc01\administrator
+USERPROFILE      C:\Users\alex.morgan           C:\Users\Administrator
+Integrity        Medium Mandatory Level        High Mandatory Level
+Get-PSDrive S    S: \\DC02\Exams               Cannot find drive 'S'</pre></div>
+<div class="why">
+<p>La fenêtre élevée appartient à un <b>autre utilisateur</b>, dans sa propre session d'ouverture, posée sur le bureau d'Alex. C'est pourquoi :</p>
+<ul>
+<li>Les <b>programmes d'installation par utilisateur</b> (nombreux sont ceux qui écrivent dans <code>AppData</code>) s'installent dans <code>C:\Users\Administrator</code>, et Alex ne voit jamais l'application. Utilisez la version « tous les utilisateurs » ou MSI.</li>
+<li><b>Les lecteurs mappés d'Alex n'existent pas</b> dans cette session. Copiez le programme d'installation dans <code>C:\Temp</code> ou utilisez <code>\\DC02\Exams\setup.exe</code>, jamais <code>S:\setup.exe</code>.</li>
+</ul>
+</div>
+
+<h2 id="3-why-one-shared-password-is-dangerous">3. Pourquoi un mot de passe partagé est dangereux</h2>
+<p>De nombreuses organisations déploient tous leurs PC avec le même mot de passe Administrator local. Alors :</p>
+<ol>
+<li>Un attaquant (ou un étudiant curieux) obtient les droits d'administration sur <b>un</b> PC.</li>
+<li>Il extrait de ce PC le <b>hachage</b> du mot de passe de l'Administrator local.</li>
+<li>Windows accepte le hachage lui-même comme preuve d'identité sur le réseau (<b>pass-the-hash</b>). Le même hachage ouvre <b>tous</b> les PC ayant ce mot de passe, sans rien avoir à casser.</li>
+<li>Sur l'un de ces PC, un Domain Admin s'est connecté récemment. Ses informations d'identification sont récupérées en mémoire, et tout le domaine tombe.</li>
+</ol>
+<p>Ce chemin de mouvement latéral apparaît dans une grande partie des intrusions réelles. Le remède : <b>aucun PC ne doit partager son mot de passe d'administrateur local avec un autre</b>. Le faire à la main pour des centaines de PC de salles informatiques est impossible, et c'est à cela que sert LAPS.</p>
+
+<h2 id="4-set-up-windows-laps">4. Mettre en place Windows LAPS</h2>
+<p>Windows LAPS est intégré à Windows 11 et à Windows Server 2019 et versions ultérieures. Chaque PC génère un mot de passe aléatoire pour son compte local géré, l'écrit dans <b>son propre objet ordinateur</b> dans AD, et le change selon une planification. Seules les personnes que vous autorisez peuvent le lire.</p>
+
+<h3>Phase 1 : préparer AD</h3>
+<div class="cb"><span class="on">DC01 · étendre le schéma, laisser les ordinateurs écrire leur propre mot de passe</span><pre>Update-LapsADSchema -Confirm:$false
+Set-LapsADComputerSelfPermission -Identity "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<div class="why"><p>La mise à jour du schéma ajoute aux objets ordinateur des attributs comme <code>msLAPS-Password</code> et <code>msLAPS-PasswordExpirationTime</code>. Elle exige les droits Schema Admins, que possède CONTOSO\Administrator. L'autorisation « self » permet à chaque PC d'écrire uniquement dans son propre objet. Elle est définie sur OU=Computers et héritée par Lab-PCs et Staff-PCs.</p></div>
+
+<h3>Phase 2 : décider qui peut lire les mots de passe</h3>
+<p>GG-Helpdesk existe depuis l'étape 5. Créez une personne du support et donnez au groupe le droit de lecture :</p>
+<div class="cb"><span class="on">DC01 · utilisateur du support + autorisation de lecture LAPS</span><pre>New-ADUser -Name "Sam Taylor (Helpdesk)" -GivenName "Sam" -Surname "Taylor" -SamAccountName "helpdesk.sam" `
+  -UserPrincipalName "helpdesk.sam@contoso.edu" -Path "OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -AccountPassword (Read-Host -AsSecureString "Password") -Enabled $true
+Add-ADGroupMember "GG-Helpdesk" -Members "helpdesk.sam"
+Set-LapsADReadPasswordPermission -Identity "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -AllowedPrincipals "CONTOSO\GG-Helpdesk"
+Find-LapsADExtendedRights -Identity "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p><code>Find-LapsADExtendedRights</code> liste qui peut lire les mots de passe LAPS sur cette UO : <b>Domain Admins</b> et <b>GG-Helpdesk</b>.</p>
+
+<h3>Phase 3 : la stratégie LAPS (GPO)</h3>
+<div class="cb"><span class="on">DC01 · créer et lier la GPO</span><pre>New-GPO -Name "LAPS Policy" | New-GPLink -Target "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p>Modifiez-la dans <code>gpmc.msc</code> : <i>Computer Configuration → Policies → Administrative Templates → System → LAPS</i> (Configuration ordinateur → Stratégies → Modèles d'administration → Système → LAPS). Définissez :</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Paramètre</th><th>Valeur</th><th>Pourquoi</th></tr></thead>
+<tbody>
+<tr><td data-l="Paramètre">Configure password backup directory (Configurer le répertoire de sauvegarde des mots de passe)</td><td data-l="Valeur">Enabled (Activé) → <b>Active Directory</b></td><td data-l="Pourquoi">Stocker le mot de passe sur l'objet ordinateur</td></tr>
+<tr><td data-l="Paramètre">Password Settings (Paramètres de mot de passe)</td><td data-l="Valeur">Activé. Complexité : majuscules + minuscules + chiffres + caractères spéciaux. Longueur <b>20</b>. Âge <b>30</b> jours.</td><td data-l="Pourquoi">Long, aléatoire, renouvelé chaque mois</td></tr>
+<tr><td data-l="Paramètre">Post-authentication actions (Actions post-authentification)</td><td data-l="Valeur">Activé. Délai de grâce <b>1</b> heure (labo). Action : <b>Reset the password and logoff the managed account</b> (réinitialiser le mot de passe et déconnecter le compte géré).</td><td data-l="Pourquoi">Un mot de passe utilisé, et peut-être vu, est jeté</td></tr>
+<tr><td data-l="Paramètre">Do not allow password expiration time longer than required by policy (Ne pas autoriser une expiration plus longue que celle exigée par la stratégie)</td><td data-l="Valeur">Activé</td><td data-l="Pourquoi">Empêche quiconque de repousser l'expiration</td></tr>
+<tr><td data-l="Paramètre">Name of administrator account to manage (Nom du compte administrateur à gérer)</td><td data-l="Valeur">Not configured (Non configuré)</td><td data-l="Pourquoi">Gérer l'Administrator intégré (-500)</td></tr>
+</tbody></table></div>
+<p>En production, un délai de grâce de 8 à 24 heures est courant, pour que le support puisse terminer des tâches plus longues.</p>
+<div class="note"><p><b>Facultatif, plus sûr :</b> <i>Enable password encryption</i> (Activer le chiffrement du mot de passe) stocke le mot de passe chiffré dans AD. Par défaut, seuls les Domain Admins peuvent alors le déchiffrer : définissez donc aussi <i>Configure authorized password decryptors</i> (Configurer les déchiffreurs de mot de passe autorisés) sur <code>CONTOSO\GG-Helpdesk</code>.</p></div>
+
+<h3>Phase 4 : appliquer sur le PC</h3>
+<div class="cb"><span class="on">LAB-PC01 (admin, par exemple en tant que .\localadmin) · appliquer et traiter LAPS maintenant</span><pre>gpupdate /force
+Invoke-LapsPolicyProcessing
+Get-WinEvent -LogName "Microsoft-Windows-LAPS/Operational" -MaxEvents 10 | Format-Table TimeCreated, Id, Message -Wrap</pre></div>
+<p>Cherchez les messages indiquant que le mot de passe a été mis à jour et sauvegardé dans Active Directory. Ici, les erreurs signifient généralement que la GPO ne s'est pas appliquée (vérifiez <code>gpresult /r /scope computer</code>) ou que l'autorisation « self » manque.</p>
+
+<h3>Phase 5 : lire le mot de passe</h3>
+<div class="cb"><span class="on">DC01 · en tant que Domain Admin</span><pre>Get-LapsADPassword -Identity "LAB-PC01" -AsPlainText</pre></div>
+<div class="out"><span class="on">Résultat attendu (les valeurs diffèrent)</span><pre>ComputerName        : LAB-PC01
+DistinguishedName   : CN=LAB-PC01,OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu
+Account             : Administrator
+Password            : 7k#Qe2…(20 characters)
+PasswordUpdateTime  : 03/12/2026 14:05:11
+ExpirationTimestamp : 02/01/2027 14:05:11
+Source              : CleartextPassword
+DecryptionStatus    : NotApplicable</pre></div>
+<p>Avec le chiffrement activé (voir la note ci-dessus), Source affiche <code>EncryptedPassword</code> et DecryptionStatus affiche <code>Success</code>.</p>
+<p>Par l'interface graphique : dans <code>dsa.msc</code>, ouvrez l'objet ordinateur LAB-PC01. Un onglet <b>LAPS</b> affiche le mot de passe, son expiration et un bouton <b>Expire now</b> (Expirer maintenant).</p>
+<p>Le mot de passe temporaire défini à la section 2 ne fonctionne plus : LAPS l'a remplacé.</p>
+
+<h3>Phase 6 : l'utiliser comme le ferait le support</h3>
+<ol>
+<li>Connectez-vous à LAB-PC01 en tant qu'Alex.</li>
+<li>Exécutez <code>Start-Process powershell -Verb RunAs</code>, saisissez <code>.\Administrator</code> et le mot de passe LAPS.</li>
+<li>Faites quelque chose « d'administrateur », puis fermez la fenêtre.</li>
+<li>Après le délai de grâce d'une heure, LAPS définit un nouveau mot de passe et ferme la session de l'Administrator.</li>
+</ol>
+<div class="cb"><span class="on">DC01 · une heure plus tard, PasswordUpdateTime a changé</span><pre>Get-LapsADPassword -Identity "LAB-PC01" -AsPlainText | Select-Object Password, PasswordUpdateTime</pre></div>
+
+<h3>Phase 7 : qui peut le lire ?</h3>
+<p>Le module PowerShell LAPS est intégré à LAB-PC01. Connectez-vous-y en tant que <code>helpdesk.sam@contoso.edu</code> :</p>
+<div class="cb"><span class="on">LAB-PC01 (en tant que helpdesk.sam) · autorisé</span><pre>Get-LapsADPassword -Identity "LAB-PC01" -AsPlainText</pre></div>
+<p>Le mot de passe s'affiche. Déconnectez-vous, connectez-vous en tant qu'Alex et exécutez la même commande : aucun mot de passe n'est renvoyé (ou vous obtenez une erreur d'accès). C'est l'autorisation de la phase 2 qui fonctionne.</p>
+
+<h3>Forcer un nouveau mot de passe</h3>
+<div class="cb"><span class="on">DC01 · le faire expirer maintenant ; le PC le change à son prochain cycle de stratégie</span><pre>Set-LapsADPasswordExpirationTime -Identity "LAB-PC01"</pre></div>
+<div class="cb"><span class="on">LAB-PC01 (admin) · ou le changer immédiatement depuis le PC</span><pre>Reset-LapsPassword</pre></div>
+
+<h2 id="5-alternative-a-named-helpdesk-admin-group">5. Alternative : un groupe nominatif d'administrateurs du support</h2>
+<p>Un <code>.\Administrator</code> partagé ne peut pas vous dire <b>qui</b> a fait l'élévation. De nombreuses organisations donnent aussi au support ses propres comptes d'administration, valables uniquement sur les postes de travail.</p>
+<div class="cb"><span class="on">DC01 · groupe d'administration des postes et compte admin pour Sam</span><pre>New-ADGroup -Name "GG-Workstation-Admins" -GroupScope Global -GroupCategory Security -Path "OU=Groups,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+New-ADUser -Name "adm-ws-sam" -SamAccountName "adm-ws-sam" -UserPrincipalName "adm-ws-sam@contoso.edu" `
+  -Path "OU=Admins,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -AccountPassword (Read-Host -AsSecureString "Password") -Enabled $true
+Add-ADGroupMember "GG-Workstation-Admins" -Members "adm-ws-sam"
+New-GPO -Name "Workstation Local Admins" | New-GPLink -Target "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p>Modifiez <b>Workstation Local Admins</b> : <i>Computer Configuration → Preferences → Control Panel Settings → Local Users and Groups</i> (Configuration ordinateur → Préférences → Paramètres du Panneau de configuration → Utilisateurs et groupes locaux) → New → <b>Local Group</b> (Nouveau → Groupe local). Action <b>Update</b> (Mettre à jour), Group name <b>Administrators (built-in)</b> (Administrateurs (intégré)), Members → Add (Membres → Ajouter) <code>CONTOSO\GG-Workstation-Admins</code>. OK.</p>
+<div class="cb"><span class="on">LAB-PC01 · après gpupdate /force et un redémarrage</span><pre>Get-LocalGroupMember -Group "Administrators"</pre></div>
+<p>Le groupe apparaît maintenant dans la liste. À une invite UAC, Sam tape <code>CONTOSO\adm-ws-sam</code>. Le journal Sécurité du PC enregistre ce compte : vous savez donc qui c'était.</p>
+<div class="note warn"><p>Gardez les comptes <code>adm-ws-</code> en dehors de Domain Admins. Si un PC sur lequel ils ont été utilisés est compromis, l'attaquant obtient les droits d'administration du poste, pas le domaine.</p></div>
+
+<h2 id="6-optional-no-elevation-at-all-on-student-labs">6. Facultatif : aucune élévation dans les salles étudiantes</h2>
+<p>Sur les PC des salles informatiques, les étudiants ne devraient même jamais voir de demande d'informations d'identification.</p>
+<div class="cb"><span class="on">DC01 · refuser automatiquement les demandes d'élévation des utilisateurs standard sur Lab-PCs</span><pre>Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System" `
+  -ValueName "ConsentPromptBehaviorUser" -Type DWord -Value 0</pre></div>
+<p>Valeur <code>0</code> = refuser automatiquement, <code>3</code> = demander les informations d'identification (par défaut). Dans l'interface graphique, il s'agit de <i>Security Options → User Account Control: Behavior of the elevation prompt for standard users</i> (Options de sécurité → Contrôle de compte d'utilisateur : comportement de l'invite d'élévation pour les utilisateurs standard). La contrepartie : le support ne peut pas non plus faire d'élévation par-dessus l'épaule sur ces PC ; il se connecte avec son compte d'administration ou utilise des outils de déploiement.</p>
+
+<h2 id="7-the-long-term-answer">7. La réponse à long terme</h2>
+<p>Taper des mots de passe pour chaque installation ne tient pas la route avec des centaines de PC. Les logiciels doivent arriver sans que personne n'ait à faire d'élévation :</p>
+<ul>
+<li><b>Installation de logiciels par GPO :</b> attribuez un MSI à une UO ; il s'installe au démarrage.</li>
+<li><b>Intune + Company Portal</b> (Portail d'entreprise, étape 10) : les utilisateurs choisissent des applications approuvées ; elles s'installent en tant que SYSTEM.</li>
+<li><b>Configuration Manager</b> : sur site, avec le Software Center (Centre logiciel).</li>
+<li><b>Endpoint Privilege Management</b> : permet à un utilisateur d'élever une application approuvée sans mot de passe.</li>
+</ul>
+
+<h2 id="troubleshooting">Dépannage</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problème</th><th>Solution</th></tr></thead>
+<tbody>
+<tr><td data-l="Problème">Pas de dossier LAPS dans l'éditeur de GPO</td><td data-l="Solution">Modifiez la GPO sur DC01 (Server 2025 dispose des modèles). Les outils plus anciens ont besoin des fichiers ADMX LAPS d'une version récente de Windows.</td></tr>
+<tr><td data-l="Problème"><code>Get-LapsADPassword</code> n'affiche aucun mot de passe</td><td data-l="Solution">Le PC n'a pas encore fait de sauvegarde (consultez son journal d'événements LAPS), ou vous n'avez pas l'autorisation de lecture, ou le chiffrement est activé et vous n'êtes pas un déchiffreur autorisé.</td></tr>
+<tr><td data-l="Problème">Le journal LAPS indique un accès refusé lors de l'écriture dans AD</td><td data-l="Solution"><code>Set-LapsADComputerSelfPermission</code> n'a pas été exécuté sur une UO située au-dessus de l'ordinateur.</td></tr>
+<tr><td data-l="Problème">.\Administrator indique « account is disabled » (compte désactivé)</td><td data-l="Solution">LAPS gère le mot de passe, pas l'état activé. Activez le compte (section 2), ou par GPO en production.</td></tr>
+<tr><td data-l="Problème">Application installée, mais Alex ne la voit pas</td><td data-l="Solution">C'était une installation par utilisateur dans le profil Administrator. Utilisez le programme d'installation pour toute la machine.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Autoévaluation</h2>
+<details class="q"><summary>Quelle différence y a-t-il entre .\Administrator et Administrator sur un PC du domaine ?</summary><div><code>.\Administrator</code> est le compte local de la SAM du PC. Un simple <code>Administrator</code> est généralement résolu comme le compte de domaine CONTOSO\Administrator.</div></details>
+<details class="q"><summary>Pourquoi le programme d'installation élevé ne voit-il pas S: ?</summary><div>Il s'exécute sous un autre utilisateur, dans une autre session d'ouverture ; S: appartient à la session d'Alex.</div></details>
+<details class="q"><summary>Qu'est-ce qui permet au pass-the-hash de se propager d'un PC à l'autre ?</summary><div>Le fait que tous les PC aient le même mot de passe d'administrateur local : le même hachage fonctionne partout.</div></details>
+<details class="q"><summary>Où LAPS stocke-t-il le mot de passe ?</summary><div>Dans des attributs de l'objet ordinateur du PC lui-même, dans AD.</div></details>
+<details class="q"><summary>Que font les actions post-authentification ?</summary><div>Après l'utilisation du compte géré, LAPS attend le délai de grâce, puis réinitialise le mot de passe (et déconnecte le compte), si bien qu'un mot de passe vu cesse de fonctionner.</div></details>
+<details class="q"><summary>Pourquoi préférer CONTOSO\adm-ws-sam à .\Administrator ?</summary><div>Il est personnel et traçable, et peut être supprimé quand Sam s'en va, sans toucher à aucun PC.</div></details>
+
+</article>
+<div class="complete"><p>Vous avez réussi la vérification « Validé quand » ?</p><button class="btn" id="mark-done" data-n="7" type="button" aria-pressed="false">Marquer l'étape 7 comme terminée</button></div>
+<p class="reportline">Une erreur, un passage peu clair ou obsolète sur cette page ? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BFR%5D%20Stage%207%3A%20&amp;page=fr%2Fstage-7.html&amp;language=Fran%C3%A7ais">Signaler un problème</a></p>
+<nav class="pager" aria-label="Étape précédente et suivante"><a href="stage-6.html"><small>Précédente · Étape 6</small><b>← Clients et stratégie de groupe</b></a><a class="next" href="stage-8.html"><small>Suivante · Étape 8</small><b>Sécuriser, sauvegarder, exploiter →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University, ainsi que tous les noms, domaines, adresses IP et numéros de téléphone de ce cours, sont fictifs. Ce cours n'est ni affilié à Microsoft ni approuvé par Microsoft. Les commandes ciblent Windows Server 2025, Windows 11 et Microsoft Entra.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BFR%5D%20Stage%207%3A%20&amp;page=fr%2Fstage-7.html&amp;language=Fran%C3%A7ais">Signaler un problème</a> · Réalisé par <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

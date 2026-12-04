@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aşama 9: Microsoft 365 ile hibrit · AD Hybrid Lab</title>
+<meta name="description" content="Laboratuvar AD'niz bulutla buluşuyor. Bir test kiracısı oluşturur, bir etki alanını doğrular, kullanıcıları hazırlar, eşitleme sunucusunu kurar, Entra Connect Sync'i yükler, kullanıcıları gruplar üzerinden lisanslar ve bir AD parolasıyla Outlook on the web'de oturum açarsınız.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aşama 9: Microsoft 365 ile hibrit · AD Hybrid Lab">
+<meta property="og:description" content="Laboratuvar AD'niz bulutla buluşuyor. Bir test kiracısı oluşturur, bir etki alanını doğrular, kullanıcıları hazırlar, eşitleme sunucusunu kurar, Entra Connect Sync'i yükler, kullanıcıları gruplar üzerinden lisanslar ve bir AD parolasıyla Outlook on the web'de oturum açarsınız.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-9.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-9.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-9.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-9.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-9.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-9.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-9.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Ana menü"><a href="index.html#path" aria-current="page">Öğrenme yolu</a><a href="reference.html">Referans</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>TR</span></summary><ul><li><a href="../stage-9.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-9.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-9.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-9.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-9.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-9.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Açık ve koyu tema arasında geçiş yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Öğrenme yolu"><h2>Öğrenme yolu</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9" aria-current="page"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Kurs ana sayfası</a><a href="reference.html">Referans bölümleri</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="İçerik haritası"><a href="index.html">Ana sayfa</a><span>/</span><a href="index.html#path">Öğrenme yolu</a><span>/</span><span>Aşama 9</span></nav>
+<details class="mobile-stages"><summary>10 aşamanın tümü</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9" aria-current="page"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Aşama 9 / 10</span>
+<h1>Microsoft 365 ile hibrit</h1>
+<p class="lede">Laboratuvar AD'niz bulutla buluşuyor. Bir test kiracısı oluşturur, bir etki alanını doğrular, kullanıcıları hazırlar, eşitleme sunucusunu kurar, Entra Connect Sync'i yükler, kullanıcıları gruplar üzerinden lisanslar ve bir AD parolasıyla Outlook on the web'de oturum açarsınız.</p>
+<div class="facts">
+<div><b>Süre</b>1–2 hafta (DNS ve posta kutusu oluşturma bekleme gerektirir)</div>
+<div><b>Kılavuz kısımları</b>1. Bölüm · Kısım 21, ardından 3. Bölüm</div>
+<div><b>Gerekenler</b>Bir Microsoft 365 deneme kiracısı ve size ait ucuz bir alan adı</div>
+</div>
+<div class="ready"><b>Hazır olma ölçütü:</b> Alex AD parolasıyla <code>outlook.office.com</code>'da oturum açabiliyor, AD'de değiştirilen bir parola dakikalar içinde bulutta çalışıyor ve bir öğrenciyi <code>OU=Disabled</code>'a taşımak onu Microsoft 365'ten kaldırıyor.</div>
+</header>
+<article class="doc">
+
+<h2 id="0-before-you-start">0. Başlamadan önce</h2>
+<div class="note warn"><p><b>Laboratuvarı asla kuruluşunuzun gerçek kiracısına veya etki alanlarına bağlamayın.</b> Bir etki alanı yalnızca tek bir kiracıda doğrulanabilir. Kuruluşunuzun etki alanı zaten üretim kiracısındaysa onu kendi kiracınıza ekleyemezsiniz ve bunu denememelisiniz.</p></div>
+<p>Bu yüzden bu aşamada:</p>
+<ul>
+<li><b><code>yourlab.com</code></b>, laboratuvar için satın aldığınız ucuz alan adını temsil eder (herhangi bir kayıt kuruluşu, herhangi bir uzantı). Aşağıdaki her yerde kendi alan adınızla değiştirin.</li>
+<li>Personel <code>name@yourlab.com</code> kullanır (<code>contoso.edu</code> yerine).</li>
+<li>Öğrenciler <code>studentno@students.yourlab.com</code> kullanır (<code>students.contoso.edu</code> yerine). Alt etki alanı ücretsizdir ve öğrenme açısından aynı şekilde davranır.</li>
+</ul>
+<p>11. bölüm, her adımın gerçek bir üniversite kurulumuna nasıl karşılık geldiğini gösterir.</p>
+
+<h2 id="1-create-the-trial-tenant">1. Deneme kiracısını oluşturun</h2>
+<p>Ücretsiz bir <b>Microsoft 365 Business Premium</b> denemesine kendiniz kaydolun (Microsoft'un sitesinde arayın). Bir ay süreyle 25 lisans içerir: Exchange Online, Office uygulamaları, <b>Entra ID P1</b> (parola geri yazma ve 10. aşamadaki Koşullu Erişim için gerekir) ve Intune.</p>
+<ul>
+<li>Bir kiracı adı seçer ve <code>admin@yourlabtenant.onmicrosoft.com</code> gibi bir yönetici hesabı alırsınız. Bu <b>yalnızca bulutta bulunan Global Administrator</b> (Genel Yönetici) hesabı acil durum erişim hesabınızdır: eşitleme veya AD bozuk olduğunda bile çalışır. Üzerine asla eşitleme yapmayın.</li>
+<li>Yeni kiracılarda <b>Security defaults</b> (güvenlik varsayılanları) açıktır; bu yüzden her kullanıcıdan Microsoft Authenticator uygulamasını kurması istenir. Bu sorun değil; 10. aşama bunu açıklıyor.</li>
+<li>Lisanslar yetsin diye laboratuvar kullanıcılarının sayısını az tutun (25'in altında).</li>
+</ul>
+
+<h2 id="2-add-and-verify-your-domain">2. Etki alanınızı ekleyin ve doğrulayın</h2>
+<ol>
+<li>Microsoft 365 admin center (Microsoft 365 yönetim merkezi) → <b>Settings → Domains → Add domain</b> (Ayarlar → Etki alanları → Etki alanı ekle) → <code>yourlab.com</code>.</li>
+<li>Doğrulama yöntemi olarak <b>TXT kaydını</b> seçin. Kayıt kuruluşunuzun DNS sayfasında gösterilen TXT kaydını (<code>MS=ms12345678</code>) ekleyin. <b>Verify</b> (Doğrula) düğmesine tıklayın (DNS birkaç dakikadan bir saate kadar sürebilir).</li>
+<li>Nasıl bağlanacağınız sorulduğunda <b>Add your own DNS records</b> (Kendi DNS kayıtlarınızı ekleyin) seçeneğini seçin. Listelenen kayıtları not edin; bunları 8. bölümde ekleyeceksiniz.</li>
+<li><b>Add domain</b> adımını <code>students.yourlab.com</code> için tekrarlayın. Doğrulanmış bir etki alanının alt etki alanı genellikle otomatik olarak doğrulanır.</li>
+</ol>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · DNS'i dışarıdan kontrol edin</span><pre>Resolve-DnsName yourlab.com -Type TXT</pre></div>
+
+<h2 id="3-prepare-ad">3. AD'yi hazırlayın</h2>
+<h3>Laboratuvar etki alanları için UPN sonekleri ve adresler</h3>
+<div class="cb"><span class="on">DC01 · laboratuvar soneklerini ekleyin</span><pre>Get-ADForest | Set-ADForest -UPNSuffixes @{Add="yourlab.com","students.yourlab.com"}
+(Get-ADForest).UPNSuffixes</pre></div>
+<div class="cb"><span class="on">DC01 · personeli ve öğrencileri laboratuvar etki alanlarına taşıyın</span><pre>$staff    = "OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+$students = "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+Get-ADUser -SearchBase $staff -Filter * | ForEach-Object {
+  $n = "$($_.SamAccountName)@yourlab.com"
+  Set-ADUser $_ -UserPrincipalName $n -EmailAddress $n -Replace @{ proxyAddresses = "SMTP:$n"; c = "US" }
+}
+Get-ADUser -SearchBase $students -Filter * | ForEach-Object {
+  $n = "$($_.SamAccountName)@students.yourlab.com"
+  Set-ADUser $_ -UserPrincipalName $n -EmailAddress $n -Replace @{ proxyAddresses = "SMTP:$n"; c = "US" }
+}
+Get-ADUser -Filter * -SearchBase "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Properties mail |
+  Select-Object SamAccountName, UserPrincipalName, mail</pre></div>
+<div class="why"><p><code>c = "US"</code> iki harfli ülke kodudur; kendi ülkenizinkini kullanın (Türkiye için TR). Lisanslanan her kullanıcının bir <b>kullanım konumu</b> olmalıdır; kullanıcıda yoksa grup tabanlı lisanslama kiracının ülkesini kullanır, ancak bunu AD'de ayarlamak iyi bir uygulamadır.</p></div>
+
+<h3>Kullanıcıların bilinen bir parolayla oturum açabildiğinden emin olun</h3>
+<p>"Sonraki oturum açışta parola değiştirilmeli" seçeneğiyle oluşturulan kullanıcılar <i>geçici</i> parolalarını eşitler. Gerçek parolalarını belirlemeleri için LAB-PC01'de bir kez Alex ve bir öğrenci olarak oturum açın veya parolalarını sıfırlayın:</p>
+<div class="cb"><span class="on">DC01 · Alex'e bildiğiniz bir parola verin, zorunlu değişiklik olmadan</span><pre>Set-ADAccountPassword alex.morgan -Reset -NewPassword (Read-Host -AsSecureString "New password")
+Set-ADUser alex.morgan -ChangePasswordAtLogon $false</pre></div>
+
+<h3>Veri kalitesini IdFix ile kontrol edin</h3>
+<p>Microsoft'un ücretsiz <b>IdFix</b> aracı (Microsoft'un GitHub hesabında yayımlanır), AD'yi bulutun reddettiği şeyler için tarar: yinelenen adresler, geçersiz karakterler, hatalı UPN biçimleri. Aracı DC01'de çalıştırın, <b>Query</b>'ye tıklayın ve Staff ile Students OU'larında bildirdiği her şeyi düzeltin. 30.000 öğrencili bir dizinde bu adım günler kazandırır.</p>
+
+<h2 id="4-build-sync01">4. SYNC01'i kurun</h2>
+<div class="note"><p>Eşitleme sunucusu, eşitlenen her kullanıcıyı değiştirebilecek kimlik bilgilerini tutar. Onu bir DC gibi <b>Tier 0</b> olarak ele alın: güncelleştirin, yönetici sayısını az tutun, başka hiçbir şey yüklemeyin.</p></div>
+<div class="cb"><span class="on">SYNC01 · IP, DNS, ad (Windows Server 2025 2. aşamada zaten yüklendi)</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.20 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10, 10.10.10.11
+Set-TimeZone -Id "UTC"   # or your own zone: Get-TimeZone -ListAvailable
+Rename-Computer -NewName SYNC01 -Restart</pre></div>
+<div class="cb"><span class="on">SYNC01 · OU=Servers içine katın</span><pre>Add-Computer -DomainName "ad.contoso.edu" -OUPath "OU=Servers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -Credential (Get-Credential "CONTOSO\Administrator") -Restart</pre></div>
+<p><code>CONTOSO\Administrator</code> olarak (sihirbazın ihtiyaç duyduğu bir Enterprise Admin) oturum açın ve Windows güncelleştirmelerini yükleyin.</p>
+
+<h2 id="5-install-entra-connect-sync">5. Entra Connect Sync'i yükleyin</h2>
+<p>SYNC01'de Edge'i açın ve kiracı yöneticinizle <b>Microsoft Entra admin center</b>'da (Microsoft Entra yönetim merkezi, entra.microsoft.com) oturum açın. <i>Identity → Hybrid management → Microsoft Entra Connect → Connect Sync</i> (Kimlik → Hibrit yönetim → …) yoluna gidin ve yükleyiciyi indirin. Çalıştırın ve şu ekranları izleyin:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Ekran</th><th>Seçim</th><th>Neden</th></tr></thead>
+<tbody>
+<tr><td data-l="Ekran">Express Settings (Hızlı Ayarlar)</td><td data-l="Seçim"><b>Customize</b> (Özelleştir)</td><td data-l="Neden">Hızlı ayarlar Admins ve Disabled dâhil her OU'yu eşitler</td></tr>
+<tr><td data-l="Ekran">Install required components (Gerekli bileşenleri yükle)</td><td data-l="Seçim">Varsayılanlar → Install</td><td data-l="Neden">Eşitleme altyapısı için küçük bir yerel SQL veritabanı yükler</td></tr>
+<tr><td data-l="Ekran">User sign-in (Kullanıcı oturum açma)</td><td data-l="Seçim"><b>Password Hash Synchronization</b> (Parola Karması Eşitlemesi), <b>Enable single sign-on</b> (Çoklu oturum açmayı etkinleştir) seçeneğini işaretleyin</td><td data-l="Neden">En basit ve en dayanıklı yöntem; etki alanı bilgisayarları için SSO</td></tr>
+<tr><td data-l="Ekran">Connect to Microsoft Entra ID</td><td data-l="Seçim"><code>admin@yourlabtenant.onmicrosoft.com</code></td><td data-l="Neden">Global Admin veya Hybrid Identity Admin gerekir</td></tr>
+<tr><td data-l="Ekran">Connect your directories (Dizinlerinizi bağlayın)</td><td data-l="Seçim">Orman <code>ad.contoso.edu</code> → Add Directory → <b>Create new AD account</b> → <code>CONTOSO\Administrator</code></td><td data-l="Neden">Sihirbaz, AD'yi okumak için düşük ayrıcalıklı bir bağlayıcı hesabı (MSOL_…) oluşturur</td></tr>
+<tr><td data-l="Ekran">Entra sign-in configuration (Entra oturum açma yapılandırması)</td><td data-l="Seçim">Öznitelik: <b>userPrincipalName</b>; <b>Continue without matching all UPN suffixes</b> seçeneğini işaretleyin</td><td data-l="Neden">yourlab.com Verified (Doğrulandı) olarak görünür; contoso olanlar Not Added görünür, bu sorun değildir çünkü artık hiçbir eşitlenen kullanıcı onları kullanmıyor</td></tr>
+<tr><td data-l="Ekran">Domain and OU filtering (Etki alanı ve OU filtreleme)</td><td data-l="Seçim"><b>Sync selected</b>: yalnızca <b>Staff</b>, <b>Students</b>, <b>Groups</b> seçeneklerini işaretleyin</td><td data-l="Neden">Disabled, Admins, ServiceAccounts ve Servers dışarıda kalır</td></tr>
+<tr><td data-l="Ekran">Uniquely identifying your users (Kullanıcılarınızı benzersiz olarak tanımlama)</td><td data-l="Seçim">Varsayılanlar (kullanıcılar bir kez temsil edilir; kaynak bağlantısını Azure yönetsin)</td><td data-l="Neden">Her bulut kullanıcısını ömür boyu AD nesnesine bağlamak için <code>ms-DS-ConsistencyGuid</code> kullanır</td></tr>
+<tr><td data-l="Ekran">Filter users and devices (Kullanıcıları ve cihazları filtrele)</td><td data-l="Seçim">Synchronize all users and devices (Tüm kullanıcıları ve cihazları eşitle)</td><td data-l="Neden">OU filtresi kapsamı zaten sınırlıyor</td></tr>
+<tr><td data-l="Ekran">Optional features (İsteğe bağlı özellikler)</td><td data-l="Seçim">Password hash sync ✓, <b>Password writeback</b> (Parola geri yazma) ✓</td><td data-l="Neden">Geri yazma, buluttaki parola sıfırlamalarının AD'ye ulaşmasını sağlar</td></tr>
+<tr><td data-l="Ekran">Enable single sign-on (Çoklu oturum açmayı etkinleştir)</td><td data-l="Seçim">Enter credentials → <code>CONTOSO\Administrator</code></td><td data-l="Neden">Sorunsuz SSO için AZUREADSSOACC bilgisayar hesabını oluşturur</td></tr>
+<tr><td data-l="Ekran">Ready to configure (Yapılandırmaya hazır)</td><td data-l="Seçim"><b>Start the synchronization process</b> (Eşitleme işlemini başlat) seçeneğini işaretleyin → Install</td><td data-l="Neden">İlk tam eşitlemeyi hemen çalıştırır</td></tr>
+</tbody></table></div>
+
+<h2 id="6-verify-the-sync">6. Eşitlemeyi doğrulayın</h2>
+<div class="cb"><span class="on">SYNC01 · zamanlayıcı ve elle bir değişiklik (delta) eşitlemesi</span><pre>Get-ADSyncScheduler | Select-Object SyncCycleEnabled, CurrentlyEffectiveSyncCycleInterval, NextSyncCycleStartTimeInUTC
+Start-ADSyncSyncCycle -PolicyType Delta</pre></div>
+<div class="out"><span class="on">Beklenen</span><pre>SyncCycleEnabled CurrentlyEffectiveSyncCycleInterval NextSyncCycleStartTimeInUTC
+---------------- ----------------------------------- ---------------------------
+            True 00:30:00                            03/12/2026 13:12:44
+
+Result
+------
+Success</pre></div>
+<p>Başlat menüsünden <b>Synchronization Service</b>'i (Eşitleme Hizmeti) açın. <b>Operations</b> (İşlemler) sekmesi her çalıştırmayı (Import, Synchronization, Export) bir durumla listeler. İstediğiniz durum <i>success</i>'tir; hangi nesnenin neden başarısız olduğunu görmek için hatalı herhangi bir satıra tıklayın.</p>
+<h3>Bulutta</h3>
+<ul>
+<li>Entra admin center → <b>Users → All users</b> (Kullanıcılar → Tüm kullanıcılar): Alex ve öğrenciler <b>On-premises sync enabled: Yes</b> (Şirket içi eşitleme etkin: Evet) ile görünür. adm-alex.morgan <b>görünmez</b> (Admins OU'su).</li>
+<li><b>Groups → All groups</b> (Gruplar → Tüm gruplar): GG-Staff, M365-Staff, M365-Students… kaynak olarak <i>Windows Server AD</i> ile.</li>
+<li><i>Identity → Hybrid management → Microsoft Entra Connect</i>: eşitleme durumu, son eşitleme zamanı, Password Hash Sync ve Seamless SSO etkin.</li>
+</ul>
+<p>Portalda eşitlenmiş bir kullanıcının adını düzenlemeyi deneyin: gri görünür. Yetki kaynağı AD'dir.</p>
+<div class="cb"><span class="on">BİLGİSAYARINIZ (isteğe bağlı) · eşitlenen kullanıcıları Microsoft Graph PowerShell ile listeleyin</span><pre>Install-Module Microsoft.Graph.Users -Scope CurrentUser
+Connect-MgGraph -Scopes "User.Read.All"
+Get-MgUser -All -Property DisplayName, UserPrincipalName, OnPremisesSyncEnabled |
+  Where-Object OnPremisesSyncEnabled | Format-Table DisplayName, UserPrincipalName</pre></div>
+
+<h2 id="7-license-users-through-groups">7. Kullanıcıları gruplar üzerinden lisanslayın</h2>
+<ol>
+<li>Entra admin center → <b>Groups → All groups → M365-Staff → Licenses → + Assignments</b> (… → Lisanslar → + Atamalar).</li>
+<li><b>Microsoft 365 Business Premium</b>'u seçin → Save (Kaydet). <b>M365-Students</b> için tekrarlayın.</li>
+<li>Alex'i açın → <b>Licenses</b>: <i>Inherited (M365-Staff)</i> (devralınan) olarak görünür.</li>
+</ol>
+<div class="why"><p>Bundan sonra birini <b>AD</b>'deki M365-Students grubuna eklemek, bir sonraki eşitlemede onu bulutta lisanslar. Kimse kullanıcı başına portala dokunmaz. Lisanslama hataları (yetersiz lisans, eksik kullanım konumu) grubun Licenses sayfasında görünür.</p></div>
+<p>Yaklaşık 30 dakika içinde posta kutuları <b>Exchange admin center → Mailboxes</b> (Exchange yönetim merkezi → Posta kutuları) altında görünür. OneDrive ve Teams ilk kullanımda oluşturulur.</p>
+
+<h2 id="8-mail-dns-records">8. Posta DNS kayıtları</h2>
+<p>Yönetim merkezinin 2. bölümde listelediği kayıtları kayıt kuruluşunuzda <b>her iki</b> etki alanı için ekleyin:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tür</th><th>Ad</th><th>Değer (örnek)</th></tr></thead>
+<tbody>
+<tr><td data-l="Tür">MX</td><td data-l="Ad">@</td><td data-l="Değer"><code>yourlab-com.mail.protection.outlook.com</code>, öncelik 0</td></tr>
+<tr><td data-l="Tür">CNAME</td><td data-l="Ad">autodiscover</td><td data-l="Değer"><code>autodiscover.outlook.com</code></td></tr>
+<tr><td data-l="Tür">TXT</td><td data-l="Ad">@</td><td data-l="Değer"><code>v=spf1 include:spf.protection.outlook.com -all</code></td></tr>
+<tr><td data-l="Tür">CNAME ×2</td><td data-l="Ad">selector1._domainkey, selector2._domainkey</td><td data-l="Değer">Defender portalından → Email authentication → DKIM</td></tr>
+<tr><td data-l="Tür">TXT</td><td data-l="Ad">_dmarc</td><td data-l="Değer">Başlangıçta <code>v=DMARC1; p=none</code>; daha sonra sıkılaştırın</td></tr>
+</tbody></table></div>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · kayıtların yayında olduğunu doğrulayın</span><pre>Resolve-DnsName yourlab.com -Type MX
+Resolve-DnsName autodiscover.yourlab.com
+Resolve-DnsName yourlab.com -Type TXT</pre></div>
+
+<h2 id="9-test-sign-in-and-passwords">9. Oturum açmayı ve parolaları test edin</h2>
+<ol>
+<li>Bilgisayarınızda gizli bir tarayıcı penceresi açın → <code>outlook.office.com</code> → <code>alex.morgan@yourlab.com</code> ve onun <b>AD parolası</b>.</li>
+<li>Güvenlik varsayılanları Alex'ten Authenticator'ı kurmasını ister. Kurun (10. aşama MFA'yı ayrıntılı ele alır).</li>
+<li>Alex'ten bir öğrenciye e-posta gönderin; öğrenci olarak oturum açın ve yanıtlayın.</li>
+</ol>
+<div class="cb"><span class="on">DC01 · Alex'in parolasını AD'de değiştirin, ~2 dakika sonra yenisini bulutta deneyin</span><pre>Set-ADAccountPassword alex.morgan -Reset -NewPassword (Read-Host -AsSecureString "Another new password")</pre></div>
+<div class="why"><p>Parola karması eşitlemesi, 30 dakikalık nesne eşitlemesinden ayrı olarak her <b>2 dakikada</b> bir çalışır. Gönderilen şey karmanın karmasıdır, asla parolanın kendisi değil.</p></div>
+
+<h3>Geri yazma ile self servis parola sıfırlama</h3>
+<ol>
+<li>Entra admin center → <b>Protection → Password reset → Properties</b> (Koruma → Parola sıfırlama → Özellikler): Selected → <b>M365-Staff</b>.</li>
+<li><b>On-premises integration</b> (Şirket içi tümleştirme): <i>Enable password write back for synced users</i> = Yes.</li>
+<li>Alex olarak <code>aka.ms/sspr</code> adresine gidin, Authenticator ile doğrulayın ve yeni bir parola belirleyin.</li>
+<li>LAB-PC01'de bu yeni parolayla oturum açın: parola AD'ye ulaşmıştır.</li>
+</ol>
+
+<h3>LAB-PC01'de Sorunsuz SSO (Seamless SSO)</h3>
+<p>Sorunsuz SSO, tarayıcının Intranet bölgesinde tek bir URL gerektirir. <b>OU=Users</b>'a bağlı bir GPO oluşturun:</p>
+<ul>
+<li><i>User Configuration → Policies → Administrative Templates → Windows Components → Internet Explorer → Internet Control Panel → Security Page → Site to Zone Assignment List</i> (… → Siteden Bölgeye Atama Listesi): <code>https://autologon.microsoftazuread-sso.com</code> adresini <code>1</code> değeriyle ekleyin.</li>
+<li><i>… → Security Page → Intranet Zone → Allow updates to status bar via script</i> (Komut dosyası aracılığıyla durum çubuğu güncelleştirmelerine izin ver): Enabled.</li>
+</ul>
+<p>LAB-PC01'de Alex olarak oturum açın, Edge'i açın → <code>office.com</code> → adresini girin: parola istenmeden oturum açılır. 10. aşamadaki <b>hibrit katılım</b> daha da iyi bir SSO sağlar.</p>
+
+<h2 id="10-the-account-lifecycle">10. Hesap yaşam döngüsü</h2>
+<div class="cb"><span class="on">DC01 · bir öğrenci mezun oluyor</span><pre>Get-ADUser 2021001003 | Move-ADObject -TargetPath "OU=Disabled,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<div class="cb"><span class="on">SYNC01 · beklemek yerine şimdi eşitleyin</span><pre>Start-ADSyncSyncCycle -PolicyType Delta</pre></div>
+<p>Kullanıcı kapsam dışına çıkar, bu yüzden bulut kullanıcısı <b>silinir</b>: posta kutusuyla birlikte 30 gün boyunca <i>Users → Deleted users</i> (Kullanıcılar → Silinmiş kullanıcılar) altında görünür. 30 gün içinde geri taşıyıp yeniden eşitlerseniz verileriyle birlikte geri yüklenir.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>AD'deki işlem</th><th>Microsoft 365'teki etkisi</th></tr></thead>
+<tbody>
+<tr><td data-l="AD">Hesabı devre dışı bırakmak</td><td data-l="Bulut">Oturum açma engellenir, lisans ve posta kutusu korunur</td></tr>
+<tr><td data-l="AD">Eşitlenen OU'ların dışına taşımak</td><td data-l="Bulut">Kullanıcı geçici olarak silinir, 30 gün boyunca geri yüklenebilir</td></tr>
+<tr><td data-l="AD">M365-Students'tan çıkarmak</td><td data-l="Bulut">Lisans kaldırılır; posta kutusu bir bekleme süresinden sonra silinir</td></tr>
+<tr><td data-l="AD">Hesabı silmek</td><td data-l="Bulut">Kapsam dışına taşımak gibi geçici olarak silinir</td></tr>
+</tbody></table></div>
+<div class="note"><p>Entra Connect varsayılan olarak tek bir çalıştırmada <b>500'den fazla silmeyi</b> dışa aktarmayı reddeder (yanlışlıkla silme koruması). Biri 10.000 öğrencili bir OU'nun işaretini kaldırırsa eşitleme hepsini silmek yerine durur.</p></div>
+
+<h2 id="11-mapping-the-lab-to-production">11. Laboratuvarın üretimdeki karşılıkları</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Laboratuvar</th><th>Üretim</th></tr></thead>
+<tbody>
+<tr><td data-l="Laboratuvar">Business Premium denemesi</td><td data-l="Üretim">Kuruluşun kiracısı; bir okul için A1/A3/A5 eğitim lisansları. <b>A1 = yalnızca web ve mobil Office</b>; masaüstü uygulamaları A3/A5 veya öğrenci avantajı gerektirir.</td></tr>
+<tr><td data-l="Laboratuvar"><code>yourlab.com</code></td><td data-l="Üretim"><code>contoso.edu</code> (personel), üniversite kiracısında doğrulanmış</td></tr>
+<tr><td data-l="Laboratuvar"><code>students.yourlab.com</code></td><td data-l="Üretim"><code>students.contoso.edu</code> (veya ayrı bir öğrenci etki alanı), aynı kiracıda doğrulanmış</td></tr>
+<tr><td data-l="Laboratuvar">Tek bir SYNC01</td><td data-l="Üretim">Etkin bir sunucu ve sıcak yedek olarak <b>hazırlama modunda</b> (staging mode) ikinci bir sunucu; izleme için Entra Connect Health</td></tr>
+<tr><td data-l="Laboratuvar">MX değişikliği anında yapılır</td><td data-l="Üretim">Posta geçişi planlanır, duyurulur ve mesai dışında yapılır. Şirket içi Exchange varsa bu bir Exchange Hybrid geçiş projesidir.</td></tr>
+</tbody></table></div>
+
+<h2 id="troubleshooting">Sorun giderme</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Sorun</th><th>Çözüm</th></tr></thead>
+<tbody>
+<tr><td data-l="Sorun">Kullanıcılar <code>…@yourlabtenant.onmicrosoft.com</code> olarak görünüyor</td><td data-l="Çözüm">Eşitleme sırasında UPN sonekleri doğrulanmamıştı. Etki alanını doğrulayın, ardından bir delta eşitlemesi çalıştırın; UPN güncellenir.</td></tr>
+<tr><td data-l="Sorun">Bir kullanıcı hiç görünmüyor</td><td data-l="Çözüm">Eşitlenen OU'ların dışında ya da nesnede bir dışa aktarma hatası var. Operations sekmesini ve IdFix'i kontrol edin.</td></tr>
+<tr><td data-l="Sorun">"AttributeValueMustBeUnique" eşitleme hatası</td><td data-l="Çözüm">İki nesne aynı proxyAddress veya UPN'yi paylaşıyor. Yineleneni şununla bulun: <code>Get-ADUser -Filter "proxyAddresses -eq 'smtp:x@yourlab.com'"</code>.</td></tr>
+<tr><td data-l="Sorun">Yeni AD parolası bulutta çalışmıyor</td><td data-l="Çözüm">2–5 dakika bekleyin. SYNC01'deki Application olay günlüğünde parola eşitleme olaylarını kontrol edin; sihirbazı yeniden çalıştırın → <i>Troubleshoot</i>.</td></tr>
+<tr><td data-l="Sorun">Lisans uygulanmadı</td><td data-l="Çözüm">Yeterli lisans kalmamış veya kullanım konumu yok. Kullanıcı başına hatalar için grubun Licenses sayfasına bakın.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Kendinizi test edin</h2>
+<details class="q"><summary>Kuruluşunuzun gerçek etki alanını neden bir laboratuvar kiracısında kullanmamalısınız?</summary><div>Bir etki alanı yalnızca tek bir kiracıda doğrulanabilir. Üretim kiracısında zaten varsa ekleyemezsiniz ve bir laboratuvar asla gerçek kullanıcıları etkileyebilecek durumda olmamalıdır.</div></details>
+<details class="q"><summary>Sihirbazda neden Express değil Customize?</summary><div>Express her OU'yu eşitler. Admins, Disabled ve hizmet hesaplarını dışarıda tutmak için OU filtrelemeye ihtiyacınız var.</div></details>
+<details class="q"><summary>Eşitleme sunucusu neden Tier 0'dır?</summary><div>Eşitlenen her kimliği değiştirebilir ve AD'yi okuyan bir kimlik bilgisi tutar; onu ele geçirmek etki alanını ele geçirmeye çok yakındır.</div></details>
+<details class="q"><summary>Parolalar ve nesneler ne sıklıkla eşitlenir?</summary><div>Parola karmaları her 2 dakikada bir; nesneler her 30 dakikada bir (veya <code>Start-ADSyncSyncCycle</code> ile isteğe bağlı olarak).</div></details>
+<details class="q"><summary>Bir öğrenci mezun oluyor. Devre dışı bırakmak mı, kapsam dışına taşımak mı?</summary><div>Devre dışı bırakmak oturum açmayı engeller ama lisansı ve posta kutusunu korur. Kapsam dışına taşımak bulut kullanıcısını siler (30 gün boyunca geri yüklenebilir). Bu bir ilke kararıdır; birçok üniversite önce bir bekleme süresi tanır.</div></details>
+<details class="q"><summary>Hatalı bir OU filtresi değişikliğinin binlerce kullanıcıyı silmesini ne engeller?</summary><div>Yanlışlıkla silme eşiği (varsayılan olarak 500).</div></details>
+
+</article>
+<div class="complete"><p>"Hazır olma ölçütü" kontrolünü geçtiniz mi?</p><button class="btn" id="mark-done" data-n="9" type="button" aria-pressed="false">9. aşamayı tamamlandı olarak işaretle</button></div>
+<p class="reportline">Bu sayfada yanlış, anlaşılmayan veya güncelliğini yitirmiş bir şey mi var? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%209%3A%20&amp;page=tr%2Fstage-9.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a></p>
+<nav class="pager" aria-label="Önceki ve sonraki aşama"><a href="stage-8.html"><small>Önceki · Aşama 8</small><b>← Güvenlik, yedekleme ve işletim</b></a><a class="next" href="stage-10.html"><small>Sonraki · Aşama 10</small><b>Sonraki adımlar →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Bu sayfada"><h2>Bu sayfada</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University ve bu kurstaki tüm adlar, etki alanları, IP adresleri ve telefon numaraları kurgusaldır. Microsoft ile bağlantılı değildir ve Microsoft tarafından onaylanmamıştır. Komutlar Windows Server 2025, Windows 11 ve Microsoft Entra'yı hedefler.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%209%3A%20&amp;page=tr%2Fstage-9.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a> · Hazırlayan: <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

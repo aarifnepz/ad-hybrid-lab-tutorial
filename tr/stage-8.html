@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aşama 8: Güvenlik, yedekleme ve işletim · AD Hybrid Lab</title>
+<meta name="description" content="Çalışan bir etki alanı korunmadan, kurtarılabilir hâle getirilmeden ve izlenmeden bitmiş sayılmaz. Yönetici hesaplarını ayırır, Domain Admins üyelerini iş istasyonlarından uzak tutar, Geri Dönüşüm Kutusu'nu ve denetimi açar, DC'leri sağlamlaştırır, gerçek yedekler alır ve haftalık bir sağlık kontrolü oluşturursunuz.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aşama 8: Güvenlik, yedekleme ve işletim · AD Hybrid Lab">
+<meta property="og:description" content="Çalışan bir etki alanı korunmadan, kurtarılabilir hâle getirilmeden ve izlenmeden bitmiş sayılmaz. Yönetici hesaplarını ayırır, Domain Admins üyelerini iş istasyonlarından uzak tutar, Geri Dönüşüm Kutusu'nu ve denetimi açar, DC'leri sağlamlaştırır, gerçek yedekler alır ve haftalık bir sağlık kontrolü oluşturursunuz.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-8.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-8.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-8.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-8.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-8.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-8.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-8.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Ana menü"><a href="index.html#path" aria-current="page">Öğrenme yolu</a><a href="reference.html">Referans</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>TR</span></summary><ul><li><a href="../stage-8.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-8.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-8.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-8.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-8.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-8.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Açık ve koyu tema arasında geçiş yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Öğrenme yolu"><h2>Öğrenme yolu</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8" aria-current="page"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Kurs ana sayfası</a><a href="reference.html">Referans bölümleri</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="İçerik haritası"><a href="index.html">Ana sayfa</a><span>/</span><a href="index.html#path">Öğrenme yolu</a><span>/</span><span>Aşama 8</span></nav>
+<details class="mobile-stages"><summary>10 aşamanın tümü</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8" aria-current="page"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Aşama 8 / 10</span>
+<h1>Güvenlik, yedekleme ve işletim</h1>
+<p class="lede">Çalışan bir etki alanı korunmadan, kurtarılabilir hâle getirilmeden ve izlenmeden bitmiş sayılmaz. Yönetici hesaplarını ayırır, Domain Admins üyelerini iş istasyonlarından uzak tutar, Geri Dönüşüm Kutusu'nu ve denetimi açar, DC'leri sağlamlaştırır, gerçek yedekler alır ve haftalık bir sağlık kontrolü oluşturursunuz.</p>
+<div class="facts">
+<div><b>Süre</b>2–3 gün</div>
+<div><b>Kılavuz kısımları</b>1. Bölüm · Kısım 18–20</div>
+<div><b>Makineler</b>DC01, DC02, LAB-PC01</div>
+</div>
+<div class="ready"><b>Hazır olma ölçütü:</b> silinen bir kullanıcıyı tüm gruplarıyla birlikte <code>Restore-ADObject</code> ile geri getirebiliyorsunuz, DC01'de zamanlanmış bir sistem durumu yedeği var, Domain Admins üyeleri LAB-PC01'de oturum açamıyor ve Domain Admins'e kimin eklendiğini Security günlüğünde bulabiliyorsunuz.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-how-domains-really-get-compromised">1. Etki alanları gerçekte nasıl ele geçirilir?</h2>
+<p>Bir makinede oturum açtığınızda (klavye başında veya Uzak Masaüstü ile) Windows, size yeniden sorulmaması için kim olduğunuzu kanıtlayan bilgileri bellekte tutar. O makinede yönetici hakkı elde eden herkes bunları alabilir. Bu yüzden soru her zaman şudur: <b>güçlü kimlik bilgilerimi hangi makinelere yazdım?</b></p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Katman</th><th>İçerdikleri</th><th>Bu katmanın yöneticileri…</th></tr></thead>
+<tbody>
+<tr><td data-l="Katman"><b>Tier 0</b> (Katman 0)</td><td data-l="İçerir">DC'ler, AD'nin kendisi, Entra Connect sunucusu (9. aşama), DC yedekleri</td><td data-l="Kural">yalnızca Tier 0 makinelerinde ve özel bir yönetici bilgisayarında oturum açar</td></tr>
+<tr><td data-l="Katman"><b>Tier 1</b> (Katman 1)</td><td data-l="İçerir">Üye sunucular: dosya, web, veritabanı</td><td data-l="Kural">iş istasyonlarında asla oturum açmaz</td></tr>
+<tr><td data-l="Katman"><b>Tier 2</b> (Katman 2)</td><td data-l="İçerir">İş istasyonları ve laboratuvar bilgisayarları</td><td data-l="Kural">LAPS veya adm-ws- hesaplarını kullanır (7. aşama)</td></tr>
+</tbody></table></div>
+<p>Binlerce öğrencinin kullandığı bir laboratuvar bilgisayarı, sahip olduğunuz en az güvenilir makinedir. Bir öğrencinin bulduğu açığın üniversite çapında bir olaya dönüşmesinin yolu, bir Domain Admin'in orada oturum açmasıdır.</p>
+
+<h2 id="2-separate-admin-accounts">2. Ayrı yönetici hesapları</h2>
+<div class="cb"><span class="on">DC01 · Alex'in günlük hesabından ayrı yönetici kimliği</span><pre>New-ADUser -Name "adm-alex.morgan" -SamAccountName "adm-alex.morgan" -UserPrincipalName "adm-alex.morgan@ad.contoso.edu" `
+  -Path "OU=Admins,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Description "Tier 0 admin account for Alex Morgan" `
+  -AccountPassword (Read-Host -AsSecureString "Long password") -Enabled $true
+Add-ADGroupMember "Domain Admins" -Members "adm-alex.morgan"
+Set-ADAccountControl "adm-alex.morgan" -AccountNotDelegated $true
+Get-ADGroupMember "Domain Admins" | Select-Object Name</pre></div>
+<div class="why">
+<p>Yönetici hesabı bilerek <b>dahili</b> <code>@ad.contoso.edu</code> sonekini kullanır. Bu bir e-posta etki alanı değildir; bu yüzden hesap Microsoft 365'e eşitlenmez ve lisanslanmaz. Yönetici hesaplarının posta kutusuna ihtiyacı yoktur.</p>
+<p><b>AccountNotDelegated</b> ("Account is sensitive and cannot be delegated" / "Hesap hassastır ve temsilci olarak atanamaz"), hizmetlerin bu hesabı başka yerlerde taklit etmesini önler.</p>
+<p>Günlük işler (e-posta, web, belgeler) <code>alex.morgan</code> hesabında kalır. DC01'de yalnızca yönetim için <code>CONTOSO\adm-alex.morgan</code> olarak oturum açın.</p>
+</div>
+
+<h3>Protected Users</h3>
+<p><b>Protected Users</b> grubunun üyeleri NTLM'yi veya zayıf Kerberos şifrelemesini kullanamaz, kimlik bilgileri önbelleğe alınmaz ve Kerberos biletleri yalnızca 4 saat geçerlidir.</p>
+<div class="cb"><span class="on">DC01</span><pre>Add-ADGroupMember "Protected Users" -Members "adm-alex.morgan"</pre></div>
+<div class="note warn"><p>Hizmet hesaplarını veya bilgisayar hesaplarını asla Protected Users'a koymayın ve hepsini eklemeden önce tek bir yöneticiyle test edin. Yerleşik Administrator'ı acil durum yedeği olarak bu grubun <b>dışında</b> tutun.</p></div>
+
+<h3>Domain Admins üyelerini iş istasyonlarından uzak tutun</h3>
+<p>Bunu yalnızca bir kural değil, teknik olarak imkânsız hâle getirin:</p>
+<ol>
+<li><code>gpmc.msc</code> içinde <b>Deny Tier 0 on Workstations</b> adlı, <b>OU=Computers</b>'a bağlı bir GPO oluşturun.</li>
+<li>Düzenleyin: <i>Computer Configuration → Policies → Windows Settings → Security Settings → Local Policies → User Rights Assignment</i> (… → Yerel İlkeler → Kullanıcı Hakları Ataması).</li>
+<li><b>Deny log on locally</b> (Yerel olarak oturum açmayı reddet): <code>CONTOSO\Domain Admins</code> ve <code>CONTOSO\Enterprise Admins</code> gruplarını ekleyin.</li>
+<li><b>Deny log on through Remote Desktop Services</b> (Uzak Masaüstü Hizmetleri yoluyla oturum açmayı reddet): aynı iki grup.</li>
+</ol>
+<p>LAB-PC01'i yeniden başlatın ve <code>CONTOSO\adm-alex.morgan</code> olarak oturum açmayı deneyin: Windows "The sign-in method you're trying to use isn't allowed" iletisiyle reddeder. Bilgisayarı yine uzaktan (Grup İlkesi, PowerShell uzaktan yönetimi) ve yerel olarak LAPS ile yönetebilirsiniz.</p>
+
+<h3>Yerleşik Administrator</h3>
+<ul>
+<li>Ona çok uzun, rastgele bir parola verin, bir kasada saklayın ve yalnızca acil durumlarda kullanın.</li>
+<li>Silmeyin; zaten silemezsiniz. Protected Users'a koymayın.</li>
+<li>Kullanımı o kadar seyrek olmalıdır ki her oturum açma incelemeye değsin (4. bölümden sonra bunu görebileceksiniz).</li>
+</ul>
+
+<h2 id="3-the-ad-recycle-bin">3. AD Geri Dönüşüm Kutusu</h2>
+<p>Geri Dönüşüm Kutusu olmadan silinen bir nesne, grup üyelikleri de dâhil özniteliklerinin çoğunu kaybetmiş bir <b>mezar taşına</b> (tombstone) dönüşür. Geri Dönüşüm Kutusu ile silinen bir nesne 180 gün boyunca her şeyini korur ve eksiksiz geri gelir.</p>
+<div class="cb"><span class="on">DC01 · etkinleştirin (tek yönlü, güvenli)</span><pre>Enable-ADOptionalFeature "Recycle Bin Feature" -Scope ForestOrConfigurationSet -Target "ad.contoso.edu" -Confirm:$false
+Get-ADOptionalFeature "Recycle Bin Feature" | Select-Object Name, EnabledScopes</pre></div>
+<h3>Alıştırma: silin ve geri yükleyin</h3>
+<div class="cb"><span class="on">DC01 · gruba üye bir test öğrencisi oluşturun, ardından silin</span><pre>New-ADUser -Name "Delete Test" -SamAccountName "del.test" -Path "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Enabled $false
+Add-ADGroupMember "GG-Students" -Members "del.test"
+Remove-ADUser "del.test" -Confirm:$false
+Get-ADUser "del.test"</pre></div>
+<p>Son satır başarısız olur: kullanıcı gitmiştir. Onu silinmiş nesneler arasında bulun ve geri getirin:</p>
+<div class="cb"><span class="on">DC01 · bulun ve geri yükleyin</span><pre>Get-ADObject -Filter 'SamAccountName -eq "del.test"' -IncludeDeletedObjects -Properties LastKnownParent, isDeleted |
+  Select-Object Name, isDeleted, LastKnownParent
+Get-ADObject -Filter 'SamAccountName -eq "del.test"' -IncludeDeletedObjects | Restore-ADObject
+Get-ADUser "del.test" -Properties MemberOf | Select-Object Name, DistinguishedName, MemberOf</pre></div>
+<p>Kullanıcı OU=Students'a geri döndü ve hâlâ GG-Students üyesi. Grafik arabirim yolu: <code>dsac.exe</code> → etki alanı → <b>Deleted Objects</b> (Silinmiş Nesneler) → sağ tıklayın → <i>Restore</i> (Geri Yükle).</p>
+<div class="note"><p>Bütün bir OU silindiyse <b>önce OU'yu</b> geri yükleyin, ardından içindeki nesneleri (<code>LastKnownParent</code> üzerinde filtreleyin). Temizlik: <code>Remove-ADUser del.test -Confirm:$false</code>.</p></div>
+
+<h2 id="4-auditing-know-who-changed-what">4. Denetim: neyi kimin değiştirdiğini bilin</h2>
+<p>Varsayılan olarak DC'ler çok az şey günlüğe kaydeder. Önemli kategorileri <b>Default Domain Controllers Policy</b> içinde açın:</p>
+<p><i>Computer Configuration → Policies → Windows Settings → Security Settings → Advanced Audit Policy Configuration → Audit Policies</i> (… → Gelişmiş Denetim İlkesi Yapılandırması → Denetim İlkeleri)</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Kategori → Alt kategori</th><th>Ayar</th><th>Yakaladıkları</th></tr></thead>
+<tbody>
+<tr><td data-l="Alt kategori">Account Logon → Credential Validation (Hesap Oturumu Açma → Kimlik Bilgisi Doğrulama)</td><td data-l="Ayar">Success, Failure (Başarılı, Başarısız)</td><td data-l="Yakalar">Parola denetimleri, tahmin denemeleri</td></tr>
+<tr><td data-l="Alt kategori">Account Logon → Kerberos Authentication Service (Kerberos Kimlik Doğrulama Hizmeti)</td><td data-l="Ayar">Success, Failure</td><td data-l="Yakalar">Bilet istekleri</td></tr>
+<tr><td data-l="Alt kategori">Account Management → User Account Management (Hesap Yönetimi → Kullanıcı Hesabı Yönetimi)</td><td data-l="Ayar">Success, Failure</td><td data-l="Yakalar">Oluşturulan, sıfırlanan, kilitlenen kullanıcılar (4740)</td></tr>
+<tr><td data-l="Alt kategori">Account Management → Security Group Management (Güvenlik Grubu Yönetimi)</td><td data-l="Ayar">Success</td><td data-l="Yakalar">Grup üyeliği değişiklikleri (4728, 4732, 4756)</td></tr>
+<tr><td data-l="Alt kategori">DS Access → Directory Service Changes (DS Erişimi → Dizin Hizmeti Değişiklikleri)</td><td data-l="Ayar">Success</td><td data-l="Yakalar">Eski ve yeni değerleriyle öznitelik değişiklikleri</td></tr>
+<tr><td data-l="Alt kategori">Logon/Logoff → Logon (Oturum Açma/Kapatma → Oturum Açma)</td><td data-l="Ayar">Success, Failure</td><td data-l="Yakalar">Kim nerede oturum açtı (4624, 4625)</td></tr>
+<tr><td data-l="Alt kategori">Policy Change → Audit Policy Change (İlke Değişikliği → Denetim İlkesi Değişikliği)</td><td data-l="Ayar">Success</td><td data-l="Yakalar">Denetimi kapatan biri</td></tr>
+</tbody></table></div>
+<div class="cb"><span class="on">DC01 · uygulayın ve doğrulayın</span><pre>gpupdate /force
+auditpol /get /category:"Account Management"</pre></div>
+<h3>Alıştırma: bir Domain Admins değişikliğini yakalayın</h3>
+<div class="cb"><span class="on">DC01 · ekleyin, olayı arayın, kaldırın</span><pre>Add-ADGroupMember "Domain Admins" -Members "helpdesk.sam"
+Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4728 } -MaxEvents 3 |
+  Select-Object TimeCreated, @{n='Details';e={ ($_.Message -split "`n")[0..12] -join ' ' }}
+Remove-ADGroupMember "Domain Admins" -Members "helpdesk.sam" -Confirm:$false</pre></div>
+<p><b>4728</b> numaralı olay = güvenlik etkin bir <i>global</i> gruba üye eklendi. İleti, bunu kimin yaptığını ve kimin eklendiğini gösterir. Gerçek hayatta bu olayları bir SIEM'e veya Microsoft Defender for Identity'ye iletirsiniz.</p>
+<h3>Bu kilitlenme nereden geldi?</h3>
+<p>Klasik bir yardım masası sorusu. Kilitlenme olayları <b>PDC Emulator</b> üzerinde günlüğe kaydedilir:</p>
+<div class="cb"><span class="on">DC01 · son kilitlenmeler ve bunlara neden olan bilgisayar</span><pre>Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4740 } -MaxEvents 10 -ErrorAction SilentlyContinue |
+  Select-Object TimeCreated, @{n='User';e={$_.Properties[0].Value}}, @{n='CallerComputer';e={$_.Properties[1].Value}}</pre></div>
+<p>Bir tane oluşturmak için LAB-PC01'de bir öğrenci hesabıyla 10 kez yanlış parolayla oturum açmayı deneyin. Kilidi <code>Unlock-ADAccount 2021001002</code> ile açın.</p>
+
+<h2 id="5-harden-the-domain-controllers">5. Etki alanı denetleyicilerini sağlamlaştırın</h2>
+<div class="cb"><span class="on">DC01 · her iki DC'de yazdırma biriktiricisini kapatın (hiç yazdırmazlar)</span><pre>Invoke-Command -ComputerName DC01, DC02 -ScriptBlock {
+  Stop-Service Spooler -Force
+  Set-Service Spooler -StartupType Disabled
+  Get-Service Spooler | Select-Object MachineName, Status, StartType
+}</pre></div>
+<div class="cb"><span class="on">DC01 · SMBv1 kapalı olmalıdır</span><pre>Invoke-Command -ComputerName DC01, DC02 -ScriptBlock { Get-SmbServerConfiguration | Select-Object PSComputerName, EnableSMB1Protocol }</pre></div>
+<p>Ardından <b>Default Domain Controllers Policy</b> içinde, <i>Security Options</i> (Güvenlik Seçenekleri) altında:</p>
+<ul>
+<li><b>Domain controller: LDAP server signing requirements</b> (Etki alanı denetleyicisi: LDAP sunucusu imzalama gereksinimleri) = <i>Require signing</i> (İmzalama gerektir). Yeni Server 2025 dağıtımlarında bu zaten varsayılan olabilir; belgelenmiş olması için açıkça ayarlayın.</li>
+<li><b>Domain controller: LDAP server channel binding token requirements</b> (Etki alanı denetleyicisi: LDAP sunucusu kanal bağlama belirteci gereksinimleri) = <i>Always</i> (Her zaman) (üretimde önce uygulamaları test edin).</li>
+<li><b>Network security: Do not store LAN Manager hash value on next password change</b> (Ağ güvenliği: Sonraki parola değişikliğinde LAN Manager karma değerini depolama) = <i>Enabled</i> (Etkin) (varsayılandır; kontrol edin).</li>
+</ul>
+<p>Ve alışkanlıklar:</p>
+<ul>
+<li>DC'lere AD, DNS veya DHCP dışında hiçbir şey yüklemeyin. Günlük kullanım için tarayıcı yok, üretimde dosya paylaşımı yok.</li>
+<li>Windows Güvenlik Duvarı'nı açık tutun. DC'leri her ay, birer birer güncelleştirin.</li>
+<li><b>krbtgt</b> parolası düzenli aralıklarla (iki kez, aralarında saatler bırakarak) ve şüphelenilen her ele geçirmeden sonra değiştirilmelidir. Microsoft bunun için bir betik yayımlar; üretimde yapmadan önce mutlaka okuyun.</li>
+</ul>
+
+<h2 id="6-backups-that-actually-restore">6. Gerçekten geri yüklenebilen yedekler</h2>
+<h3>DC01'e bir yedekleme diski verin</h3>
+<div class="cb"><span class="on">HOST · DC01'e 40 GB'lık bir disk ekleyin</span><pre>New-VHD -Path C:\Hyper-V\DC01-Backup.vhdx -SizeBytes 40GB -Dynamic | Out-Null
+Add-VMHardDiskDrive -VMName DC01 -Path C:\Hyper-V\DC01-Backup.vhdx</pre></div>
+<div class="cb"><span class="on">DC01 · diski E: olarak çevrimiçi yapın</span><pre>Get-Disk | Where-Object PartitionStyle -eq 'RAW' |
+  Initialize-Disk -PartitionStyle GPT -PassThru |
+  New-Partition -DriveLetter E -UseMaximumSize |
+  Format-Volume -FileSystem NTFS -NewFileSystemLabel "Backup" -Confirm:$false</pre></div>
+<h3>Sistem durumu yedeklemesi</h3>
+<p>Bir DC'nin <b>sistem durumu</b> AD veritabanını, SYSVOL'u, kayıt defterini ve önyükleme dosyalarını içerir: AD'yi geri yüklemek için gereken her şeyi.</p>
+<div class="cb"><span class="on">DC01 · aracı yükleyin ve şimdi yedekleyin (10–20 dakika)</span><pre>Install-WindowsFeature Windows-Server-Backup
+wbadmin start systemstatebackup -backupTarget:E: -quiet
+wbadmin get versions</pre></div>
+<div class="cb"><span class="on">DC01 · her gece 21:00'de çalıştırın</span><pre>$action  = New-ScheduledTaskAction -Execute "wbadmin.exe" -Argument "start systemstatebackup -backupTarget:E: -quiet"
+$trigger = New-ScheduledTaskTrigger -Daily -At 21:00
+Register-ScheduledTask -TaskName "AD System State Backup" -Action $action -Trigger $trigger -User "SYSTEM" -RunLevel Highest
+Get-ScheduledTask "AD System State Backup" | Select-Object TaskName, State</pre></div>
+<div class="why">
+<p><b>Mezar taşı ömründen</b> (tombstone lifetime, 180 gün) eski bir yedek güvenle geri yüklenemez, çünkü onun bilmediği silmeler başka yerlerde çoktan temizlenmiştir.</p>
+<p>Aynı makinedeki bir yedek, o makinenin kaybından kurtulamaz. Üretimde yedeği DC'nin dışına kopyalayın ve çevrimdışı bir kopya saklayın; fidye yazılımları önce yedekleri hedef alır.</p>
+</div>
+
+<h3>İki tür geri yükleme</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tür</th><th>Ne zaman</th><th>Ne olur</th></tr></thead>
+<tbody>
+<tr><td data-l="Tür"><b>Yetkili olmayan</b> (non-authoritative)</td><td data-l="Ne zaman">Bir DC'nin veritabanı hasarlı; diğer DC'ler sağlam</td><td data-l="Ne olur">Yedeği geri yükleyin, yeniden başlatın; DC ardından ortaklarından eksiklerini <b>tamamlar</b>. Çoğu zaman daha kolayı: DC'yi düşürün, yeniden kurun ve yeniden yükseltin.</td></tr>
+<tr><td data-l="Tür"><b>Yetkili</b> (authoritative)</td><td data-l="Ne zaman">Nesneler silinmiş ve silme her yere çoğaltılmış, Geri Dönüşüm Kutusu da yok</td><td data-l="Ne olur">Geri yükleyin, ardından seçilen nesneleri <code>ntdsutil</code> ile yetkili olarak işaretleyin; böylece geri yüklenen kopya diğer DC'lere karşı <b>kazanır</b>.</td></tr>
+</tbody></table></div>
+<p>Her ikisi de AD'nin çevrimdışı olduğu ve 3. aşamadaki DSRM parolasıyla oturum açtığınız <b>Directory Services Restore Mode (DSRM)</b> (Dizin Hizmetleri Geri Yükleme Modu) içinde yapılır. Geri Dönüşüm Kutusu açıkken yetkili geri yüklemeye nadiren ihtiyaç duyarsınız.</p>
+
+<h3>İsteğe bağlı ileri düzey laboratuvar: yetkili olmayan geri yükleme</h3>
+<p>Önce DC'lerin <b>ikisinin de</b> denetim noktasını alın. Ardından DC02'ye kendi yedekleme diskini verip yedeğini aldıktan sonra DC02 üzerinde (DC01 sağlıklı ortak olarak kalsın diye):</p>
+<div class="cb"><span class="on">DC02 · DSRM'de başlatın</span><pre>bcdedit /set safeboot dsrepair
+Restart-Computer</pre></div>
+<p>DC02'nin DSRM parolasıyla <code>.\Administrator</code> olarak oturum açın.</p>
+<div class="cb"><span class="on">DC02 (DSRM'de) · geri yükleyin, ardından normal başlatın</span><pre>wbadmin get versions
+wbadmin start systemstaterecovery -version:&lt;version from the list&gt; -quiet
+bcdedit /deletevalue safeboot
+Restart-Computer</pre></div>
+<p>Açıldıktan sonra <code>repadmin /showrepl</code>, DC02'nin kaçırdığı her şeyi DC01'den çektiğini gösterir.</p>
+
+<h2 id="7-operating-ad-week-to-week">7. AD'yi haftadan haftaya işletme</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Görev</th><th>Komut</th></tr></thead>
+<tbody>
+<tr><td data-l="Görev">DC sağlığı</td><td data-l="Komut"><code>dcdiag /e /q</code></td></tr>
+<tr><td data-l="Görev">Çoğaltma</td><td data-l="Komut"><code>repadmin /replsummary</code></td></tr>
+<tr><td data-l="Görev">Kilitlenen kullanıcılar</td><td data-l="Komut"><code>Search-ADAccount -LockedOut -UsersOnly</code> → <code>Unlock-ADAccount</code></td></tr>
+<tr><td data-l="Görev">Parola sıfırlama</td><td data-l="Komut"><code>Set-ADAccountPassword user -Reset</code> ardından <code>Set-ADUser user -ChangePasswordAtLogon $true</code></td></tr>
+<tr><td data-l="Görev">Eskimiş bilgisayarlar</td><td data-l="Komut"><code>Search-ADAccount -ComputersOnly -AccountInactive -TimeSpan 90.00:00:00</code></td></tr>
+<tr><td data-l="Görev">Mezun / ayrılan</td><td data-l="Komut"><code>Disable-ADAccount</code>, <code>OU=Disabled</code>'a taşıyın</td></tr>
+<tr><td data-l="Görev">Kimler Domain Admin</td><td data-l="Komut"><code>Get-ADGroupMember "Domain Admins" -Recursive</code></td></tr>
+</tbody></table></div>
+
+<h3>Haftalık sağlık kontrolü betiği</h3>
+<div class="cb"><span class="on">DC01 · C:\Scripts\Weekly-ADCheck.ps1 olarak kaydedin (BOM'lu UTF-8)</span><pre>"=== dcdiag (empty = healthy) ==="
+dcdiag /e /q
+"=== Replication ==="
+repadmin /replsummary
+"=== FSMO roles ==="
+netdom query fsmo
+"=== Locked-out users ==="
+Search-ADAccount -LockedOut -UsersOnly | Select-Object Name, SamAccountName | Format-Table -AutoSize | Out-String
+"=== Computers inactive 90+ days ==="
+Search-ADAccount -ComputersOnly -AccountInactive -TimeSpan 90.00:00:00 | Select-Object Name, LastLogonDate | Format-Table -AutoSize | Out-String
+"=== Enabled users inactive 180+ days ==="
+Search-ADAccount -UsersOnly -AccountInactive -TimeSpan 180.00:00:00 | Where-Object Enabled | Select-Object Name, LastLogonDate | Format-Table -AutoSize | Out-String
+"=== Domain Admins ==="
+Get-ADGroupMember "Domain Admins" -Recursive | Select-Object Name, SamAccountName | Format-Table -AutoSize | Out-String
+"=== Recent backups ==="
+wbadmin get versions | Select-Object -Last 8</pre></div>
+<div class="cb"><span class="on">DC01 · çalıştırın ve tarihli bir rapor saklayın</span><pre>New-Item -ItemType Directory C:\Scripts\Reports -Force | Out-Null
+& C:\Scripts\Weekly-ADCheck.ps1 | Tee-Object -FilePath "C:\Scripts\Reports\ad-check-$(Get-Date -Format yyyyMMdd).txt"</pre></div>
+<p><code>LastLogonDate</code> tasarım gereği gerçeğin 14 gün kadar gerisinde kalabilir; bu yüzden onu "dün buradaydı" için değil, "aylardır etkin değil" için kullanın.</p>
+
+<h2 id="8-checkpoint">8. Denetim noktası</h2>
+<div class="cb"><span class="on">HOST · Windows kendine LAB-PC01 dese de sanal makinenin Hyper-V'deki adı hâlâ CLIENT01</span><pre>Checkpoint-VM -Name DC01, DC02, CLIENT01 -SnapshotName "Secured and backed up"</pre></div>
+
+<h2 id="troubleshooting">Sorun giderme</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Sorun</th><th>Çözüm</th></tr></thead>
+<tbody>
+<tr><td data-l="Sorun">Reddetme GPO'su yüzünden LAB-PC01'e giremiyorsunuz</td><td data-l="Çözüm">Domain Admins için amaçlanan budur. <code>.\localadmin</code>, LAPS veya standart bir etki alanı kullanıcısı kullanın.</td></tr>
+<tr><td data-l="Sorun">Protected Users'taki bir yönetici eski bir uygulamaya erişemiyor</td><td data-l="Çözüm">Uygulama NTLM veya zayıf Kerberos gerektiriyor. O hesabı gruptan çıkarın veya uygulamayı düzeltin.</td></tr>
+<tr><td data-l="Sorun"><code>Restore-ADObject</code>: "object not found"</td><td data-l="Çözüm"><code>-IncludeDeletedObjects</code> parametresini unuttunuz veya Geri Dönüşüm Kutusu silmeden önce etkinleştirilmemişti.</td></tr>
+<tr><td data-l="Sorun">wbadmin: "the backup storage location is invalid"</td><td data-l="Çözüm">Hedef, C: değil ayrı bir birim olmalıdır. E:'nin var olduğunu kontrol edin.</td></tr>
+<tr><td data-l="Sorun">4728 olayı yok</td><td data-l="Çözüm">Denetim GPO'su uygulanmamış: DC'de <code>gpupdate /force</code>, ardından <code>auditpol /get /category:*</code>.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Kendinizi test edin</h2>
+<details class="q"><summary>Alex'in neden iki hesabı var?</summary><div>Günlük hesabı e-postaya, web'e ve birçok bilgisayara açıktır. Yönetici hesabı yalnızca Tier 0 makinelerinde kullanılır; böylece günlük hesabın çalınması etki alanının denetimini vermez.</div></details>
+<details class="q"><summary>Geri Dönüşüm Kutusu, düz bir mezar taşının kaybettiği neyi korur?</summary><div>Grup üyelikleri dâhil tüm öznitelikleri, silinmiş nesne ömrü boyunca (varsayılan olarak 180 gün).</div></details>
+<details class="q"><summary>Domain Admins'e birinin eklendiğini hangi olay kimliği gösterir?</summary><div>Değişikliği yapan DC'de 4728 (güvenlik etkin global gruba üye eklendi).</div></details>
+<details class="q"><summary>Bir hesap kilitlenmesinin kaynağını nerede ararsınız?</summary><div>PDC Emulator'deki 4740 olayında; "caller computer" alanı makinenin adını verir.</div></details>
+<details class="q"><summary>200 günlük bir DC yedeği neden tehlikelidir?</summary><div>Mezar taşı ömründen eskidir ve diğer DC'lerin çoktan temizlediği nesneleri geri getirebilir.</div></details>
+<details class="q"><summary>Yetkili olmayan ve yetkili geri yükleme arasındaki fark nedir?</summary><div>Yetkili olmayan: geri yüklenen DC ortaklarından eksiklerini tamamlar. Yetkili: yedekten işaretlenen nesneler diğer DC'lerdeki kopyaların üzerine yazılır.</div></details>
+
+</article>
+<div class="complete"><p>"Hazır olma ölçütü" kontrolünü geçtiniz mi?</p><button class="btn" id="mark-done" data-n="8" type="button" aria-pressed="false">8. aşamayı tamamlandı olarak işaretle</button></div>
+<p class="reportline">Bu sayfada yanlış, anlaşılmayan veya güncelliğini yitirmiş bir şey mi var? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%208%3A%20&amp;page=tr%2Fstage-8.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a></p>
+<nav class="pager" aria-label="Önceki ve sonraki aşama"><a href="stage-7.html"><small>Önceki · Aşama 7</small><b>← Yerel yönetici, UAC ve LAPS</b></a><a class="next" href="stage-9.html"><small>Sonraki · Aşama 9</small><b>Microsoft 365 ile hibrit →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Bu sayfada"><h2>Bu sayfada</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University ve bu kurstaki tüm adlar, etki alanları, IP adresleri ve telefon numaraları kurgusaldır. Microsoft ile bağlantılı değildir ve Microsoft tarafından onaylanmamıştır. Komutlar Windows Server 2025, Windows 11 ve Microsoft Entra'yı hedefler.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%208%3A%20&amp;page=tr%2Fstage-8.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a> · Hazırlayan: <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aşama 2: Laboratuvarı kurma · AD Hybrid Lab</title>
+<meta name="description" content="Hyper-V ile bilgisayarınızda özel bir sanal ağ oluşturur, dört sanal makine kurar, ilkine Windows Server yükler ve onu etki alanı denetleyicisi olmaya hazırlarsınız. Buradaki hiçbir şey gerçek bir ağa dokunmaz.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aşama 2: Laboratuvarı kurma · AD Hybrid Lab">
+<meta property="og:description" content="Hyper-V ile bilgisayarınızda özel bir sanal ağ oluşturur, dört sanal makine kurar, ilkine Windows Server yükler ve onu etki alanı denetleyicisi olmaya hazırlarsınız. Buradaki hiçbir şey gerçek bir ağa dokunmaz.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-2.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-2.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-2.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-2.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-2.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-2.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-2.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Ana menü"><a href="index.html#path" aria-current="page">Öğrenme yolu</a><a href="reference.html">Referans</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>TR</span></summary><ul><li><a href="../stage-2.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-2.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-2.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-2.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-2.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-2.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Açık ve koyu tema arasında geçiş yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Öğrenme yolu"><h2>Öğrenme yolu</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2" aria-current="page"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Kurs ana sayfası</a><a href="reference.html">Referans bölümleri</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="İçerik haritası"><a href="index.html">Ana sayfa</a><span>/</span><a href="index.html#path">Öğrenme yolu</a><span>/</span><span>Aşama 2</span></nav>
+<details class="mobile-stages"><summary>10 aşamanın tümü</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2" aria-current="page"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Aşama 2 / 10</span>
+<h1>Laboratuvarı kurma</h1>
+<p class="lede">Hyper-V ile bilgisayarınızda özel bir sanal ağ oluşturur, dört sanal makine kurar, ilkine Windows Server yükler ve onu etki alanı denetleyicisi olmaya hazırlarsınız. Buradaki hiçbir şey gerçek bir ağa dokunmaz.</p>
+<div class="facts">
+<div><b>Süre</b>Yaklaşık 1 gün (çoğu indirme ve yükleme)</div>
+<div><b>Kılavuz kısımları</b>1. Bölüm · Kısım 0–3</div>
+<div><b>Gerekenler</b>16 GB veya daha fazla RAM, ~150 GB boş disk, bilgisayarınızda yerel yönetici hakları</div>
+</div>
+<div class="ready"><b>Hazır olma ölçütü:</b> DC01'de Windows Server çalışıyor; statik IP'si 10.10.10.10, adı DC01, saat dilimi sizinki, tüm güncellemeleri yüklü ve geri dönebileceğiniz bir denetim noktası var.</div>
+</header>
+<article class="doc">
+
+<div class="note warn"><p><b>İş dizüstü bilgisayarı mı?</b> Hyper-V'yi etkinleştirmek yönetici hakları gerektirir ve kurumsal güvenlik araçlarıyla ya da başka sanallaştırma yazılımlarıyla çakışabilir. Önce BT ekibinize sorun veya kişisel bir bilgisayar kullanın. Bu kılavuzdaki her şey Windows 11 Pro veya Enterprise üzerinde çalışır; Home sürümünde Hyper-V yoktur.</p></div>
+
+<h2 id="1-the-concepts-you-re-about-to-build">1. Kuracağınız kavramlar</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Terim</th><th>Anlamı</th><th>Laboratuvarınızda</th></tr></thead>
+<tbody>
+<tr><td data-l="Terim"><b>Orman</b></td><td data-l="Anlamı">En üst kapsayıcı ve güvenlik sınırı. İçindeki her şey birbirine güvenir.</td><td data-l="Laboratuvar">Bir orman</td></tr>
+<tr><td data-l="Terim"><b>Etki alanı</b></td><td data-l="Anlamı">Orman içindeki bir adlandırma ve yönetim birimi</td><td data-l="Laboratuvar"><code>ad.contoso.edu</code></td></tr>
+<tr><td data-l="Terim"><b>Etki alanı denetleyicisi</b></td><td data-l="Anlamı">AD veritabanının yazılabilir bir kopyasını tutan ve oturum açma isteklerini yanıtlayan sunucu</td><td data-l="Laboratuvar">DC01, DC02</td></tr>
+<tr><td data-l="Terim"><b>OU</b></td><td data-l="Anlamı">Nesneler için bir klasör (kuruluş birimi); Grup İlkesi bağlar ve haklar devredersiniz</td><td data-l="Laboratuvar">Staff, Students… (5. aşama)</td></tr>
+<tr><td data-l="Terim"><b>FSMO rolleri</b></td><td data-l="Anlamı">Aynı anda yalnızca tek bir DC'nin yapabileceği beş görev. Fark edeceğiniz rol PDC Emulator'dür: saat kaynağı ve parola değişiklikleri.</td><td data-l="Laboratuvar">Hepsi DC01'de</td></tr>
+<tr><td data-l="Terim"><b>Genel Katalog</b></td><td data-l="Anlamı">Aramalar ve oturum açma için ormandaki her etki alanının kısmi bir kopyasını da tutan DC</td><td data-l="Laboratuvar">Her iki DC</td></tr>
+</tbody></table></div>
+
+<h2 id="2-the-lab-plan">2. Laboratuvar planı</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>VM</th><th>İşletim sistemi</th><th>IP</th><th>RAM</th><th>Rol</th></tr></thead>
+<tbody>
+<tr><td data-l="VM"><b>DC01</b></td><td data-l="İS">Server 2025</td><td data-l="IP">10.10.10.10</td><td data-l="RAM">4 GB</td><td data-l="Rol">İlk DC, DNS, DHCP, tüm FSMO rolleri</td></tr>
+<tr><td data-l="VM"><b>DC02</b></td><td data-l="İS">Server 2025</td><td data-l="IP">10.10.10.11</td><td data-l="RAM">4 GB</td><td data-l="Rol">İkinci DC, DNS (4. aşama)</td></tr>
+<tr><td data-l="VM"><b>SYNC01</b></td><td data-l="İS">Server 2025</td><td data-l="IP">10.10.10.20</td><td data-l="RAM">4 GB</td><td data-l="Rol">Entra Connect (9. aşama)</td></tr>
+<tr><td data-l="VM"><b>CLIENT01</b></td><td data-l="İS">Windows 11</td><td data-l="IP">DHCP</td><td data-l="RAM">4 GB</td><td data-l="Rol">Test bilgisayarı (6. aşama)</td></tr>
+</tbody></table></div>
+<p>Ağ: <code>10.10.10.0/24</code>, ağ geçidi <code>10.10.10.1</code> (bilgisayarınızın sanal NAT bağdaştırıcısı). Dördünü de bugün kurmanız gerekmez; 3. aşama için DC01 yeterlidir. Dinamik bellek, sanal makinelerin tablodakinden daha az RAM ile başlamasını sağlar.</p>
+
+<h2 id="3-check-your-pc">3. Bilgisayarınızı kontrol edin</h2>
+<div class="cb"><span class="on">HOST (normal PowerShell) · RAM, disk, sanallaştırma desteği</span><pre>[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
+Get-PSDrive C | Select-Object @{n='FreeGB';e={[math]::Round($_.Free/1GB)}}
+(Get-CimInstance Win32_Processor).VirtualizationFirmwareEnabled
+(Get-CimInstance Win32_OperatingSystem).Caption</pre></div>
+<p>Görmek istediğiniz değerler: 16 GB veya daha fazla RAM, 150 GB veya daha fazla boş alan, sanallaştırma için <code>True</code> (<code>False</code> yazıyorsa BIOS'ta Intel VT-x / AMD-V'yi etkinleştirin) ve Pro ya da Enterprise sürümü. Hyper-V zaten açıksa sanallaştırma satırı <code>False</code> gösterebilir; bu normaldir.</p>
+
+<h2 id="4-enable-hyper-v">4. Hyper-V'yi etkinleştirin</h2>
+<div class="cb"><span class="on">HOST (yönetici PowerShell) · Hyper-V'yi etkinleştirin, ardından yeniden başlatın</span><pre>Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All</pre></div>
+<p>Yeniden başlatma sorusuna <b>Y</b> yanıtını verin. Yeniden başlatmadan sonra:</p>
+<div class="cb"><span class="on">HOST · doğrulayın</span><pre>Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V | Select-Object FeatureName, State
+Get-Command -Module Hyper-V | Measure-Object</pre></div>
+<div class="out"><span class="on">Beklenen</span><pre>FeatureName       State
+-----------       -----
+Microsoft-Hyper-V Enabled</pre></div>
+
+<h2 id="5-create-the-lab-network">5. Laboratuvar ağını oluşturun</h2>
+<p>Hyper-V'de üç tür sanal anahtar vardır:</p>
+<ul>
+<li><b>External (Harici):</b> sanal makineler gerçek ağınızda yer alır. Burada kötü bir fikir: DHCP sunucunuz gerçek cihazlara adres dağıtır.</li>
+<li><b>Private (Özel):</b> sanal makineler yalnızca birbirleriyle konuşur. İnternet yok, dolayısıyla Windows Update de yok.</li>
+<li><b>Internal (Dahili) + NAT:</b> sanal makinelerin kendi özel ağı olur ve bilgisayarınız onların trafiğini internete çevirir. <span class="slab">İstediğiniz budur.</span></li>
+</ul>
+<div class="cb"><span class="on">HOST (yönetici) · dahili anahtar, ağ geçidi adresi, NAT</span><pre>New-VMSwitch -SwitchName "LabNAT" -SwitchType Internal
+New-NetIPAddress -IPAddress 10.10.10.1 -PrefixLength 24 -InterfaceAlias "vEthernet (LabNAT)"
+New-NetNat -Name "LabNAT" -InternalIPInterfaceAddressPrefix 10.10.10.0/24</pre></div>
+<div class="why"><p>Anahtar sanal bir ağ kablosudur. Kablonun bilgisayarınız tarafına <code>10.10.10.1</code> adresini vermek bilgisayarınızı yönlendirici yapar. <code>New-NetNat</code>, Windows'a <code>10.10.10.0/24</code> ağından gelen her şeyi gerçek bağlantınıza çevirmesini söyler; ev yönlendiricinizin yaptığının aynısı.</p></div>
+<div class="check"><ul>
+<li><code>Get-VMSwitch</code>, <b>LabNAT</b>'ı Internal (Dahili) olarak listeler.</li>
+<li><code>Get-NetNat</code>, <b>LabNAT</b>'ı <code>10.10.10.0/24</code> önekiyle gösterir.</li>
+<li><code>Get-NetIPAddress -InterfaceAlias "vEthernet (LabNAT)" -AddressFamily IPv4</code> 10.10.10.1 adresini gösterir.</li>
+</ul></div>
+
+<h2 id="6-download-the-isos">6. ISO'ları indirin</h2>
+<p><b>Microsoft Evaluation Center</b> sitesinden (arama yaparak bulun) şunları indirin:</p>
+<ul>
+<li><b>Windows Server 2025</b> değerlendirme sürümü, ISO, İngilizce (180 gün, ücretsiz)</li>
+<li><b>Windows 11 Enterprise</b> değerlendirme sürümü, ISO (90 gün, ücretsiz)</li>
+</ul>
+<div class="cb"><span class="on">HOST · ISO'lar ve sanal diskler için klasörler</span><pre>New-Item -ItemType Directory -Force C:\ISO, C:\Hyper-V | Out-Null</pre></div>
+<p>ISO'ları <code>C:\ISO\WindowsServer2025.iso</code> ve <code>C:\ISO\Windows11.iso</code> olarak kaydedin (indirdikten sonra yeniden adlandırın).</p>
+
+<h2 id="7-create-the-virtual-machines">7. Sanal makineleri oluşturun</h2>
+<div class="cb"><span class="on">HOST (yönetici) · dört sanal makinenin tümünü oluşturun</span><pre>$vms = @(
+  @{ Name = 'DC01';     Iso = 'C:\ISO\WindowsServer2025.iso'; Dc = $true  },
+  @{ Name = 'DC02';     Iso = 'C:\ISO\WindowsServer2025.iso'; Dc = $true  },
+  @{ Name = 'SYNC01';   Iso = 'C:\ISO\WindowsServer2025.iso'; Dc = $false },
+  @{ Name = 'CLIENT01'; Iso = 'C:\ISO\Windows11.iso';         Dc = $false }
+)
+foreach ($v in $vms) {
+  New-VM -Name $v.Name -Generation 2 -MemoryStartupBytes 4GB -SwitchName LabNAT `
+         -NewVHDPath "C:\Hyper-V\$($v.Name).vhdx" -NewVHDSizeBytes 60GB | Out-Null
+  Set-VMMemory    -VMName $v.Name -DynamicMemoryEnabled $true -MinimumBytes 1GB -MaximumBytes 4GB
+  Set-VMProcessor -VMName $v.Name -Count 2
+  Add-VMDvdDrive  -VMName $v.Name -Path $v.Iso
+  Set-VMFirmware  -VMName $v.Name -FirstBootDevice (Get-VMDvdDrive -VMName $v.Name)
+  if ($v.Dc) { Disable-VMIntegrationService -VMName $v.Name -Name 'Time Synchronization' }
+}
+# Windows 11 needs a TPM
+Set-VMKeyProtector -VMName CLIENT01 -NewLocalKeyProtector
+Enable-VMTPM       -VMName CLIENT01
+Get-VM | Format-Table Name, State, MemoryStartup, Generation</pre></div>
+<div class="why">
+<p><b>Generation 2</b> (2. nesil), modern donanımlardaki gibi UEFI üretici yazılımı ve Güvenli Önyükleme anlamına gelir.</p>
+<p><b>DC'lerde Time Synchronization (Zaman Eşitlemesi) devre dışıdır</b>, çünkü PDC Emulator saati internetten alacak (3. aşama), diğer DC'ler de ondan. Hyper-V de bilgisayarınızın saatini aktarırsa iki kaynak çatışır ve Kerberos bozulabilir.</p>
+</div>
+
+<h2 id="8-install-windows-server-on-dc01">8. DC01'e Windows Server yükleyin</h2>
+<div class="cb"><span class="on">HOST · DC01'i başlatın ve konsolunu açın</span><pre>Start-VM DC01
+vmconnect.exe localhost DC01</pre></div>
+<ol>
+<li>Yaklaşık 5 saniye boyunca <b>"Press any key to boot from CD or DVD"</b> iletisi görünür. Pencerenin içine tıklayın ve bir tuşa basın. Kaçırırsanız <i>Action → Reset</i> (Eylem → Sıfırla) kullanıp yeniden deneyin.</li>
+<li>Dil ve klavye: kullandığınız klavye düzenini seçin. Next'e (İleri) tıklayın.</li>
+<li><b>Install Windows Server</b> (Windows Server'ı yükle) seçeneğini seçin, "I understand this will delete everything" onayını verin (bu boş bir sanal disktir).</li>
+<li>Görüntü: <b>Windows Server 2025 Standard Evaluation (Desktop Experience)</b>. "Desktop Experience" içermeyen seçenek Server Core'dur.</li>
+<li>Lisansı kabul edin, 60 GB'lık diski seçin, Install'a (Yükle) tıklayın. 5–10 dakika bekleyin.</li>
+<li>Yerel <b>Administrator</b> parolasını belirleyin. Güçlü yapın (12+ karakter, karışık): 3. aşamada etki alanı Administrator parolası olacak.</li>
+<li>Sanal makine penceresinde <i>Action → Ctrl+Alt+Delete</i> (Eylem → Ctrl+Alt+Delete) ile oturum açın.</li>
+</ol>
+<div class="note"><p>Sorulduğunda <b>Enhanced Session</b> (Gelişmiş Oturum) seçeneğini kabul edin. Bilgisayarınız ile sanal makine arasında pano üzerinden kopyala-yapıştır sağlar; böylece bu kılavuzdaki komutları yapıştırabilirsiniz.</p></div>
+
+<h2 id="9-prepare-dc01">9. DC01'i hazırlayın</h2>
+<p>Bir DC, yükseltmeden <b>önce</b> sabit bir adrese, son adına ve doğru saate ihtiyaç duyar. Bir DC'yi sonradan yeniden adlandırmak mümkündür ama karışıktır.</p>
+<div class="cb"><span class="on">DC01 (yönetici PowerShell) · önce bağdaştırıcı adını bulun</span><pre>Get-NetAdapter</pre></div>
+<p>Genellikle <code>Ethernet</code> olur. Sizinki farklıysa sonraki blokta kendi adınızı kullanın.</p>
+<div class="cb"><span class="on">DC01 · statik IP, geçici DNS, saat dilimi, ad</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.10 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 1.1.1.1
+Set-TimeZone -Id "UTC"   # or your own zone: Get-TimeZone -ListAvailable
+Rename-Computer -NewName DC01 -Restart</pre></div>
+<div class="why"><p>DNS'in <code>1.1.1.1</code> adresini göstermesinin tek nedeni, Windows Update'in bugün çalışmasıdır. Sunucu 3. aşamada DC olduğunda kendini <code>127.0.0.1</code> adresine, yani kendi DNS hizmetine çevirir.</p></div>
+<div class="cb"><span class="on">DC01 · yeniden başlatmadan sonra doğrulayın</span><pre>hostname
+Get-NetIPConfiguration
+Get-TimeZone | Select-Object Id
+Test-NetConnection www.microsoft.com -Port 443 | Select-Object ComputerName, TcpTestSucceeded</pre></div>
+<div class="out"><span class="on">Beklenen</span><pre>DC01
+IPv4Address          : 10.10.10.10
+IPv4DefaultGateway   : 10.10.10.1
+DNSServer            : 1.1.1.1
+Id : UTC
+ComputerName      TcpTestSucceeded
+------------      ----------------
+www.microsoft.com             True</pre></div>
+
+<h2 id="10-updates-and-a-checkpoint">10. Güncellemeler ve bir denetim noktası</h2>
+<ol>
+<li><b>Settings → Windows Update</b> (Ayarlar → Windows Update) sayfasını açın (veya <code>sconfig</code> çalıştırıp 6. seçeneği seçin). Her şeyi yükleyin, yeniden başlatın ve hiçbir şey kalmayana kadar tekrarlayın.</li>
+<li>DC01'i düzgünce kapatın ve bilgisayarınızdan bir denetim noktası alın:</li>
+</ol>
+<div class="cb"><span class="on">HOST · yükseltmeden önce denetim noktası</span><pre>Stop-VM DC01
+Checkpoint-VM -Name DC01 -SnapshotName "Prepared, before promotion"
+Start-VM DC01
+Get-VMSnapshot -VMName DC01</pre></div>
+<div class="note warn"><p>Denetim noktaları öğrenme sürecinde bir güvenlik ağıdır. Üretim ortamında bir DC'yi asla denetim noktasından geri yüklemezsiniz: eski bir kopyanın etki alanına yeniden katılması, <b>USN rollback</b> (USN geri alma) adı verilen çoğaltma hasarına yol açar. 8. aşamada doğru yedeklemeyi öğreneceksiniz.</p></div>
+
+<h2 id="optional-now-prepare-the-other-vms">Şimdilik isteğe bağlı: diğer sanal makineleri hazırlayın</h2>
+<p>DC02 ve SYNC01'e Windows Server'ı şimdi yükleyebilir veya ilgili aşamaları bekleyebilirsiniz. Şimdi yaparsanız yalnızca IP, ad ve saat dilimini ayarlayın; onları hiçbir şeye katmayın.</p>
+<div class="cb"><span class="on">DC02 · hazırlık (DNS, DC01'i gösterir; bu 4. aşamada önemlidir)</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.11 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10
+Set-TimeZone -Id "UTC"   # or your own zone: Get-TimeZone -ListAvailable
+Rename-Computer -NewName DC02 -Restart</pre></div>
+
+<h2 id="troubleshooting">Sorun giderme</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Sorun</th><th>Çözüm</th></tr></thead>
+<tbody>
+<tr><td data-l="Sorun">Hyper-V özelliği etkinleşmiyor</td><td data-l="Çözüm">BIOS/UEFI'de sanallaştırmayı etkinleştirin. Sürümün Pro/Enterprise olduğunu kontrol edin. Kurumsal ilke bunu engelliyor olabilir.</td></tr>
+<tr><td data-l="Sorun"><code>New-NetNat</code> başarısız oluyor</td><td data-l="Çözüm">Genellikle yalnızca bir NAT ağına izin verilir. <code>Get-NetNat</code> çalıştırın; Docker veya eski bir laboratuvar bir tane kullanıyor olabilir. Yalnızca kullanılmadığından eminseniz <code>Remove-NetNat</code> ile kaldırın.</td></tr>
+<tr><td data-l="Sorun">Sanal makine "No operating system was loaded" gösteriyor</td><td data-l="Çözüm">"Press any key" anını kaçırdınız. Sıfırlayın ve hemen bir tuşa basın.</td></tr>
+<tr><td data-l="Sorun">Sanal makinede internet yok</td><td data-l="Çözüm">Sanal makinenin ağ geçidinin 10.10.10.1 ve DNS'inin 1.1.1.1 olduğunu kontrol edin. Ana bilgisayarda <code>Get-NetNat</code> çıktısını ve vEthernet bağdaştırıcısında 10.10.10.1 olduğunu kontrol edin.</td></tr>
+<tr><td data-l="Sorun">Sanal makineye yapıştırılamıyor</td><td data-l="Çözüm">Enhanced Session (View → Enhanced Session; Görünüm → Gelişmiş Oturum) kullanın veya Basic modunda <i>Clipboard → Type clipboard text</i> (Pano → Pano metnini yaz) seçeneğini kullanın.</td></tr>
+<tr><td data-l="Sorun">Windows 11 bu bilgisayarda çalışamayacağını söylüyor</td><td data-l="Çözüm">Sanal makine kapalıyken yukarıdaki TPM komutlarını çalıştırın. 4 GB RAM ve 2 CPU verin.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Kendinizi test edin</h2>
+<details class="q"><summary>Neden External yerine NAT'lı bir Internal anahtar?</summary><div>External, sanal makineleri gerçek ağınıza koyar; orada laboratuvar DHCP ve DNS'iniz gerçek cihazları etkiler. Internal + NAT laboratuvarı yalıtılmış tutar ama yine de internet erişimi sağlar.</div></details>
+<details class="q"><summary>DC'lerde Hyper-V saat eşitlemesi neden kapalı?</summary><div>DC'ler, en üstünde PDC Emulator olan etki alanı saat hiyerarşisini izler. Ana bilgisayardan gelen ikinci bir saat kaynağı onunla çatışabilir ve Kerberos'u bozabilir.</div></details>
+<details class="q"><summary>Ad ve IP neden yükseltmeden önce ayarlanır?</summary><div>DC'nin adı ve adresi yükseltme sırasında DNS'e ve AD'ye yazılır. Bunları sonradan değiştirmek mümkündür ama hataya açıktır.</div></details>
+<details class="q"><summary>Üretimdeki bir DC'yi denetim noktasından geri yükleyebilir misiniz?</summary><div>Hayır. USN rollback ve çoğaltma hasarına yol açar. Bunun yerine sistem durumu yedeklerini kullanın.</div></details>
+
+</article>
+<div class="complete"><p>"Hazır olma ölçütü" kontrolünü geçtiniz mi?</p><button class="btn" id="mark-done" data-n="2" type="button" aria-pressed="false">2. aşamayı tamamlandı olarak işaretle</button></div>
+<p class="reportline">Bu sayfada yanlış, anlaşılmayan veya güncelliğini yitirmiş bir şey mi var? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%202%3A%20&amp;page=tr%2Fstage-2.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a></p>
+<nav class="pager" aria-label="Önceki ve sonraki aşama"><a href="stage-1.html"><small>Önceki · Aşama 1</small><b>← Temeller</b></a><a class="next" href="stage-3.html"><small>Sonraki · Aşama 3</small><b>İlk etki alanı denetleyiciniz →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Bu sayfada"><h2>Bu sayfada</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University ve bu kurstaki tüm adlar, etki alanları, IP adresleri ve telefon numaraları kurgusaldır. Microsoft ile bağlantılı değildir ve Microsoft tarafından onaylanmamıştır. Komutlar Windows Server 2025, Windows 11 ve Microsoft Entra'yı hedefler.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%202%3A%20&amp;page=tr%2Fstage-2.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a> · Hazırlayan: <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

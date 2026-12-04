@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etapa 2: Monte o laboratório · AD Hybrid Lab</title>
+<meta name="description" content="Você cria uma rede virtual privada no seu PC com o Hyper-V, monta quatro máquinas virtuais, instala o Windows Server na primeira e a prepara para se tornar um controlador de domínio. Nada aqui toca em uma rede real.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Etapa 2: Monte o laboratório · AD Hybrid Lab">
+<meta property="og:description" content="Você cria uma rede virtual privada no seu PC com o Hyper-V, monta quatro máquinas virtuais, instala o Windows Server na primeira e a prepara para se tornar um controlador de domínio. Nada aqui toca em uma rede real.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-2.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-2.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-2.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-2.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-2.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-2.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-2.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Principal"><a href="index.html#path" aria-current="page">Trilha</a><a href="reference.html">Referência</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Idioma: Português (Brasil)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>PT</span></summary><ul><li><a href="../stage-2.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-2.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-2.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../de/stage-2.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-2.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-2.html" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Alternar entre tema claro e escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Trilha de aprendizagem"><h2>Trilha de aprendizagem</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Cerca de 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2" aria-current="page"><span class="n">2</span><span><span class="t">Monte o laboratório</span><small>Cerca de 1 dia</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Seu primeiro controlador de domínio</span><small>2–3 dias</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundância</span><small>2–3 dias</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos do diretório</span><small>3–4 dias</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes e Política de Grupo</span><small>3–4 dias</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC e LAPS</span><small>Cerca de 2 dias</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Proteja, faça backup, opere</span><small>2–3 dias</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Próximos passos</span><small>2–4 semanas</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Início do curso</a><a href="reference.html">Capítulos de referência</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Trilha de navegação"><a href="index.html">Início</a><span>/</span><a href="index.html#path">Trilha de aprendizagem</a><span>/</span><span>Etapa 2</span></nav>
+<details class="mobile-stages"><summary>Todas as 10 etapas</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Cerca de 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2" aria-current="page"><span class="n">2</span><span><span class="t">Monte o laboratório</span><small>Cerca de 1 dia</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Seu primeiro controlador de domínio</span><small>2–3 dias</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundância</span><small>2–3 dias</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos do diretório</span><small>3–4 dias</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes e Política de Grupo</span><small>3–4 dias</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC e LAPS</span><small>Cerca de 2 dias</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Proteja, faça backup, opere</span><small>2–3 dias</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Próximos passos</span><small>2–4 semanas</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Etapa 2 de 10</span>
+<h1>Monte o laboratório</h1>
+<p class="lede">Você cria uma rede virtual privada no seu PC com o Hyper-V, monta quatro máquinas virtuais, instala o Windows Server na primeira e a prepara para se tornar um controlador de domínio. Nada aqui toca em uma rede real.</p>
+<div class="facts">
+<div><b>Tempo</b>Cerca de 1 dia (principalmente downloads e instalações)</div>
+<div><b>Partes do guia</b>Capítulo 1 · Partes 0–3</div>
+<div><b>Você precisa de</b>16 GB de RAM ou mais, ~150 GB livres em disco, administrador local no seu PC</div>
+</div>
+<div class="ready"><b>Pronto quando</b> o DC01 estiver executando o Windows Server com o IP estático 10.10.10.10, o nome DC01, o seu fuso horário, todas as atualizações e um ponto de verificação para o qual você possa voltar.</div>
+</header>
+<article class="doc">
+
+<div class="note warn"><p><b>Notebook do trabalho?</b> Habilitar o Hyper-V exige direitos de administrador e pode entrar em conflito com ferramentas de segurança corporativas ou outros softwares de virtualização. Pergunte antes à equipe de TI ou use um PC pessoal. Tudo neste guia roda no Windows 11 Pro ou Enterprise; a edição Home não tem Hyper-V.</p></div>
+
+<h2 id="1-the-concepts-you-re-about-to-build">1. Os conceitos que você vai construir</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Termo</th><th>Significado</th><th>No seu laboratório</th></tr></thead>
+<tbody>
+<tr><td data-l="Termo"><b>Floresta</b></td><td data-l="Significado">O contêiner de nível mais alto e o limite de segurança. Tudo o que está dentro confia entre si.</td><td data-l="Laboratório">Uma floresta</td></tr>
+<tr><td data-l="Termo"><b>Domínio</b></td><td data-l="Significado">Uma unidade de nomenclatura e administração dentro da floresta</td><td data-l="Laboratório"><code>ad.contoso.edu</code></td></tr>
+<tr><td data-l="Termo"><b>Controlador de domínio</b></td><td data-l="Significado">Um servidor que guarda uma cópia gravável do banco de dados do AD e responde aos logons</td><td data-l="Laboratório">DC01, DC02</td></tr>
+<tr><td data-l="Termo"><b>OU</b></td><td data-l="Significado">Uma unidade organizacional, uma pasta para objetos; você vincula Política de Grupo e delega direitos nela</td><td data-l="Laboratório">Staff, Students… (etapa 5)</td></tr>
+<tr><td data-l="Termo"><b>Funções FSMO</b></td><td data-l="Significado">Cinco tarefas que só um DC pode executar por vez. O Emulador de PDC é a que você vai notar: fonte de horário e alterações de senha.</td><td data-l="Laboratório">Todas no DC01</td></tr>
+<tr><td data-l="Termo"><b>Catálogo Global</b></td><td data-l="Significado">Um DC que também guarda uma cópia parcial de todos os domínios da floresta, para pesquisas e logon</td><td data-l="Laboratório">Os dois DCs</td></tr>
+</tbody></table></div>
+
+<h2 id="2-the-lab-plan">2. O plano do laboratório</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>VM</th><th>SO</th><th>IP</th><th>RAM</th><th>Função</th></tr></thead>
+<tbody>
+<tr><td data-l="VM"><b>DC01</b></td><td data-l="SO">Server 2025</td><td data-l="IP">10.10.10.10</td><td data-l="RAM">4 GB</td><td data-l="Função">Primeiro DC, DNS, DHCP, todas as funções FSMO</td></tr>
+<tr><td data-l="VM"><b>DC02</b></td><td data-l="SO">Server 2025</td><td data-l="IP">10.10.10.11</td><td data-l="RAM">4 GB</td><td data-l="Função">Segundo DC, DNS (etapa 4)</td></tr>
+<tr><td data-l="VM"><b>SYNC01</b></td><td data-l="SO">Server 2025</td><td data-l="IP">10.10.10.20</td><td data-l="RAM">4 GB</td><td data-l="Função">Entra Connect (etapa 9)</td></tr>
+<tr><td data-l="VM"><b>CLIENT01</b></td><td data-l="SO">Windows 11</td><td data-l="IP">DHCP</td><td data-l="RAM">4 GB</td><td data-l="Função">PC de teste (etapa 6)</td></tr>
+</tbody></table></div>
+<p>Rede: <code>10.10.10.0/24</code>, gateway <code>10.10.10.1</code> (o adaptador NAT virtual do seu PC). Você não precisa montar as quatro hoje; o DC01 basta para a etapa 3. A memória dinâmica permite que as VMs iniciem com menos RAM do que a tabela indica.</p>
+
+<h2 id="3-check-your-pc">3. Verifique seu PC</h2>
+<div class="cb"><span class="on">HOST (PowerShell normal) · RAM, disco, suporte a virtualização</span><pre>[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
+Get-PSDrive C | Select-Object @{n='FreeGB';e={[math]::Round($_.Free/1GB)}}
+(Get-CimInstance Win32_Processor).VirtualizationFirmwareEnabled
+(Get-CimInstance Win32_OperatingSystem).Caption</pre></div>
+<p>Você quer 16 GB ou mais, 150 GB ou mais livres, <code>True</code> para virtualização (se aparecer <code>False</code>, habilite Intel VT-x / AMD-V no BIOS) e uma edição Pro ou Enterprise. Se o Hyper-V já estiver ativado, a linha de virtualização pode mostrar <code>False</code>; isso é normal.</p>
+
+<h2 id="4-enable-hyper-v">4. Habilite o Hyper-V</h2>
+<div class="cb"><span class="on">HOST (PowerShell de administrador) · habilite o Hyper-V e reinicie</span><pre>Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All</pre></div>
+<p>Responda <b>Y</b> à pergunta de reinicialização (em um Windows em português, pode ser S). Depois de reiniciar:</p>
+<div class="cb"><span class="on">HOST · confirme</span><pre>Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V | Select-Object FeatureName, State
+Get-Command -Module Hyper-V | Measure-Object</pre></div>
+<div class="out"><span class="on">Esperado</span><pre>FeatureName       State
+-----------       -----
+Microsoft-Hyper-V Enabled</pre></div>
+
+<h2 id="5-create-the-lab-network">5. Crie a rede do laboratório</h2>
+<p>O Hyper-V tem três tipos de comutador virtual:</p>
+<ul>
+<li><b>External (Externo):</b> as VMs ficam na sua rede real. Má ideia aqui: seu servidor DHCP distribuiria endereços para dispositivos reais.</li>
+<li><b>Private (Privado):</b> as VMs só conversam entre si. Sem internet, portanto sem Windows Update.</li>
+<li><b>Internal (Interno) + NAT:</b> as VMs têm a própria rede privada, e seu PC traduz o tráfego delas para a internet. <span class="slab">É este que você quer.</span></li>
+</ul>
+<div class="cb"><span class="on">HOST (administrador) · switch interno, endereço do gateway, NAT</span><pre>New-VMSwitch -SwitchName "LabNAT" -SwitchType Internal
+New-NetIPAddress -IPAddress 10.10.10.1 -PrefixLength 24 -InterfaceAlias "vEthernet (LabNAT)"
+New-NetNat -Name "LabNAT" -InternalIPInterfaceAddressPrefix 10.10.10.0/24</pre></div>
+<div class="why"><p>O switch é um cabo de rede virtual. Dar ao lado do seu PC o endereço <code>10.10.10.1</code> transforma seu PC no roteador. <code>New-NetNat</code> diz ao Windows para traduzir tudo o que vem de <code>10.10.10.0/24</code> para a sua conexão real, a mesma coisa que o roteador da sua casa faz.</p></div>
+<div class="check"><ul>
+<li><code>Get-VMSwitch</code> lista o <b>LabNAT</b> como Internal.</li>
+<li><code>Get-NetNat</code> mostra o <b>LabNAT</b> com o prefixo <code>10.10.10.0/24</code>.</li>
+<li><code>Get-NetIPAddress -InterfaceAlias "vEthernet (LabNAT)" -AddressFamily IPv4</code> mostra 10.10.10.1.</li>
+</ul></div>
+
+<h2 id="6-download-the-isos">6. Baixe as ISOs</h2>
+<p>No <b>Microsoft Evaluation Center</b> (pesquise por ele), baixe:</p>
+<ul>
+<li>A avaliação do <b>Windows Server 2025</b>, ISO, em inglês (180 dias, gratuita)</li>
+<li>A avaliação do <b>Windows 11 Enterprise</b>, ISO (90 dias, gratuita)</li>
+</ul>
+<div class="cb"><span class="on">HOST · pastas para ISOs e discos virtuais</span><pre>New-Item -ItemType Directory -Force C:\ISO, C:\Hyper-V | Out-Null</pre></div>
+<p>Salve as ISOs como <code>C:\ISO\WindowsServer2025.iso</code> e <code>C:\ISO\Windows11.iso</code> (renomeie-as depois do download).</p>
+
+<h2 id="7-create-the-virtual-machines">7. Crie as máquinas virtuais</h2>
+<div class="cb"><span class="on">HOST (administrador) · crie as quatro VMs</span><pre>$vms = @(
+  @{ Name = 'DC01';     Iso = 'C:\ISO\WindowsServer2025.iso'; Dc = $true  },
+  @{ Name = 'DC02';     Iso = 'C:\ISO\WindowsServer2025.iso'; Dc = $true  },
+  @{ Name = 'SYNC01';   Iso = 'C:\ISO\WindowsServer2025.iso'; Dc = $false },
+  @{ Name = 'CLIENT01'; Iso = 'C:\ISO\Windows11.iso';         Dc = $false }
+)
+foreach ($v in $vms) {
+  New-VM -Name $v.Name -Generation 2 -MemoryStartupBytes 4GB -SwitchName LabNAT `
+         -NewVHDPath "C:\Hyper-V\$($v.Name).vhdx" -NewVHDSizeBytes 60GB | Out-Null
+  Set-VMMemory    -VMName $v.Name -DynamicMemoryEnabled $true -MinimumBytes 1GB -MaximumBytes 4GB
+  Set-VMProcessor -VMName $v.Name -Count 2
+  Add-VMDvdDrive  -VMName $v.Name -Path $v.Iso
+  Set-VMFirmware  -VMName $v.Name -FirstBootDevice (Get-VMDvdDrive -VMName $v.Name)
+  if ($v.Dc) { Disable-VMIntegrationService -VMName $v.Name -Name 'Time Synchronization' }
+}
+# Windows 11 needs a TPM
+Set-VMKeyProtector -VMName CLIENT01 -NewLocalKeyProtector
+Enable-VMTPM       -VMName CLIENT01
+Get-VM | Format-Table Name, State, MemoryStartup, Generation</pre></div>
+<div class="why">
+<p><b>Geração 2</b> significa firmware UEFI e Inicialização Segura, como em um hardware moderno.</p>
+<p><b>A sincronização de horário (Time Synchronization) fica desabilitada nos DCs</b> porque o Emulador de PDC vai obter o horário da internet (etapa 3), e os outros DCs vão obtê-lo dele. Se o Hyper-V também impuser o relógio do seu PC, duas fontes entram em conflito e o Kerberos pode quebrar.</p>
+</div>
+
+<h2 id="8-install-windows-server-on-dc01">8. Instale o Windows Server no DC01</h2>
+<div class="cb"><span class="on">HOST · inicie o DC01 e abra o console dele</span><pre>Start-VM DC01
+vmconnect.exe localhost DC01</pre></div>
+<ol>
+<li>Uma mensagem diz <b>"Press any key to boot from CD or DVD"</b> por cerca de 5 segundos. Clique na janela e pressione uma tecla. Se perder o momento, use <i>Action → Reset</i> (Ação → Redefinir) e tente de novo.</li>
+<li>Idioma e teclado: escolha o layout de teclado que você usa. Clique em Next (Avançar).</li>
+<li>Escolha <b>Install Windows Server</b> (Instalar o Windows Server) e aceite o aviso de que tudo será excluído (é um disco virtual vazio).</li>
+<li>Imagem: <b>Windows Server 2025 Standard Evaluation (Desktop Experience)</b>. A que não tem "Desktop Experience" é o Server Core.</li>
+<li>Aceite a licença, escolha o disco de 60 GB e clique em Install (Instalar). Aguarde de 5 a 10 minutos.</li>
+<li>Defina a senha do <b>Administrator</b> local. Use uma senha forte (12 ou mais caracteres, variados): ela se torna a senha do Administrator do domínio na etapa 3.</li>
+<li>Entre usando <i>Action → Ctrl+Alt+Delete</i> (Ação → Ctrl+Alt+Del) na janela da VM.</li>
+</ol>
+<div class="note"><p>Quando perguntado, aceite a <b>Enhanced Session</b> (Sessão Avançada). Ela permite copiar e colar pela área de transferência entre o seu PC e a VM, então você pode colar comandos deste guia.</p></div>
+
+<h2 id="9-prepare-dc01">9. Prepare o DC01</h2>
+<p>Um DC precisa de um endereço fixo, do nome definitivo e do horário correto <b>antes</b> da promoção. Renomear um DC depois é possível, mas complicado.</p>
+<div class="cb"><span class="on">DC01 (PowerShell de administrador) · primeiro descubra o nome do adaptador</span><pre>Get-NetAdapter</pre></div>
+<p>Normalmente é <code>Ethernet</code>. Se o seu for diferente, use o seu nome no bloco seguinte.</p>
+<div class="cb"><span class="on">DC01 · IP estático, DNS temporário, fuso horário, nome</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.10 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 1.1.1.1
+Set-TimeZone -Id "UTC"   # or your own zone: Get-TimeZone -ListAvailable
+Rename-Computer -NewName DC01 -Restart</pre></div>
+<div class="why"><p>O DNS aponta para <code>1.1.1.1</code> só para que o Windows Update funcione hoje. Quando o servidor se tornar DC na etapa 3, ele mesmo muda para <code>127.0.0.1</code>, o próprio serviço DNS.</p></div>
+<div class="cb"><span class="on">DC01 · depois de reiniciar, verifique</span><pre>hostname
+Get-NetIPConfiguration
+Get-TimeZone | Select-Object Id
+Test-NetConnection www.microsoft.com -Port 443 | Select-Object ComputerName, TcpTestSucceeded</pre></div>
+<div class="out"><span class="on">Esperado</span><pre>DC01
+IPv4Address          : 10.10.10.10
+IPv4DefaultGateway   : 10.10.10.1
+DNSServer            : 1.1.1.1
+Id : UTC
+ComputerName      TcpTestSucceeded
+------------      ----------------
+www.microsoft.com             True</pre></div>
+
+<h2 id="10-updates-and-a-checkpoint">10. Atualizações e um ponto de verificação</h2>
+<ol>
+<li>Abra <b>Settings → Windows Update</b> (Configurações → Windows Update) ou execute <code>sconfig</code> e escolha a opção 6. Instale tudo, reinicie e repita até não sobrar nada.</li>
+<li>Desligue o DC01 corretamente e crie um ponto de verificação a partir do seu PC:</li>
+</ol>
+<div class="cb"><span class="on">HOST · ponto de verificação antes da promoção</span><pre>Stop-VM DC01
+Checkpoint-VM -Name DC01 -SnapshotName "Prepared, before promotion"
+Start-VM DC01
+Get-VMSnapshot -VMName DC01</pre></div>
+<div class="note warn"><p>Pontos de verificação são uma rede de segurança para aprender. Em produção, você nunca restaura um DC a partir de um ponto de verificação: uma cópia antiga voltando ao domínio causa um dano de replicação chamado <b>reversão de USN</b> (USN rollback). Na etapa 8 você aprende a fazer backups de verdade.</p></div>
+
+<h2 id="optional-now-prepare-the-other-vms">Opcional agora: prepare as outras VMs</h2>
+<p>Você pode instalar o Windows Server no DC02 e no SYNC01 agora ou esperar as etapas deles. Se fizer agora, defina apenas IP, nome e fuso horário; não ingresse essas máquinas em nada.</p>
+<div class="cb"><span class="on">DC02 · preparação (o DNS aponta para o DC01, o que importa na etapa 4)</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.11 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10
+Set-TimeZone -Id "UTC"   # or your own zone: Get-TimeZone -ListAvailable
+Rename-Computer -NewName DC02 -Restart</pre></div>
+
+<h2 id="troubleshooting">Solução de problemas</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problema</th><th>Solução</th></tr></thead>
+<tbody>
+<tr><td data-l="Problema">O recurso Hyper-V não é habilitado</td><td data-l="Solução">Habilite a virtualização no BIOS/UEFI. Confira se a edição é Pro/Enterprise. Uma política corporativa pode estar bloqueando.</td></tr>
+<tr><td data-l="Problema"><code>New-NetNat</code> falha</td><td data-l="Solução">Normalmente só uma rede NAT é permitida. Execute <code>Get-NetNat</code>; o Docker ou um laboratório antigo pode ter uma. Remova-a com <code>Remove-NetNat</code> apenas se tiver certeza de que não está em uso.</td></tr>
+<tr><td data-l="Problema">A VM mostra "No operating system was loaded"</td><td data-l="Solução">Você perdeu o "press any key". Redefina a VM e pressione uma tecla imediatamente.</td></tr>
+<tr><td data-l="Problema">A VM não tem internet</td><td data-l="Solução">Confira se o gateway da VM é 10.10.10.1 e o DNS é 1.1.1.1. No host, verifique <code>Get-NetNat</code> e se o adaptador vEthernet tem 10.10.10.1.</td></tr>
+<tr><td data-l="Problema">Não dá para colar na VM</td><td data-l="Solução">Use a Enhanced Session (View → Enhanced Session, ou Exibir → Sessão Avançada) ou, no modo básico, use <i>Clipboard → Type clipboard text</i> (Área de Transferência → Digitar texto da área de transferência).</td></tr>
+<tr><td data-l="Problema">O Windows 11 diz que o PC não pode executá-lo</td><td data-l="Solução">Execute os comandos de TPM acima com a VM desligada. Dê a ela 4 GB de RAM e 2 CPUs.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Autoavaliação</h2>
+<details class="q"><summary>Por que um switch Internal com NAT em vez de External?</summary><div>O External coloca as VMs na sua rede real, onde o DHCP e o DNS do laboratório interfeririam em dispositivos reais. Internal + NAT mantém o laboratório isolado, mas ainda dá acesso à internet.</div></details>
+<details class="q"><summary>Por que a sincronização de horário do Hyper-V fica desativada nos DCs?</summary><div>Os DCs seguem a hierarquia de horário do domínio, com o Emulador de PDC no topo. Uma segunda fonte de horário vinda do host pode entrar em conflito com ela e quebrar o Kerberos.</div></details>
+<details class="q"><summary>Por que definir o nome e o IP antes da promoção?</summary><div>O nome e o endereço do DC são gravados no DNS e no AD durante a promoção. Alterá-los depois é possível, mas propenso a erros.</div></details>
+<details class="q"><summary>Dá para restaurar um DC de produção a partir de um ponto de verificação?</summary><div>Não. Isso causa reversão de USN e danos à replicação. Use backups de estado do sistema.</div></details>
+
+</article>
+<div class="complete"><p>Passou na verificação "Pronto quando"?</p><button class="btn" id="mark-done" data-n="2" type="button" aria-pressed="false">Marcar a etapa 2 como concluída</button></div>
+<p class="reportline">Algo errado, confuso ou desatualizado nesta página? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BPT%5D%20Stage%202%3A%20&amp;page=pt-br%2Fstage-2.html&amp;language=Portugu%C3%AAs%20%28Brasil%29">Relatar um problema</a></p>
+<nav class="pager" aria-label="Etapa anterior e próxima"><a href="stage-1.html"><small>Anterior · Etapa 1</small><b>← Fundamentos</b></a><a class="next" href="stage-3.html"><small>Próxima · Etapa 3</small><b>Seu primeiro controlador de domínio →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Nesta página"><h2>Nesta página</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>A Contoso University e todos os nomes, domínios, endereços IP e números de telefone deste curso são fictícios. Sem afiliação com a Microsoft nem endosso dela. Os comandos são voltados ao Windows Server 2025, Windows 11 e Microsoft Entra.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BPT%5D%20Stage%202%3A%20&amp;page=pt-br%2Fstage-2.html&amp;language=Portugu%C3%AAs%20%28Brasil%29">Relatar um problema</a> · Feito por <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

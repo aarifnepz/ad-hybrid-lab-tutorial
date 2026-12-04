@@ -36,17 +36,29 @@
   /* interface strings for each site language */
   var STR = {
     en: { copy: 'Copy', copied: 'Copied', manual: 'Select & copy', copyLabel: 'Copy commands',
-          progress: '{n} of 10 stages complete', mark: 'Mark stage {n} complete', marked: '✓ Stage {n} complete' },
+          progress: '{n} of 10 stages complete', mark: 'Mark stage {n} complete', marked: '✓ Stage {n} complete',
+          visitors: '{n} visitors so far', finished: '{n} learners finished all 10 stages',
+          cardDone: '✓ {n} completed', peers: '{n} learners have marked this stage complete' },
     es: { copy: 'Copiar', copied: 'Copiado', manual: 'Selecciona y copia', copyLabel: 'Copiar comandos',
-          progress: '{n} de 10 etapas completadas', mark: 'Marcar la etapa {n} como completada', marked: '✓ Etapa {n} completada' },
+          progress: '{n} de 10 etapas completadas', mark: 'Marcar la etapa {n} como completada', marked: '✓ Etapa {n} completada',
+          visitors: '{n} visitantes hasta ahora', finished: '{n} estudiantes terminaron las 10 etapas',
+          cardDone: '✓ {n} la completaron', peers: '{n} estudiantes han marcado esta etapa como completada' },
     'pt-br': { copy: 'Copiar', copied: 'Copiado', manual: 'Selecione e copie', copyLabel: 'Copiar comandos',
-          progress: '{n} de 10 etapas concluídas', mark: 'Marcar a etapa {n} como concluída', marked: '✓ Etapa {n} concluída' },
+          progress: '{n} de 10 etapas concluídas', mark: 'Marcar a etapa {n} como concluída', marked: '✓ Etapa {n} concluída',
+          visitors: '{n} visitantes até agora', finished: '{n} estudantes concluíram as 10 etapas',
+          cardDone: '✓ {n} concluíram', peers: '{n} estudantes marcaram esta etapa como concluída' },
     de: { copy: 'Kopieren', copied: 'Kopiert', manual: 'Markieren und kopieren', copyLabel: 'Befehle kopieren',
-          progress: '{n} von 10 Etappen abgeschlossen', mark: 'Etappe {n} als abgeschlossen markieren', marked: '✓ Etappe {n} abgeschlossen' },
+          progress: '{n} von 10 Etappen abgeschlossen', mark: 'Etappe {n} als abgeschlossen markieren', marked: '✓ Etappe {n} abgeschlossen',
+          visitors: '{n} Besucher bisher', finished: '{n} Lernende haben alle 10 Etappen abgeschlossen',
+          cardDone: '✓ {n}-mal abgeschlossen', peers: '{n} Lernende haben diese Etappe als abgeschlossen markiert' },
     fr: { copy: 'Copier', copied: 'Copié', manual: 'Sélectionner et copier', copyLabel: 'Copier les commandes',
-          progress: '{n} étapes terminées sur 10', mark: "Marquer l'étape {n} comme terminée", marked: '✓ Étape {n} terminée' },
+          progress: '{n} étapes terminées sur 10', mark: "Marquer l'étape {n} comme terminée", marked: '✓ Étape {n} terminée',
+          visitors: '{n} visiteurs à ce jour', finished: '{n} apprenants ont terminé les 10 étapes',
+          cardDone: "✓ {n} l'ont terminée", peers: '{n} apprenants ont marqué cette étape comme terminée' },
     tr: { copy: 'Kopyala', copied: 'Kopyalandı', manual: 'Seçip kopyalayın', copyLabel: 'Komutları kopyala',
-          progress: '10 aşamadan {n} tanesi tamamlandı', mark: '{n}. aşamayı tamamlandı olarak işaretle', marked: '✓ {n}. aşama tamamlandı' }
+          progress: '10 aşamadan {n} tanesi tamamlandı', mark: '{n}. aşamayı tamamlandı olarak işaretle', marked: '✓ {n}. aşama tamamlandı',
+          visitors: 'Şimdiye kadar {n} ziyaretçi', finished: '{n} öğrenci 10 aşamanın tamamını bitirdi',
+          cardDone: '✓ {n} kişi tamamladı', peers: '{n} öğrenci bu aşamayı tamamlandı olarak işaretledi' }
   };
   var lang = (document.documentElement.lang || 'en').toLowerCase();
   var T = STR[lang] || STR[lang.split('-')[0]] || STR.en;
@@ -178,4 +190,69 @@
     reset.addEventListener('click', function () { saveDone([]); paint(); });
   }
   paint();
+
+  /* public counts from GoatCounter: visitors and stage completions.
+     A number stays hidden until it reaches SHOW_FROM, so a new site doesn't show "2 visitors". */
+  var SHOW_FROM = 10;
+  var COUNTER = GOATCOUNTER.replace(/\/count$/, '/counter/');
+  function fmt(n) {
+    try { return new Intl.NumberFormat(document.documentElement.lang || 'en').format(n); } catch (e) { return String(n); }
+  }
+  function countText(key, n) { return T[key].replace('{n}', '<b>' + fmt(n) + '</b>'); }
+  function getCount(path, cb) {
+    var ck = 'adlab-count:' + path, hit = null;
+    try { hit = JSON.parse(sessionStorage.getItem(ck) || 'null'); } catch (e) { /* no storage */ }
+    if (hit && Date.now() - hit.t < 3600e3) { cb(hit.n); return; }
+    fetch(COUNTER + encodeURIComponent(path) + '.json')
+      .then(function (r) { return r.ok ? r.json() : { count: '0' }; })
+      .then(function (d) {
+        var n = parseInt(String(d.count || '0').replace(/\D/g, ''), 10) || 0;
+        try { sessionStorage.setItem(ck, JSON.stringify({ n: n, t: Date.now() })); } catch (e) { /* no storage */ }
+        cb(n);
+      }, function () { /* offline or blocked: show nothing */ });
+  }
+  if (GOATCOUNTER && /^https?:$/.test(location.protocol) && window.fetch) {
+    /* home page: total visitors and course finishers under the learning path heading */
+    var head = document.querySelector('#path .sec-head > div');
+    if (head) {
+      var line = document.createElement('p');
+      line.className = 'community';
+      line.hidden = true;
+      head.appendChild(line);
+      var parts = {};
+      var showLine = function () {
+        var out = [];
+        if (parts.v >= SHOW_FROM) out.push(countText('visitors', parts.v));
+        if (parts.f >= SHOW_FROM) out.push(countText('finished', parts.f));
+        line.innerHTML = out.join(' · ');
+        line.hidden = !out.length;
+      };
+      getCount('TOTAL', function (n) { parts.v = n; showLine(); });
+      getCount('complete/all-stages', function (n) { parts.f = n; showLine(); });
+    }
+    /* home page cards: how many completed each stage */
+    document.querySelectorAll('.card[data-n]').forEach(function (c) {
+      var meta = c.querySelector('.meta');
+      if (!meta) return;
+      getCount('complete/stage-' + c.getAttribute('data-n'), function (k) {
+        if (k < SHOW_FROM) return;
+        var s = document.createElement('span');
+        s.className = 'peers';
+        s.innerHTML = ' · ' + countText('cardDone', k);
+        meta.appendChild(s);
+      });
+    });
+    /* stage page: next to the "Mark complete" button */
+    var markBtn = document.getElementById('mark-done');
+    if (markBtn) {
+      getCount('complete/stage-' + markBtn.getAttribute('data-n'), function (k) {
+        var p = markBtn.parentNode.querySelector('p');
+        if (k < SHOW_FROM || !p) return;
+        var s = document.createElement('small');
+        s.className = 'peers';
+        s.innerHTML = countText('peers', k);
+        p.appendChild(s);
+      });
+    }
+  }
 })();

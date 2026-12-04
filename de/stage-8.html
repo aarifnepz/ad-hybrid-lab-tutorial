@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etappe 8: Absichern, sichern, betreiben · AD Hybrid Lab</title>
+<meta name="description" content="Eine funktionierende Domäne ist erst fertig, wenn sie geschützt, wiederherstellbar und überwacht ist. Du trennst Admin-Konten, hältst Domänen-Admins von Arbeitsstationen fern, schaltest Papierkorb und Überwachung ein, härtest die DCs, erstellst echte Sicherungen und baust einen wöchentlichen Gesundheitscheck.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Etappe 8: Absichern, sichern, betreiben · AD Hybrid Lab">
+<meta property="og:description" content="Eine funktionierende Domäne ist erst fertig, wenn sie geschützt, wiederherstellbar und überwacht ist. Du trennst Admin-Konten, hältst Domänen-Admins von Arbeitsstationen fern, schaltest Papierkorb und Überwachung ein, härtest die DCs, erstellst echte Sicherungen und baust einen wöchentlichen Gesundheitscheck.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-8.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-8.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-8.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-8.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-8.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-8.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-8.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Hauptnavigation"><a href="index.html#path" aria-current="page">Lernpfad</a><a href="reference.html">Referenz</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>DE</span></summary><ul><li><a href="../stage-8.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-8.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-8.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-8.html" hreflang="de" lang="de" aria-current="true">Deutsch</a></li><li><a href="../fr/stage-8.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-8.html" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Zwischen hellem und dunklem Design wechseln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Lernpfad"><h2>Lernpfad</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Grundlagen</span><small>Etwa 1 Woche</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Das Lab aufbauen</span><small>Etwa 1 Tag</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Dein erster Domänencontroller</span><small>2–3 Tage</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundanz</span><small>2–3 Tage</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Verzeichnisobjekte</span><small>3–4 Tage</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients und Gruppenrichtlinien</span><small>3–4 Tage</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Lokaler Admin, UAC und LAPS</span><small>Etwa 2 Tage</small></span></a></li><li><a href="stage-8.html" data-stage-link="8" aria-current="page"><span class="n">8</span><span><span class="t">Absichern, sichern, betreiben</span><small>2–3 Tage</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 Wochen</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Wie es weitergeht</span><small>2–4 Wochen</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Kursstartseite</a><a href="reference.html">Referenzkapitel</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Brotkrumennavigation"><a href="index.html">Start</a><span>/</span><a href="index.html#path">Lernpfad</a><span>/</span><span>Etappe 8</span></nav>
+<details class="mobile-stages"><summary>Alle 10 Etappen</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Grundlagen</span><small>Etwa 1 Woche</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Das Lab aufbauen</span><small>Etwa 1 Tag</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Dein erster Domänencontroller</span><small>2–3 Tage</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundanz</span><small>2–3 Tage</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Verzeichnisobjekte</span><small>3–4 Tage</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients und Gruppenrichtlinien</span><small>3–4 Tage</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Lokaler Admin, UAC und LAPS</span><small>Etwa 2 Tage</small></span></a></li><li><a href="stage-8.html" data-stage-link="8" aria-current="page"><span class="n">8</span><span><span class="t">Absichern, sichern, betreiben</span><small>2–3 Tage</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 Wochen</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Wie es weitergeht</span><small>2–4 Wochen</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Etappe 8 von 10</span>
+<h1>Absichern, sichern, betreiben</h1>
+<p class="lede">Eine funktionierende Domäne ist erst fertig, wenn sie geschützt, wiederherstellbar und überwacht ist. Du trennst Admin-Konten, hältst Domänen-Admins von Arbeitsstationen fern, schaltest Papierkorb und Überwachung ein, härtest die DCs, erstellst echte Sicherungen und baust einen wöchentlichen Gesundheitscheck.</p>
+<div class="facts">
+<div><b>Zeit</b>2–3 Tage</div>
+<div><b>Kursteile</b>Kapitel 1 · Teile 18–20</div>
+<div><b>Computer</b>DC01, DC02, LAB-PC01</div>
+</div>
+<div class="ready"><b>Geschafft, wenn</b> du einen Benutzer löschen und mit <code>Restore-ADObject</code> samt aller Gruppen zurückholen kannst, auf DC01 eine geplante Systemstatussicherung existiert, sich Domain Admins nicht an LAB-PC01 anmelden können und du im Sicherheitsprotokoll findest, wer zu Domain Admins hinzugefügt wurde.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-how-domains-really-get-compromised">1. Wie Domänen wirklich kompromittiert werden</h2>
+<p>Wenn du dich an einem Rechner anmeldest (an der Tastatur oder per Remotedesktop), hält Windows Material im Arbeitsspeicher, das beweist, wer du bist, damit du nicht erneut gefragt wirst. Wer auf diesem Rechner Adminrechte erlangt, kann es abgreifen. Die Frage lautet also immer: <b>In welche Rechner habe ich mächtige Anmeldeinformationen eingetippt?</b></p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Ebene</th><th>Enthält</th><th>Admins dieser Ebene…</th></tr></thead>
+<tbody>
+<tr><td data-l="Ebene"><b>Tier 0</b></td><td data-l="Enthält">DCs, AD selbst, den Entra Connect-Server (Etappe 9), Sicherungen der DCs</td><td data-l="Regel">melden sich nur an Tier-0-Rechnern und einem eigenen Admin-PC an</td></tr>
+<tr><td data-l="Ebene"><b>Tier 1</b></td><td data-l="Enthält">Mitgliedsserver: Datei, Web, Datenbank</td><td data-l="Regel">melden sich nie an Arbeitsstationen an</td></tr>
+<tr><td data-l="Ebene"><b>Tier 2</b></td><td data-l="Enthält">Arbeitsstationen und Rechnerraum-PCs</td><td data-l="Regel">nutzen LAPS oder adm-ws-Konten (Etappe 7)</td></tr>
+</tbody></table></div>
+<p>Ein Rechnerraum-PC, den Tausende Studierende nutzen, ist der am wenigsten vertrauenswürdige Rechner, den du hast. Wenn sich dort ein Domänen-Admin anmeldet, wird aus dem Exploit eines Studenten ein uniweiter Sicherheitsvorfall.</p>
+
+<h2 id="2-separate-admin-accounts">2. Getrennte Admin-Konten</h2>
+<div class="cb"><span class="on">DC01 · Alex’ Admin-Identität, getrennt von seinem Alltagskonto</span><pre>New-ADUser -Name "adm-alex.morgan" -SamAccountName "adm-alex.morgan" -UserPrincipalName "adm-alex.morgan@ad.contoso.edu" `
+  -Path "OU=Admins,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Description "Tier 0 admin account for Alex Morgan" `
+  -AccountPassword (Read-Host -AsSecureString "Long password") -Enabled $true
+Add-ADGroupMember "Domain Admins" -Members "adm-alex.morgan"
+Set-ADAccountControl "adm-alex.morgan" -AccountNotDelegated $true
+Get-ADGroupMember "Domain Admins" | Select-Object Name</pre></div>
+<div class="why">
+<p>Das Admin-Konto nutzt absichtlich das <b>interne</b> Suffix <code>@ad.contoso.edu</code>. Das ist keine E-Mail-Domäne, daher wird dieses Konto in Microsoft 365 weder synchronisiert noch lizenziert. Admin-Konten brauchen keine Postfächer.</p>
+<p><b>AccountNotDelegated</b> („Account is sensitive and cannot be delegated“, Konto ist vertraulich und kann nicht delegiert werden) verhindert, dass Dienste sich anderswo als dieses Konto ausgeben.</p>
+<p>Die tägliche Arbeit (E-Mail, Surfen, Dokumente) bleibt bei <code>alex.morgan</code>. Melde dich an DC01 nur zum Administrieren als <code>CONTOSO\adm-alex.morgan</code> an.</p>
+</div>
+
+<h3>Protected Users</h3>
+<p>Mitglieder der Gruppe <b>Protected Users</b> (Geschützte Benutzer) können weder NTLM noch schwache Kerberos-Verschlüsselung nutzen, ihre Anmeldeinformationen werden nicht zwischengespeichert, und ihre Kerberos-Tickets gelten nur 4 Stunden.</p>
+<div class="cb"><span class="on">DC01</span><pre>Add-ADGroupMember "Protected Users" -Members "adm-alex.morgan"</pre></div>
+<div class="note warn"><p>Steck niemals Dienst- oder Computerkonten in Protected Users, und teste mit einem Admin, bevor du alle hinzufügst. Lass den integrierten Administrator als Notfallreserve <b>draußen</b>.</p></div>
+
+<h3>Domänen-Admins von Arbeitsstationen fernhalten</h3>
+<p>Mach es technisch unmöglich, nicht nur zur Regel:</p>
+<ol>
+<li>Erstelle in <code>gpmc.msc</code> ein GPO <b>Deny Tier 0 on Workstations</b>, verknüpft mit <b>OU=Computers</b>.</li>
+<li>Bearbeite es: <i>Computer Configuration → Policies → Windows Settings → Security Settings → Local Policies → User Rights Assignment</i> (… → Lokale Richtlinien → Zuweisen von Benutzerrechten).</li>
+<li><b>Deny log on locally</b> (Lokal anmelden verweigern): füg <code>CONTOSO\Domain Admins</code> und <code>CONTOSO\Enterprise Admins</code> hinzu.</li>
+<li><b>Deny log on through Remote Desktop Services</b> (Anmelden über Remotedesktopdienste verweigern): dieselben zwei Gruppen.</li>
+</ol>
+<p>Starte LAB-PC01 neu und versuch, dich als <code>CONTOSO\adm-alex.morgan</code> anzumelden: Windows lehnt ab mit „The sign-in method you're trying to use isn't allowed“. Verwalten kannst du den PC weiterhin aus der Ferne (Gruppenrichtlinie, PowerShell-Remoting) und lokal über LAPS.</p>
+
+<h3>Der integrierte Administrator</h3>
+<ul>
+<li>Gib ihm ein sehr langes zufälliges Kennwort, bewahre es in einem Tresor auf und nutze es nur im Notfall.</li>
+<li>Lösch ihn nicht; das geht ohnehin nicht. Steck ihn nicht in Protected Users.</li>
+<li>Er sollte so selten genutzt werden, dass jede Anmeldung eine Untersuchung wert ist (nach Abschnitt 4 kannst du das sehen).</li>
+</ul>
+
+<h2 id="3-the-ad-recycle-bin">3. Der AD-Papierkorb</h2>
+<p>Ohne den Papierkorb wird ein gelöschtes Objekt zu einem <b>Tombstone</b> (Grabsteinobjekt), das die meisten Attribute verloren hat, auch die Gruppenmitgliedschaften. Mit ihm behält ein gelöschtes Objekt 180 Tage lang alles und kommt vollständig zurück.</p>
+<div class="cb"><span class="on">DC01 · aktivieren (nicht umkehrbar, ungefährlich)</span><pre>Enable-ADOptionalFeature "Recycle Bin Feature" -Scope ForestOrConfigurationSet -Target "ad.contoso.edu" -Confirm:$false
+Get-ADOptionalFeature "Recycle Bin Feature" | Select-Object Name, EnabledScopes</pre></div>
+<h3>Übung: löschen und wiederherstellen</h3>
+<div class="cb"><span class="on">DC01 · Teststudent mit Gruppe anlegen, dann löschen</span><pre>New-ADUser -Name "Delete Test" -SamAccountName "del.test" -Path "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Enabled $false
+Add-ADGroupMember "GG-Students" -Members "del.test"
+Remove-ADUser "del.test" -Confirm:$false
+Get-ADUser "del.test"</pre></div>
+<p>Die letzte Zeile schlägt fehl: Der Benutzer ist weg. Such ihn unter den gelöschten Objekten und hol ihn zurück:</p>
+<div class="cb"><span class="on">DC01 · finden und wiederherstellen</span><pre>Get-ADObject -Filter 'SamAccountName -eq "del.test"' -IncludeDeletedObjects -Properties LastKnownParent, isDeleted |
+  Select-Object Name, isDeleted, LastKnownParent
+Get-ADObject -Filter 'SamAccountName -eq "del.test"' -IncludeDeletedObjects | Restore-ADObject
+Get-ADUser "del.test" -Properties MemberOf | Select-Object Name, DistinguishedName, MemberOf</pre></div>
+<p>Er ist zurück in OU=Students und immer noch in GG-Students. Per GUI: <code>dsac.exe</code> → die Domäne → <b>Deleted Objects</b> (Gelöschte Objekte) → Rechtsklick → <i>Restore</i> (Wiederherstellen).</p>
+<div class="note"><p>Wurde eine ganze OU gelöscht, stell <b>zuerst die OU</b> wieder her und dann die Objekte darin (filtere nach <code>LastKnownParent</code>). Aufräumen: <code>Remove-ADUser del.test -Confirm:$false</code>.</p></div>
+
+<h2 id="4-auditing-know-who-changed-what">4. Überwachung: wissen, wer was geändert hat</h2>
+<p>Standardmäßig protokollieren DCs wenig. Schalte die wichtigen Kategorien in der <b>Default Domain Controllers Policy</b> ein:</p>
+<p><i>Computer Configuration → Policies → Windows Settings → Security Settings → Advanced Audit Policy Configuration → Audit Policies</i> (… → Erweiterte Überwachungsrichtlinienkonfiguration → Überwachungsrichtlinien)</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Kategorie → Unterkategorie</th><th>Einstellung</th><th>Erfasst</th></tr></thead>
+<tbody>
+<tr><td data-l="Unterkategorie">Account Logon → Credential Validation (Kontoanmeldung → Anmeldeinformationen überprüfen)</td><td data-l="Einstellung">Erfolg, Fehler</td><td data-l="Erfasst">Kennwortprüfungen, Rateversuche</td></tr>
+<tr><td data-l="Unterkategorie">Account Logon → Kerberos Authentication Service (Kerberos-Authentifizierungsdienst)</td><td data-l="Einstellung">Erfolg, Fehler</td><td data-l="Erfasst">Ticketanforderungen</td></tr>
+<tr><td data-l="Unterkategorie">Account Management → User Account Management (Kontoverwaltung → Benutzerkontenverwaltung)</td><td data-l="Einstellung">Erfolg, Fehler</td><td data-l="Erfasst">Benutzer angelegt, zurückgesetzt, gesperrt (4740)</td></tr>
+<tr><td data-l="Unterkategorie">Account Management → Security Group Management (Sicherheitsgruppenverwaltung)</td><td data-l="Einstellung">Erfolg</td><td data-l="Erfasst">Änderungen an Gruppenmitgliedschaften (4728, 4732, 4756)</td></tr>
+<tr><td data-l="Unterkategorie">DS Access → Directory Service Changes (DS-Zugriff → Verzeichnisdienständerungen)</td><td data-l="Einstellung">Erfolg</td><td data-l="Erfasst">Attributänderungen mit altem und neuem Wert</td></tr>
+<tr><td data-l="Unterkategorie">Logon/Logoff → Logon (An-/Abmeldung → Anmelden)</td><td data-l="Einstellung">Erfolg, Fehler</td><td data-l="Erfasst">Wer sich wo angemeldet hat (4624, 4625)</td></tr>
+<tr><td data-l="Unterkategorie">Policy Change → Audit Policy Change (Richtlinienänderung → Überwachungsrichtlinienänderung)</td><td data-l="Einstellung">Erfolg</td><td data-l="Erfasst">Jemand schaltet die Überwachung ab</td></tr>
+</tbody></table></div>
+<div class="cb"><span class="on">DC01 · anwenden und bestätigen</span><pre>gpupdate /force
+auditpol /get /category:"Account Management"</pre></div>
+<h3>Übung: eine Änderung an Domain Admins erwischen</h3>
+<div class="cb"><span class="on">DC01 · hinzufügen, nach dem Ereignis suchen, entfernen</span><pre>Add-ADGroupMember "Domain Admins" -Members "helpdesk.sam"
+Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4728 } -MaxEvents 3 |
+  Select-Object TimeCreated, @{n='Details';e={ ($_.Message -split "`n")[0..12] -join ' ' }}
+Remove-ADGroupMember "Domain Admins" -Members "helpdesk.sam" -Confirm:$false</pre></div>
+<p>Ereignis <b>4728</b> = Mitglied zu einer sicherheitsaktivierten <i>globalen</i> Gruppe hinzugefügt. Die Meldung zeigt, wer es getan hat und wer hinzugefügt wurde. In der Praxis würdest du diese Ereignisse an ein SIEM oder an Microsoft Defender for Identity weiterleiten.</p>
+<h3>Woher kam diese Kontosperrung?</h3>
+<p>Eine klassische Helpdesk-Frage. Sperrereignisse werden auf dem <b>PDC-Emulator</b> protokolliert:</p>
+<div class="cb"><span class="on">DC01 · letzte Sperrungen und der Computer, der sie verursacht hat</span><pre>Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4740 } -MaxEvents 10 -ErrorAction SilentlyContinue |
+  Select-Object TimeCreated, @{n='User';e={$_.Properties[0].Value}}, @{n='CallerComputer';e={$_.Properties[1].Value}}</pre></div>
+<p>Um eine zu erzeugen, meldest du dich an LAB-PC01 zehnmal mit einem Studierendenkonto und falschem Kennwort an. Entsperren mit <code>Unlock-ADAccount 2021001002</code>.</p>
+
+<h2 id="5-harden-the-domain-controllers">5. Die Domänencontroller härten</h2>
+<div class="cb"><span class="on">DC01 · Druckwarteschlange auf beiden DCs aus (sie drucken nie)</span><pre>Invoke-Command -ComputerName DC01, DC02 -ScriptBlock {
+  Stop-Service Spooler -Force
+  Set-Service Spooler -StartupType Disabled
+  Get-Service Spooler | Select-Object MachineName, Status, StartType
+}</pre></div>
+<div class="cb"><span class="on">DC01 · SMBv1 muss aus sein</span><pre>Invoke-Command -ComputerName DC01, DC02 -ScriptBlock { Get-SmbServerConfiguration | Select-Object PSComputerName, EnableSMB1Protocol }</pre></div>
+<p>Dann in der <b>Default Domain Controllers Policy</b> unter <i>Security Options</i> (Sicherheitsoptionen):</p>
+<ul>
+<li><b>Domain controller: LDAP server signing requirements</b> (Domänencontroller: Signaturanforderungen für LDAP-Server) = <i>Require signing</i> (Signatur erforderlich). Neue Server-2025-Bereitstellungen haben das eventuell schon als Standard; setz es ausdrücklich, damit es dokumentiert ist.</li>
+<li><b>Domain controller: LDAP server channel binding token requirements</b> (Domänencontroller: Anforderungen an das Kanalbindungstoken des LDAP-Servers) = <i>Always</i> (Immer); in der Produktion vorher die Anwendungen testen.</li>
+<li><b>Network security: Do not store LAN Manager hash value on next password change</b> (Netzwerksicherheit: Keine LAN Manager-Hashwerte für nächste Kennwortänderung speichern) = <i>Enabled</i> (Aktiviert; Standard, trotzdem prüfen).</li>
+</ul>
+<p>Und die Gewohnheiten:</p>
+<ul>
+<li>Installier auf DCs nichts außer AD, DNS oder DHCP. Keine Browser für den Alltag, in der Produktion keine Dateifreigaben.</li>
+<li>Lass die Windows-Firewall an. Patch die DCs monatlich, einen nach dem anderen.</li>
+<li>Das Kennwort von <b>krbtgt</b> sollte regelmäßig geändert werden (zweimal, im Abstand von Stunden) und nach jedem Verdacht auf Kompromittierung. Microsoft stellt dafür ein Skript bereit; lies dich ein, bevor du das je in der Produktion machst.</li>
+</ul>
+
+<h2 id="6-backups-that-actually-restore">6. Sicherungen, die sich wirklich wiederherstellen lassen</h2>
+<h3>DC01 eine Sicherungsfestplatte geben</h3>
+<div class="cb"><span class="on">HOST · DC01 eine 40-GB-Festplatte hinzufügen</span><pre>New-VHD -Path C:\Hyper-V\DC01-Backup.vhdx -SizeBytes 40GB -Dynamic | Out-Null
+Add-VMHardDiskDrive -VMName DC01 -Path C:\Hyper-V\DC01-Backup.vhdx</pre></div>
+<div class="cb"><span class="on">DC01 · als E: online schalten</span><pre>Get-Disk | Where-Object PartitionStyle -eq 'RAW' |
+  Initialize-Disk -PartitionStyle GPT -PassThru |
+  New-Partition -DriveLetter E -UseMaximumSize |
+  Format-Volume -FileSystem NTFS -NewFileSystemLabel "Backup" -Confirm:$false</pre></div>
+<h3>Systemstatussicherung</h3>
+<p>Der <b>Systemstatus</b> eines DCs umfasst die AD-Datenbank, SYSVOL, die Registrierung und die Startdateien: alles, was zur Wiederherstellung von AD nötig ist.</p>
+<div class="cb"><span class="on">DC01 · Tool installieren und jetzt sichern (10–20 Minuten)</span><pre>Install-WindowsFeature Windows-Server-Backup
+wbadmin start systemstatebackup -backupTarget:E: -quiet
+wbadmin get versions</pre></div>
+<div class="cb"><span class="on">DC01 · jede Nacht um 21:00 Uhr ausführen</span><pre>$action  = New-ScheduledTaskAction -Execute "wbadmin.exe" -Argument "start systemstatebackup -backupTarget:E: -quiet"
+$trigger = New-ScheduledTaskTrigger -Daily -At 21:00
+Register-ScheduledTask -TaskName "AD System State Backup" -Action $action -Trigger $trigger -User "SYSTEM" -RunLevel Highest
+Get-ScheduledTask "AD System State Backup" | Select-Object TaskName, State</pre></div>
+<div class="why">
+<p>Eine Sicherung, die älter als die <b>Tombstone-Lebensdauer</b> (180 Tage) ist, lässt sich nicht sicher wiederherstellen, weil Löschungen, von denen sie nichts weiß, anderswo bereits endgültig entfernt wurden.</p>
+<p>Eine Sicherung auf demselben Rechner überlebt diesen Rechner nicht. Kopier sie in der Produktion vom DC weg und bewahre eine Offlinekopie auf; Ransomware greift zuerst die Sicherungen an.</p>
+</div>
+
+<h3>Die zwei Arten der Wiederherstellung</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Art</th><th>Wann</th><th>Was passiert</th></tr></thead>
+<tbody>
+<tr><td data-l="Art"><b>Nicht autorisierend</b></td><td data-l="Wann">Die Datenbank eines DCs ist beschädigt; die anderen DCs sind in Ordnung</td><td data-l="Was">Sicherung wiederherstellen, neu starten; der DC wird dann von seinen Partnern <b>auf den neuesten Stand gebracht</b>. Oft einfacher: herabstufen, neu aufsetzen und wieder heraufstufen.</td></tr>
+<tr><td data-l="Art"><b>Autorisierend</b></td><td data-l="Wann">Objekte wurden gelöscht, die Löschung ist überall repliziert, und es gibt keinen Papierkorb</td><td data-l="Was">Wiederherstellen und dann ausgewählte Objekte mit <code>ntdsutil</code> als autorisierend markieren, sodass sich die wiederhergestellte Kopie gegen die anderen DCs <b>durchsetzt</b>.</td></tr>
+</tbody></table></div>
+<p>Beides geschieht im <b>Verzeichnisdienst-Wiederherstellungsmodus (DSRM)</b>, in dem AD offline ist und du dich mit dem DSRM-Kennwort aus Etappe 3 anmeldest. Mit eingeschaltetem Papierkorb brauchst du eine autorisierende Wiederherstellung nur selten.</p>
+
+<h3>Optionales Fortgeschrittenen-Lab: eine nicht autorisierende Wiederherstellung</h3>
+<p>Erstelle zuerst einen Prüfpunkt von <b>beiden</b> DCs. Dann auf DC02 (damit DC01 der gesunde Partner bleibt), nachdem DC02 eine eigene Sicherungsfestplatte und Sicherung bekommen hat:</p>
+<div class="cb"><span class="on">DC02 · in DSRM starten</span><pre>bcdedit /set safeboot dsrepair
+Restart-Computer</pre></div>
+<p>Melde dich als <code>.\Administrator</code> mit dem DSRM-Kennwort von DC02 an.</p>
+<div class="cb"><span class="on">DC02 (im DSRM) · wiederherstellen, dann normal starten</span><pre>wbadmin get versions
+wbadmin start systemstaterecovery -version:&lt;version from the list&gt; -quiet
+bcdedit /deletevalue safeboot
+Restart-Computer</pre></div>
+<p>Nach dem Start zeigt <code>repadmin /showrepl</code>, wie DC02 alles, was er verpasst hat, von DC01 holt.</p>
+
+<h2 id="7-operating-ad-week-to-week">7. AD im Wochenrhythmus betreiben</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Aufgabe</th><th>Befehl</th></tr></thead>
+<tbody>
+<tr><td data-l="Aufgabe">Zustand der DCs</td><td data-l="Befehl"><code>dcdiag /e /q</code></td></tr>
+<tr><td data-l="Aufgabe">Replikation</td><td data-l="Befehl"><code>repadmin /replsummary</code></td></tr>
+<tr><td data-l="Aufgabe">Gesperrte Benutzer</td><td data-l="Befehl"><code>Search-ADAccount -LockedOut -UsersOnly</code> → <code>Unlock-ADAccount</code></td></tr>
+<tr><td data-l="Aufgabe">Kennwort zurücksetzen</td><td data-l="Befehl"><code>Set-ADAccountPassword user -Reset</code>, dann <code>Set-ADUser user -ChangePasswordAtLogon $true</code></td></tr>
+<tr><td data-l="Aufgabe">Veraltete Computer</td><td data-l="Befehl"><code>Search-ADAccount -ComputersOnly -AccountInactive -TimeSpan 90.00:00:00</code></td></tr>
+<tr><td data-l="Aufgabe">Absolvent / Ausscheidende</td><td data-l="Befehl"><code>Disable-ADAccount</code>, nach <code>OU=Disabled</code> verschieben</td></tr>
+<tr><td data-l="Aufgabe">Wer ist Domänen-Admin?</td><td data-l="Befehl"><code>Get-ADGroupMember "Domain Admins" -Recursive</code></td></tr>
+</tbody></table></div>
+
+<h3>Ein Skript für den wöchentlichen Gesundheitscheck</h3>
+<div class="cb"><span class="on">DC01 · speichern als C:\Scripts\Weekly-ADCheck.ps1 (UTF-8 mit BOM)</span><pre>"=== dcdiag (empty = healthy) ==="
+dcdiag /e /q
+"=== Replication ==="
+repadmin /replsummary
+"=== FSMO roles ==="
+netdom query fsmo
+"=== Locked-out users ==="
+Search-ADAccount -LockedOut -UsersOnly | Select-Object Name, SamAccountName | Format-Table -AutoSize | Out-String
+"=== Computers inactive 90+ days ==="
+Search-ADAccount -ComputersOnly -AccountInactive -TimeSpan 90.00:00:00 | Select-Object Name, LastLogonDate | Format-Table -AutoSize | Out-String
+"=== Enabled users inactive 180+ days ==="
+Search-ADAccount -UsersOnly -AccountInactive -TimeSpan 180.00:00:00 | Where-Object Enabled | Select-Object Name, LastLogonDate | Format-Table -AutoSize | Out-String
+"=== Domain Admins ==="
+Get-ADGroupMember "Domain Admins" -Recursive | Select-Object Name, SamAccountName | Format-Table -AutoSize | Out-String
+"=== Recent backups ==="
+wbadmin get versions | Select-Object -Last 8</pre></div>
+<div class="cb"><span class="on">DC01 · ausführen und einen datierten Bericht aufbewahren</span><pre>New-Item -ItemType Directory C:\Scripts\Reports -Force | Out-Null
+& C:\Scripts\Weekly-ADCheck.ps1 | Tee-Object -FilePath "C:\Scripts\Reports\ad-check-$(Get-Date -Format yyyyMMdd).txt"</pre></div>
+<p><code>LastLogonDate</code> kann konstruktionsbedingt bis zu 14 Tage hinter der Realität liegen. Nutze es also für „seit Monaten inaktiv“, nicht für „war gestern noch da“.</p>
+
+<h2 id="8-checkpoint">8. Prüfpunkt</h2>
+<div class="cb"><span class="on">HOST · in Hyper-V heißt die VM weiterhin CLIENT01, auch wenn Windows sich LAB-PC01 nennt</span><pre>Checkpoint-VM -Name DC01, DC02, CLIENT01 -SnapshotName "Secured and backed up"</pre></div>
+
+<h2 id="troubleshooting">Fehlerbehebung</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problem</th><th>Lösung</th></tr></thead>
+<tbody>
+<tr><td data-l="Problem">Du hast dich mit dem Verweigerungs-GPO von LAB-PC01 ausgesperrt</td><td data-l="Lösung">Für Domain Admins ist das so gewollt. Nutze <code>.\localadmin</code>, LAPS oder einen normalen Domänenbenutzer.</td></tr>
+<tr><td data-l="Problem">Ein Admin in Protected Users erreicht eine alte App nicht</td><td data-l="Lösung">Die App braucht NTLM oder schwaches Kerberos. Nimm das Konto aus der Gruppe oder repariere die App.</td></tr>
+<tr><td data-l="Problem"><code>Restore-ADObject</code>: „object not found“</td><td data-l="Lösung">Du hast <code>-IncludeDeletedObjects</code> vergessen, oder der Papierkorb war vor dem Löschen nicht aktiviert.</td></tr>
+<tr><td data-l="Problem">wbadmin: „the backup storage location is invalid“</td><td data-l="Lösung">Das Ziel muss ein separates Volume sein, nicht C:. Prüf, ob E: existiert.</td></tr>
+<tr><td data-l="Problem">Keine 4728-Ereignisse</td><td data-l="Lösung">Das Überwachungs-GPO wurde noch nicht angewendet: <code>gpupdate /force</code> auf dem DC, dann <code>auditpol /get /category:*</code>.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Selbsttest</h2>
+<details class="q"><summary>Warum hat Alex zwei Konten?</summary><div>Sein Alltagskonto ist E-Mail, Web und vielen PCs ausgesetzt. Sein Admin-Konto wird nur auf Tier-0-Rechnern genutzt; wer das Alltagskonto stiehlt, bekommt also nicht die Kontrolle über die Domäne.</div></details>
+<details class="q"><summary>Was behält der Papierkorb, das ein einfacher Tombstone verliert?</summary><div>Alle Attribute, auch Gruppenmitgliedschaften, für die Lebensdauer gelöschter Objekte (standardmäßig 180 Tage).</div></details>
+<details class="q"><summary>Welche Ereignis-ID zeigt, dass jemand zu Domain Admins hinzugefügt wurde?</summary><div>4728 (Mitglied zu einer sicherheitsaktivierten globalen Gruppe hinzugefügt) auf dem DC, auf dem die Änderung stattfand.</div></details>
+<details class="q"><summary>Wo suchst du nach der Quelle einer Kontosperrung?</summary><div>Ereignis 4740 auf dem PDC-Emulator; sein Feld „Caller Computer“ nennt den Rechner.</div></details>
+<details class="q"><summary>Warum ist eine 200 Tage alte DC-Sicherung gefährlich?</summary><div>Sie ist älter als die Tombstone-Lebensdauer und könnte Objekte zurückbringen, die andere DCs bereits endgültig entfernt haben.</div></details>
+<details class="q"><summary>Nicht autorisierende vs. autorisierende Wiederherstellung?</summary><div>Nicht autorisierend: Der wiederhergestellte DC holt den Rest von seinen Partnern nach. Autorisierend: Markierte Objekte aus der Sicherung überschreiben die Kopien der anderen DCs.</div></details>
+
+</article>
+<div class="complete"><p>„Geschafft, wenn“-Check bestanden?</p><button class="btn" id="mark-done" data-n="8" type="button" aria-pressed="false">Etappe 8 als abgeschlossen markieren</button></div>
+<p class="reportline">Ist auf dieser Seite etwas falsch, unklar oder veraltet? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BDE%5D%20Stage%208%3A%20&amp;page=de%2Fstage-8.html&amp;language=Deutsch">Problem melden</a></p>
+<nav class="pager" aria-label="Vorherige und nächste Etappe"><a href="stage-7.html"><small>Vorherige · Etappe 7</small><b>← Lokaler Admin, UAC und LAPS</b></a><a class="next" href="stage-9.html"><small>Nächste · Etappe 9</small><b>Microsoft 365 hybrid →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Auf dieser Seite"><h2>Auf dieser Seite</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University sowie alle Namen, Domänen, IP-Adressen und Telefonnummern in diesem Kurs sind frei erfunden. Nicht mit Microsoft verbunden und nicht von Microsoft unterstützt. Die Befehle beziehen sich auf Windows Server 2025, Windows 11 und Microsoft Entra.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BDE%5D%20Stage%208%3A%20&amp;page=de%2Fstage-8.html&amp;language=Deutsch">Problem melden</a> · Erstellt von <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

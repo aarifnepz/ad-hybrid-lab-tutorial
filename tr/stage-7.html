@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aşama 7: Yerel yönetici, UAC ve LAPS · AD Hybrid Lab</title>
+<meta name="description" content="UAC isteminde .\administrator yazma durumunu kendiniz yaşar, tam olarak ne yaptığını görür, tek bir paylaşılan parolanın neden tehlikeli olduğunu anlar ve onu Windows LAPS ile değiştirirsiniz: her bilgisayar için benzersiz, düzenli olarak değişen ve yardım masasının AD'den okuduğu bir parola.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aşama 7: Yerel yönetici, UAC ve LAPS · AD Hybrid Lab">
+<meta property="og:description" content="UAC isteminde .\administrator yazma durumunu kendiniz yaşar, tam olarak ne yaptığını görür, tek bir paylaşılan parolanın neden tehlikeli olduğunu anlar ve onu Windows LAPS ile değiştirirsiniz: her bilgisayar için benzersiz, düzenli olarak değişen ve yardım masasının AD'den okuduğu bir parola.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-7.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-7.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-7.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-7.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-7.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-7.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-7.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Ana menü"><a href="index.html#path" aria-current="page">Öğrenme yolu</a><a href="reference.html">Referans</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>TR</span></summary><ul><li><a href="../stage-7.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-7.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-7.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-7.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-7.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-7.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Açık ve koyu tema arasında geçiş yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Öğrenme yolu"><h2>Öğrenme yolu</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7" aria-current="page"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Kurs ana sayfası</a><a href="reference.html">Referans bölümleri</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="İçerik haritası"><a href="index.html">Ana sayfa</a><span>/</span><a href="index.html#path">Öğrenme yolu</a><span>/</span><span>Aşama 7</span></nav>
+<details class="mobile-stages"><summary>10 aşamanın tümü</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7" aria-current="page"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Aşama 7 / 10</span>
+<h1>Yerel yönetici, UAC ve LAPS</h1>
+<p class="lede">UAC isteminde "<code>.\administrator</code> yazın" durumunu kendiniz yaşar, tam olarak ne yaptığını görür, tek bir paylaşılan parolanın neden tehlikeli olduğunu anlar ve onu Windows LAPS ile değiştirirsiniz: her bilgisayar için benzersiz, düzenli olarak değişen ve yardım masasının AD'den okuduğu bir parola.</p>
+<div class="facts">
+<div><b>Süre</b>Yaklaşık 2 gün</div>
+<div><b>Kılavuz kısmı</b>2. Bölüm</div>
+<div><b>Makineler</b>DC01, LAB-PC01 (OU=Lab-PCs içinde)</div>
+</div>
+<div class="ready"><b>Hazır olma ölçütü:</b> <code>Get-LapsADPassword LAB-PC01 -AsPlainText</code> bir parola döndürüyor, bu parolayla Alex olarak yükseltme yapıyorsunuz, parola yetkisiz kullanım süresinden sonra kendiliğinden değişiyor ve bir yardım masası hesabı parolayı okuyabiliyorken Alex okuyamıyor.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-two-account-databases-on-one-pc">1. Tek bilgisayarda iki hesap veritabanı</h2>
+<p>Etki alanına katılmış bir bilgisayarın hâlâ kendine ait küçük bir hesap veritabanı vardır: <b>SAM</b>. Bu yüzden bir hesap adı iki farklı anlama gelebilir:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Yerel hesap</th><th>Etki alanı hesabı</th></tr></thead>
+<tbody>
+<tr><td data-l="">Saklandığı yer</td><td data-l="Yerel">Bilgisayarın kendi SAM'i</td><td data-l="Etki alanı">DC'lerdeki AD</td></tr>
+<tr><td data-l="">Bulunduğu yer</td><td data-l="Yerel">Yalnızca o bilgisayar</td><td data-l="Etki alanı">Etki alanına katılmış her bilgisayar</td></tr>
+<tr><td data-l="">Yazılışı</td><td data-l="Yerel"><code>.\Administrator</code> = <code>LAB-PC01\Administrator</code></td><td data-l="Etki alanı"><code>CONTOSO\alex.morgan</code> veya <code>alex.morgan@contoso.edu</code></td></tr>
+<tr><td data-l="">Oturum açmak için DC gerekir mi?</td><td data-l="Yerel">Hayır</td><td data-l="Etki alanı">Evet (veya önbelleğe alınmış kimlik bilgileri)</td></tr>
+</tbody></table></div>
+<p><b>Nokta "bu bilgisayar" anlamına gelir.</b> Bir etki alanı bilgisayarında yalın <code>Administrator</code> genellikle <code>CONTOSO\Administrator</code>, yani <i>etki alanı</i> yöneticisi olarak algılanır. Bir öğrenci bilgisayarına Domain Admin parolası yazmak, asla yapmamanız gereken şeyin ta kendisidir (nedenini 8. aşama açıklar).</p>
+
+<h3>Kendiniz bakın</h3>
+<p>LAB-PC01'de 6. aşamadaki yerel hesapla oturum açın: kullanıcı adı <code>.\localadmin</code>.</p>
+<div class="cb"><span class="on">LAB-PC01 (.\localadmin olarak, yönetici PowerShell) · yerel kullanıcılar ve yöneticiler</span><pre>Get-LocalUser | Select-Object Name, Enabled, SID
+Get-LocalGroupMember -Group "Administrators"</pre></div>
+<div class="out"><span class="on">Beklenen (SID'ler kısaltılmıştır)</span><pre>Name               Enabled SID
+----               ------- ---
+Administrator      False   S-1-5-21-…-500
+DefaultAccount     False   S-1-5-21-…-503
+Guest              False   S-1-5-21-…-501
+localadmin         True    S-1-5-21-…-1001
+WDAGUtilityAccount False   S-1-5-21-…-504
+
+ObjectClass Name                      PrincipalSource
+----------- ----                      ---------------
+User        LAB-PC01\Administrator    Local
+User        LAB-PC01\localadmin       Local
+Group       CONTOSO\Domain Admins     ActiveDirectory</pre></div>
+<p>Yerleşik <b>Administrator</b> hesabı (SID'si her zaman <b>-500</b> ile biter) Windows 11'de varsayılan olarak devre dışıdır. <b>CONTOSO\Domain Admins</b>, bilgisayar etki alanına katıldığında eklendi.</p>
+
+<h2 id="2-experience-over-the-shoulder-elevation">2. "Omuz üstünden" yükseltmeyi deneyimleyin</h2>
+<p>Bu alıştırma için yerleşik Administrator hesabını geçici bir parolayla etkinleştirin. LAPS bu parolayı 4. bölümde devralacak.</p>
+<div class="cb"><span class="on">LAB-PC01 (.\localadmin olarak, yönetici) · yerleşik Administrator'ı etkinleştirin</span><pre>Enable-LocalUser -Name Administrator
+Set-LocalUser -Name Administrator -Password (Read-Host -AsSecureString "Temporary password")</pre></div>
+<p>Oturumu kapatın ve <code>alex.morgan@contoso.edu</code> (standart kullanıcı) olarak oturum açın. Normal bir PowerShell penceresi açın:</p>
+<div class="cb"><span class="on">LAB-PC01 (Alex olarak, normal pencere) · bu değerleri not edin</span><pre>whoami
+$env:USERPROFILE
+whoami /groups | Select-String "Mandatory"
+Get-PSDrive S</pre></div>
+<p>Şimdi yükseltilmiş bir pencere isteyin:</p>
+<div class="cb"><span class="on">LAB-PC01 (Alex olarak) · UAC'yi tetikler</span><pre>Start-Process powershell -Verb RunAs</pre></div>
+<p>Alex yönetici olmadığı için UAC, Evet/Hayır yerine bir <b>kimlik bilgisi istemi</b> gösterir. <i>More choices → Use a different account</i> (Daha fazla seçenek → Farklı bir hesap kullan) seçeneğini seçin, <code>.\Administrator</code> ve geçici parolayı yazın. Yeni pencerede:</p>
+<div class="cb"><span class="on">LAB-PC01 (yükseltilmiş pencere) · karşılaştırın</span><pre>whoami
+$env:USERPROFILE
+whoami /groups | Select-String "Mandatory"
+Get-PSDrive S</pre></div>
+<div class="out"><span class="on">Göreceğiniz sonuç (soldaki sütun Alex'in penceresi, sağdaki yükseltilmiş pencere)</span><pre>                 Alex's window                  Elevated window
+whoami           contoso\alex.morgan            lab-pc01\administrator
+USERPROFILE      C:\Users\alex.morgan           C:\Users\Administrator
+Integrity        Medium Mandatory Level        High Mandatory Level
+Get-PSDrive S    S: \\DC02\Exams               Cannot find drive 'S'</pre></div>
+<div class="why">
+<p>Yükseltilmiş pencere, Alex'in masaüstünde duran ama kendi oturum açma oturumuna sahip <b>farklı bir kullanıcıdır</b>. Bu yüzden:</p>
+<ul>
+<li><b>Kullanıcı başına yükleyiciler</b> (<code>AppData</code>'ya yazan birçok yükleyici) <code>C:\Users\Administrator</code> içine yükler ve Alex uygulamayı hiç görmez. "Tüm kullanıcılar" veya MSI sürümünü kullanın.</li>
+<li><b>Alex'in eşlenmiş sürücüleri</b> orada yoktur. Yükleyiciyi <code>C:\Temp</code> klasörüne kopyalayın veya <code>\\DC02\Exams\setup.exe</code> kullanın, asla <code>S:\setup.exe</code> değil.</li>
+</ul>
+</div>
+
+<h2 id="3-why-one-shared-password-is-dangerous">3. Tek bir paylaşılan parola neden tehlikelidir?</h2>
+<p>Birçok kuruluş her bilgisayarı aynı yerel Administrator parolasıyla görüntüler (imaj). Sonra:</p>
+<ol>
+<li>Bir saldırgan (veya meraklı bir öğrenci) <b>bir</b> bilgisayarda yönetici hakkı elde eder.</li>
+<li>O bilgisayardan yerel Administrator'ın parola <b>karmasını</b> (hash) çıkarır.</li>
+<li>Windows, karmanın kendisini ağ üzerinden kimlik kanıtı olarak kabul eder (<b>pass-the-hash</b>). Aynı karma, hiçbir şey kırmaya gerek kalmadan o parolaya sahip <b>her</b> bilgisayarı açar.</li>
+<li>Bu bilgisayarlardan birinde yakın zamanda bir Domain Admin oturum açmıştır. Kimlik bilgileri bellekten alınır ve tüm etki alanı düşer.</li>
+</ol>
+<p>Bu yanal hareket yolu, gerçek ihlallerin büyük bir kısmında görülür. Çare, <b>hiçbir iki bilgisayarın aynı yerel yönetici parolasını paylaşmamasıdır</b>. Bunu yüzlerce laboratuvar bilgisayarı için elle yapmak imkânsızdır; LAPS tam da bunun içindir.</p>
+
+<h2 id="4-set-up-windows-laps">4. Windows LAPS'i kurun</h2>
+<p>Windows LAPS, Windows 11'de ve Windows Server 2019 ve sonrasında yerleşiktir. Her bilgisayar yönetilen yerel hesabı için rastgele bir parola üretir, bunu AD'deki <b>kendi bilgisayar nesnesine</b> yazar ve bir zamanlamaya göre değiştirir. Yalnızca izin verdiğiniz kişiler okuyabilir.</p>
+
+<h3>1. adım: AD'yi hazırlayın</h3>
+<div class="cb"><span class="on">DC01 · şemayı genişletin, bilgisayarların kendi parolalarını yazmasına izin verin</span><pre>Update-LapsADSchema -Confirm:$false
+Set-LapsADComputerSelfPermission -Identity "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<div class="why"><p>Şema güncellemesi bilgisayar nesnelerine <code>msLAPS-Password</code> ve <code>msLAPS-PasswordExpirationTime</code> gibi öznitelikler ekler. Schema Admin hakları gerektirir; CONTOSO\Administrator bu haklara sahiptir. Kendi kendine izin, her bilgisayarın yalnızca kendi nesnesine yazmasına olanak tanır. OU=Computers üzerinde ayarlanır ve Lab-PCs ile Staff-PCs tarafından devralınır.</p></div>
+
+<h3>2. adım: parolaları kimin okuyabileceğine karar verin</h3>
+<p>GG-Helpdesk 5. aşamadan beri var. Bir yardım masası çalışanı oluşturun ve gruba okuma hakları verin:</p>
+<div class="cb"><span class="on">DC01 · yardım masası kullanıcısı + LAPS okuma izni</span><pre>New-ADUser -Name "Sam Taylor (Helpdesk)" -GivenName "Sam" -Surname "Taylor" -SamAccountName "helpdesk.sam" `
+  -UserPrincipalName "helpdesk.sam@contoso.edu" -Path "OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -AccountPassword (Read-Host -AsSecureString "Password") -Enabled $true
+Add-ADGroupMember "GG-Helpdesk" -Members "helpdesk.sam"
+Set-LapsADReadPasswordPermission -Identity "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -AllowedPrincipals "CONTOSO\GG-Helpdesk"
+Find-LapsADExtendedRights -Identity "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p><code>Find-LapsADExtendedRights</code>, o OU'da LAPS parolalarını kimlerin okuyabileceğini listeler: <b>Domain Admins</b> ve <b>GG-Helpdesk</b>.</p>
+
+<h3>3. adım: LAPS ilkesi (GPO)</h3>
+<div class="cb"><span class="on">DC01 · GPO'yu oluşturun ve bağlayın</span><pre>New-GPO -Name "LAPS Policy" | New-GPLink -Target "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p><code>gpmc.msc</code> içinde düzenleyin: <i>Computer Configuration → Policies → Administrative Templates → System → LAPS</i> (Bilgisayar Yapılandırması → İlkeler → Yönetim Şablonları → Sistem → LAPS). Şunları ayarlayın:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Ayar</th><th>Değer</th><th>Neden</th></tr></thead>
+<tbody>
+<tr><td data-l="Ayar">Configure password backup directory (Parola yedekleme dizinini yapılandır)</td><td data-l="Değer">Enabled (Etkin) → <b>Active Directory</b></td><td data-l="Neden">Parolayı bilgisayar nesnesinde saklar</td></tr>
+<tr><td data-l="Ayar">Password Settings (Parola Ayarları)</td><td data-l="Değer">Enabled. Karmaşıklık: büyük + küçük harf + rakam + özel karakter. Uzunluk <b>20</b>. Süre <b>30</b> gün.</td><td data-l="Neden">Uzun, rastgele, her ay değişen</td></tr>
+<tr><td data-l="Ayar">Post-authentication actions (Kimlik doğrulama sonrası eylemler)</td><td data-l="Değer">Enabled. Yetkisiz kullanım süresi <b>1</b> saat (laboratuvar). Eylem: <b>Reset the password and logoff the managed account</b>.</td><td data-l="Neden">Kullanılmış ve belki görülmüş bir parola atılır</td></tr>
+<tr><td data-l="Ayar">Do not allow password expiration time longer than required by policy (İlkenin gerektirdiğinden uzun parola süre sonuna izin verme)</td><td data-l="Değer">Enabled</td><td data-l="Neden">Kimsenin süre sonunu uzatmasına izin vermez</td></tr>
+<tr><td data-l="Ayar">Name of administrator account to manage (Yönetilecek yönetici hesabının adı)</td><td data-l="Değer">Not configured (Yapılandırılmadı)</td><td data-l="Neden">Yerleşik Administrator'ı (-500) yönetir</td></tr>
+</tbody></table></div>
+<p>Üretim ortamında yardım masasının uzun işleri bitirebilmesi için 8–24 saatlik bir yetkisiz kullanım süresi yaygındır.</p>
+<div class="note"><p><b>İsteğe bağlı, daha güvenli:</b> <i>Enable password encryption</i> (Parola şifrelemeyi etkinleştir), parolayı AD'de şifrelenmiş olarak saklar. Bu durumda varsayılan olarak yalnızca Domain Admins şifresini çözebilir; bu yüzden <i>Configure authorized password decryptors</i> (Yetkili parola şifre çözücülerini yapılandır) ayarını da <code>CONTOSO\GG-Helpdesk</code> olarak belirleyin.</p></div>
+
+<h3>4. adım: bilgisayarda uygulayın</h3>
+<div class="cb"><span class="on">LAB-PC01 (yönetici, ör. .\localadmin olarak) · LAPS'i şimdi uygulayın ve işleyin</span><pre>gpupdate /force
+Invoke-LapsPolicyProcessing
+Get-WinEvent -LogName "Microsoft-Windows-LAPS/Operational" -MaxEvents 10 | Format-Table TimeCreated, Id, Message -Wrap</pre></div>
+<p>Parolanın güncellendiğini ve Active Directory'ye yedeklendiğini söyleyen iletileri arayın. Buradaki hatalar genellikle GPO'nun uygulanmadığı (<code>gpresult /r /scope computer</code> ile kontrol edin) veya kendi kendine iznin eksik olduğu anlamına gelir.</p>
+
+<h3>5. adım: parolayı okuyun</h3>
+<div class="cb"><span class="on">DC01 · Domain Admin olarak</span><pre>Get-LapsADPassword -Identity "LAB-PC01" -AsPlainText</pre></div>
+<div class="out"><span class="on">Beklenen (değerler farklı olacaktır)</span><pre>ComputerName        : LAB-PC01
+DistinguishedName   : CN=LAB-PC01,OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu
+Account             : Administrator
+Password            : 7k#Qe2…(20 characters)
+PasswordUpdateTime  : 03/12/2026 14:05:11
+ExpirationTimestamp : 02/01/2027 14:05:11
+Source              : CleartextPassword
+DecryptionStatus    : NotApplicable</pre></div>
+<p>Şifreleme açıkken (yukarıdaki nota bakın) Source değeri <code>EncryptedPassword</code>, DecryptionStatus değeri ise <code>Success</code> olur.</p>
+<p>Grafik arabirim yolu: <code>dsa.msc</code> içinde LAB-PC01 bilgisayar nesnesini açın. <b>LAPS</b> sekmesi parolayı, süre sonunu ve bir <b>Expire now</b> (Şimdi süresini doldur) düğmesini gösterir.</p>
+<p>2. bölümde ayarladığınız geçici parola artık çalışmaz: LAPS onu değiştirdi.</p>
+
+<h3>6. adım: yardım masası gibi kullanın</h3>
+<ol>
+<li>LAB-PC01'de Alex olarak oturum açın.</li>
+<li><code>Start-Process powershell -Verb RunAs</code> çalıştırın, <code>.\Administrator</code> ve LAPS parolasını girin.</li>
+<li>"Yönetici" işi gerektiren bir şey yapın, ardından pencereyi kapatın.</li>
+<li>1 saatlik yetkisiz kullanım süresinden sonra LAPS yeni bir parola belirler ve Administrator oturumunu kapatır.</li>
+</ol>
+<div class="cb"><span class="on">DC01 · bir saat sonra PasswordUpdateTime değişmiştir</span><pre>Get-LapsADPassword -Identity "LAB-PC01" -AsPlainText | Select-Object Password, PasswordUpdateTime</pre></div>
+
+<h3>7. adım: parolayı kimler okuyabilir?</h3>
+<p>LAB-PC01'de LAPS PowerShell modülü yerleşiktir. Orada <code>helpdesk.sam@contoso.edu</code> olarak oturum açın:</p>
+<div class="cb"><span class="on">LAB-PC01 (helpdesk.sam olarak) · izin verilir</span><pre>Get-LapsADPassword -Identity "LAB-PC01" -AsPlainText</pre></div>
+<p>Parola gösterilir. Oturumu kapatın, Alex olarak oturum açın ve aynı komutu çalıştırın: parola döndürülmez (veya erişim hatası alırsınız). 2. adımdaki izin böyle çalışır.</p>
+
+<h3>Yeni parolayı zorlayın</h3>
+<div class="cb"><span class="on">DC01 · süresini şimdi doldurun; bilgisayar bir sonraki ilke döngüsünde değiştirir</span><pre>Set-LapsADPasswordExpirationTime -Identity "LAB-PC01"</pre></div>
+<div class="cb"><span class="on">LAB-PC01 (yönetici) · veya bilgisayardan hemen değiştirin</span><pre>Reset-LapsPassword</pre></div>
+
+<h2 id="5-alternative-a-named-helpdesk-admin-group">5. Alternatif: adlandırılmış bir yardım masası yönetici grubu</h2>
+<p>Paylaşılan bir <code>.\Administrator</code>, yükseltmeyi <b>kimin</b> yaptığını söyleyemez. Birçok kuruluş yardım masasına ayrıca yalnızca iş istasyonlarında çalışan kendi yönetici hesaplarını verir.</p>
+<div class="cb"><span class="on">DC01 · iş istasyonu yönetici grubu ve Sam için bir yönetici hesabı</span><pre>New-ADGroup -Name "GG-Workstation-Admins" -GroupScope Global -GroupCategory Security -Path "OU=Groups,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+New-ADUser -Name "adm-ws-sam" -SamAccountName "adm-ws-sam" -UserPrincipalName "adm-ws-sam@contoso.edu" `
+  -Path "OU=Admins,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -AccountPassword (Read-Host -AsSecureString "Password") -Enabled $true
+Add-ADGroupMember "GG-Workstation-Admins" -Members "adm-ws-sam"
+New-GPO -Name "Workstation Local Admins" | New-GPLink -Target "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p><b>Workstation Local Admins</b> GPO'sunu düzenleyin: <i>Computer Configuration → Preferences → Control Panel Settings → Local Users and Groups</i> (Bilgisayar Yapılandırması → Tercihler → Denetim Masası Ayarları → Yerel Kullanıcılar ve Gruplar) → New → <b>Local Group</b> (Yeni → Yerel Grup). Action: <b>Update</b>, Group name: <b>Administrators (built-in)</b>, Members → Add ile <code>CONTOSO\GG-Workstation-Admins</code> ekleyin. OK.</p>
+<div class="cb"><span class="on">LAB-PC01 · gpupdate /force ve yeniden başlatmadan sonra</span><pre>Get-LocalGroupMember -Group "Administrators"</pre></div>
+<p>Grup artık listelenir. UAC isteminde Sam <code>CONTOSO\adm-ws-sam</code> yazar. Bilgisayarın Security (Güvenlik) günlüğü bu hesabı kaydeder; böylece kimin yaptığını bilirsiniz.</p>
+<div class="note warn"><p><code>adm-ws-</code> hesaplarını Domain Admins dışında tutun. Kullandıkları bir bilgisayar ele geçirilirse saldırgan etki alanını değil, yalnızca iş istasyonu yöneticiliğini elde eder.</p></div>
+
+<h2 id="6-optional-no-elevation-at-all-on-student-labs">6. İsteğe bağlı: öğrenci laboratuvarlarında hiç yükseltme yok</h2>
+<p>Laboratuvar bilgisayarlarında öğrenciler bir kimlik bilgisi istemi bile görmemelidir.</p>
+<div class="cb"><span class="on">DC01 · Lab-PCs'te standart kullanıcıların yükseltme isteklerini otomatik olarak reddedin</span><pre>Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System" `
+  -ValueName "ConsentPromptBehaviorUser" -Type DWord -Value 0</pre></div>
+<p><code>0</code> değeri = otomatik olarak reddet, <code>3</code> = kimlik bilgisi iste (varsayılan). Grafik arabirimde bu ayar <i>Security Options → User Account Control: Behavior of the elevation prompt for standard users</i> (Güvenlik Seçenekleri → Kullanıcı Hesabı Denetimi: Standart kullanıcılar için yükseltme isteminin davranışı) olarak geçer. Bedeli: yardım masası da bu bilgisayarlarda omuz üstünden yükseltme yapamaz; kendi yönetici hesaplarıyla oturum açar veya dağıtım araçlarını kullanırlar.</p>
+
+<h2 id="7-the-long-term-answer">7. Uzun vadeli çözüm</h2>
+<p>Her yükleme için parola yazmak yüzlerce bilgisayara ölçeklenmez. Yazılım, kimse yükseltme yapmadan gelmelidir:</p>
+<ul>
+<li><b>GPO Software Installation (Yazılım Yükleme):</b> bir OU'ya MSI atayın; açılışta yüklenir.</li>
+<li><b>Intune + Company Portal</b> (Şirket Portalı, 10. aşama): kullanıcılar onaylı uygulamaları seçer; uygulamalar SYSTEM olarak yüklenir.</li>
+<li><b>Configuration Manager</b>: şirket içi, Software Center (Yazılım Merkezi) ile.</li>
+<li><b>Endpoint Privilege Management</b>: kullanıcının onaylı tek bir uygulamayı parola olmadan yükseltmesine izin verir.</li>
+</ul>
+
+<h2 id="troubleshooting">Sorun giderme</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Sorun</th><th>Çözüm</th></tr></thead>
+<tbody>
+<tr><td data-l="Sorun">GPO düzenleyicisinde LAPS klasörü yok</td><td data-l="Çözüm">GPO'yu DC01'de düzenleyin (Server 2025'te şablonlar vardır). Eski araçlar güncel bir Windows derlemesinden alınan LAPS ADMX dosyasını gerektirir.</td></tr>
+<tr><td data-l="Sorun"><code>Get-LapsADPassword</code> parola göstermiyor</td><td data-l="Çözüm">Bilgisayar henüz yedekleme yapmamış (LAPS olay günlüğünü kontrol edin), okuma izniniz yok veya şifreleme açık ve yetkili bir şifre çözücü değilsiniz.</td></tr>
+<tr><td data-l="Sorun">LAPS günlüğü AD'ye yazarken erişim reddedildiğini söylüyor</td><td data-l="Çözüm"><code>Set-LapsADComputerSelfPermission</code> bilgisayarın üstündeki bir OU'da çalıştırılmamış.</td></tr>
+<tr><td data-l="Sorun">.\Administrator "account is disabled" diyor</td><td data-l="Çözüm">LAPS etkin olma durumunu değil, parolayı yönetir. Hesabı etkinleştirin (2. bölüm) veya üretimde GPO ile etkinleştirin.</td></tr>
+<tr><td data-l="Sorun">Uygulama yüklendi ama Alex göremiyor</td><td data-l="Çözüm">Administrator profiline kullanıcı başına yükleme yapıldı. Makine genelinde yükleyiciyi kullanın.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Kendinizi test edin</h2>
+<details class="q"><summary>Bir etki alanı bilgisayarında .\Administrator ile Administrator arasındaki fark nedir?</summary><div><code>.\Administrator</code>, bilgisayarın SAM'indeki yerel hesaptır. Yalın <code>Administrator</code> genellikle etki alanı hesabı CONTOSO\Administrator olarak çözümlenir.</div></details>
+<details class="q"><summary>Yükseltilmiş yükleyici S: sürücüsünü neden göremez?</summary><div>Farklı bir oturum açma oturumunda farklı bir kullanıcı olarak çalışır; S: ise Alex'in oturumuna aittir.</div></details>
+<details class="q"><summary>Pass-the-hash'in bilgisayarlar arasında yayılmasını ne sağlar?</summary><div>Her bilgisayarın aynı yerel yönetici parolasına sahip olması; böylece aynı karma her yerde çalışır.</div></details>
+<details class="q"><summary>LAPS parolayı nerede saklar?</summary><div>AD'de, o bilgisayarın kendi bilgisayar nesnesindeki özniteliklerde.</div></details>
+<details class="q"><summary>Kimlik doğrulama sonrası eylemler ne yapar?</summary><div>Yönetilen hesap kullanıldıktan sonra LAPS yetkisiz kullanım süresi kadar bekler, ardından parolayı sıfırlar (ve hesabın oturumunu kapatır); böylece görülmüş bir parola çalışmaz hâle gelir.</div></details>
+<details class="q"><summary>Neden .\Administrator yerine CONTOSO\adm-ws-sam tercih edilebilir?</summary><div>Kişiseldir ve denetlenebilir; Sam ayrıldığında hiçbir bilgisayara dokunmadan kaldırılabilir.</div></details>
+
+</article>
+<div class="complete"><p>"Hazır olma ölçütü" kontrolünü geçtiniz mi?</p><button class="btn" id="mark-done" data-n="7" type="button" aria-pressed="false">7. aşamayı tamamlandı olarak işaretle</button></div>
+<p class="reportline">Bu sayfada yanlış, anlaşılmayan veya güncelliğini yitirmiş bir şey mi var? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%207%3A%20&amp;page=tr%2Fstage-7.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a></p>
+<nav class="pager" aria-label="Önceki ve sonraki aşama"><a href="stage-6.html"><small>Önceki · Aşama 6</small><b>← İstemciler ve Grup İlkesi</b></a><a class="next" href="stage-8.html"><small>Sonraki · Aşama 8</small><b>Güvenlik, yedekleme ve işletim →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Bu sayfada"><h2>Bu sayfada</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University ve bu kurstaki tüm adlar, etki alanları, IP adresleri ve telefon numaraları kurgusaldır. Microsoft ile bağlantılı değildir ve Microsoft tarafından onaylanmamıştır. Komutlar Windows Server 2025, Windows 11 ve Microsoft Entra'yı hedefler.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%207%3A%20&amp;page=tr%2Fstage-7.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a> · Hazırlayan: <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

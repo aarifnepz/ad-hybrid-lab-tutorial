@@ -10,6 +10,42 @@
   }
   function saveDone(list) { store.set(KEY, JSON.stringify(list)); }
 
+  /* interface strings for each site language */
+  var STR = {
+    en: { copy: 'Copy', copied: 'Copied', manual: 'Select & copy', copyLabel: 'Copy commands',
+          progress: '{n} of 10 stages complete', mark: 'Mark stage {n} complete', marked: '✓ Stage {n} complete' },
+    es: { copy: 'Copiar', copied: 'Copiado', manual: 'Selecciona y copia', copyLabel: 'Copiar comandos',
+          progress: '{n} de 10 etapas completadas', mark: 'Marcar la etapa {n} como completada', marked: '✓ Etapa {n} completada' },
+    'pt-br': { copy: 'Copiar', copied: 'Copiado', manual: 'Selecione e copie', copyLabel: 'Copiar comandos',
+          progress: '{n} de 10 etapas concluídas', mark: 'Marcar a etapa {n} como concluída', marked: '✓ Etapa {n} concluída' },
+    de: { copy: 'Kopieren', copied: 'Kopiert', manual: 'Markieren und kopieren', copyLabel: 'Befehle kopieren',
+          progress: '{n} von 10 Etappen abgeschlossen', mark: 'Etappe {n} als abgeschlossen markieren', marked: '✓ Etappe {n} abgeschlossen' },
+    fr: { copy: 'Copier', copied: 'Copié', manual: 'Sélectionner et copier', copyLabel: 'Copier les commandes',
+          progress: '{n} étapes terminées sur 10', mark: "Marquer l'étape {n} comme terminée", marked: '✓ Étape {n} terminée' },
+    tr: { copy: 'Kopyala', copied: 'Kopyalandı', manual: 'Seçip kopyalayın', copyLabel: 'Komutları kopyala',
+          progress: '10 aşamadan {n} tanesi tamamlandı', mark: '{n}. aşamayı tamamlandı olarak işaretle', marked: '✓ {n}. aşama tamamlandı' }
+  };
+  var lang = (document.documentElement.lang || 'en').toLowerCase();
+  var T = STR[lang] || STR[lang.split('-')[0]] || STR.en;
+  function t(key, n) { return T[key].replace('{n}', n); }
+
+  /* close the language menu when clicking elsewhere */
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.langs[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+  });
+
+  /* report links: include the exact section the reader is looking at */
+  document.querySelectorAll('a.report').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try {
+        var u = new URL(a.href);
+        var page = u.searchParams.get('page') || '';
+        if (location.hash) u.searchParams.set('page', page.split('#')[0] + location.hash);
+        a.href = u.toString();
+      } catch (e) { /* keep the static link */ }
+    });
+  });
+
   /* theme toggle (the initial theme is applied by an inline script in <head>) */
   var tb = document.querySelector('.themebtn');
   if (tb) {
@@ -29,12 +65,12 @@
     if (!pre) return;
     var btn = document.createElement('button');
     btn.type = 'button';
-    btn.textContent = 'Copy';
-    btn.setAttribute('aria-label', 'Copy commands');
+    btn.textContent = T.copy;
+    btn.setAttribute('aria-label', T.copyLabel);
     btn.addEventListener('click', function () {
       var done = function (ok) {
-        btn.textContent = ok ? 'Copied' : 'Select & copy';
-        setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+        btn.textContent = ok ? T.copied : T.manual;
+        setTimeout(function () { btn.textContent = T.copy; }, 1600);
       };
       try { navigator.clipboard.writeText(pre.textContent).then(function () { done(true); }, function () { done(false); }); }
       catch (e) { done(false); }
@@ -88,14 +124,14 @@
       var count = list.filter(function (n) { return n >= 1 && n <= 10; }).length;
       bar.style.width = (count * 10) + '%';
       var lbl = document.getElementById('progress-label');
-      if (lbl) lbl.textContent = count + ' of 10 stages complete';
+      if (lbl) lbl.textContent = t('progress', count);
     }
     var mark = document.getElementById('mark-done');
     if (mark) {
       var s = Number(mark.getAttribute('data-n'));
       var on = list.indexOf(s) !== -1;
       mark.setAttribute('aria-pressed', on ? 'true' : 'false');
-      mark.textContent = on ? '✓ Stage ' + s + ' complete' : 'Mark stage ' + s + ' complete';
+      mark.textContent = on ? t('marked', s) : t('mark', s);
     }
   }
   var mark = document.getElementById('mark-done');

@@ -8,6 +8,16 @@ All names, domains, IP addresses and phone numbers belong to a fictional **Conto
 
 Open `index.html` in a browser, or the published GitHub Pages site. The home page shows the 10-stage learning path; each stage has its own tutorial page with a stage sidebar, an "On this page" outline, and a button to mark it complete (progress is stored in your browser only). Everything works offline except the web fonts.
 
+**Live site:** https://aarifnepz.github.io/ad-hybrid-lab-tutorial/
+
+## Languages
+
+English (site root), Spanish (`es/`), Brazilian Portuguese (`pt-br/`), German (`de/`), French (`fr/`) and Turkish (`tr/`). Every page has a language menu that keeps you on the same page. Commands and code stay in English in every language; Windows and Microsoft interface names are kept in English with the translated name in brackets. The translations were machine-assisted, so corrections from native speakers are very welcome.
+
+## Found a problem?
+
+Use the **Report a problem** link at the bottom of any page. It opens a short GitHub issue form with the page, section and language already filled in. Please don't include passwords, keys, real domain names or other personal data.
+
 ## Contents
 
 | File | What it is |

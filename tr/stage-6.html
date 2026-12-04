@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aşama 6: İstemciler ve Grup İlkesi · AD Hybrid Lab</title>
+<meta name="description" content="Etki alanı sonunda gerçek bir bilgisayarla buluşuyor. Parola ilkelerini ayarlar, Windows 11 yükler, bilgisayarı etki alanına katar, personel ve öğrenci olarak oturum açar ve o bilgisayarda olanları Grup İlkesi ile denetlersiniz.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aşama 6: İstemciler ve Grup İlkesi · AD Hybrid Lab">
+<meta property="og:description" content="Etki alanı sonunda gerçek bir bilgisayarla buluşuyor. Parola ilkelerini ayarlar, Windows 11 yükler, bilgisayarı etki alanına katar, personel ve öğrenci olarak oturum açar ve o bilgisayarda olanları Grup İlkesi ile denetlersiniz.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-6.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-6.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-6.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-6.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-6.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-6.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-6.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Ana menü"><a href="index.html#path" aria-current="page">Öğrenme yolu</a><a href="reference.html">Referans</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>TR</span></summary><ul><li><a href="../stage-6.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-6.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-6.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-6.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-6.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-6.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Açık ve koyu tema arasında geçiş yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Öğrenme yolu"><h2>Öğrenme yolu</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6" aria-current="page"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Kurs ana sayfası</a><a href="reference.html">Referans bölümleri</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="İçerik haritası"><a href="index.html">Ana sayfa</a><span>/</span><a href="index.html#path">Öğrenme yolu</a><span>/</span><span>Aşama 6</span></nav>
+<details class="mobile-stages"><summary>10 aşamanın tümü</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6" aria-current="page"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Aşama 6 / 10</span>
+<h1>İstemciler ve Grup İlkesi</h1>
+<p class="lede">Etki alanı sonunda gerçek bir bilgisayarla buluşuyor. Parola ilkelerini ayarlar, Windows 11 yükler, bilgisayarı etki alanına katar, personel ve öğrenci olarak oturum açar ve o bilgisayarda olanları Grup İlkesi ile denetlersiniz.</p>
+<div class="facts">
+<div><b>Süre</b>3–4 gün</div>
+<div><b>Kılavuz kısımları</b>1. Bölüm · Kısım 15–17</div>
+<div><b>Makineler</b>DC01, DC02, CLIENT01 (Windows 11)</div>
+</div>
+<div class="ready"><b>Hazır olma ölçütü:</b> LAB-PC01'de bir etki alanı kullanıcısı olarak oturum açıyorsunuz, oturum açma bildirimi görünüyor, personel yazabildiği bir S: sürücüsü alıyor, öğrencilerin erişimi reddediliyor ve <code>gpresult /r</code> beklediğiniz her GPO'yu listeliyor.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-password-policies">1. Parola ilkeleri</h2>
+<h3>Nasıl çalışır?</h3>
+<ul>
+<li>Bir etki alanında tam olarak <b>bir</b> normal parola ve kilitleme ilkesi bulunur. Bu ilke <b>etki alanı köküne</b> bağlı GPO'dan, normalde <i>Default Domain Policy</i>'den gelir.</li>
+<li>Bir OU'ya bağlı GPO'daki parola ayarları etki alanı hesaplarını <b>etkilemez</b>. Bu herkesi bir kez şaşırtır.</li>
+<li>Gruplara göre farklı kurallar için kullanıcılara veya global gruplara uygulanan <b>Fine-Grained Password Policies</b> (Ayrıntılı Parola İlkeleri, PSO'lar) kullanın.</li>
+</ul>
+<div class="cb"><span class="on">DC01 · geçerli ilkeyi görün</span><pre>Get-ADDefaultDomainPasswordPolicy</pre></div>
+<div class="cb"><span class="on">DC01 · uzunluk, karmaşıklık, geçmiş ve kilitlemeyi ayarlayın</span><pre>Set-ADDefaultDomainPasswordPolicy -Identity "ad.contoso.edu" `
+  -MinPasswordLength 12 -ComplexityEnabled $true -PasswordHistoryCount 12 `
+  -LockoutThreshold 10 -LockoutDuration 00:15:00 -LockoutObservationWindow 00:15:00
+Get-ADDefaultDomainPasswordPolicy</pre></div>
+<div class="why">
+<p><b>Kilitleme eşiği 10, 15 dakika:</b> parola tahminini durdurmaya yeter, ama eski parolayı kullanan telefonu olan bir öğrencinin her saat kendini kilitlemesine yol açacak kadar düşük değildir.</p>
+<p><b>Parola süresi:</b> varsayılan 42 gündür. Güncel öneriler (NIST, Microsoft) uzun parolaları ve MFA'yı, <i>hiçbir</i> zorunlu dönemsel değişiklik olmamasını tercih eder. Süresiz parolaya karar verirseniz Default Domain Policy içinde <i>Maximum password age = 0</i> (En yüksek parola kullanım süresi) ayarlayın: <i>Computer Configuration → Policies → Windows Settings → Security Settings → Account Policies → Password Policy</i> (Bilgisayar Yapılandırması → İlkeler → Windows Ayarları → Güvenlik Ayarları → Hesap İlkeleri → Parola İlkesi).</p>
+</div>
+<h3>Yöneticiler için daha sıkı bir ilke</h3>
+<div class="cb"><span class="on">DC01 · Domain Admins için PSO</span><pre>New-ADFineGrainedPasswordPolicy -Name "PSO-Admins" -Precedence 10 -MinPasswordLength 16 `
+  -ComplexityEnabled $true -LockoutThreshold 5 -LockoutDuration 00:30:00 -LockoutObservationWindow 00:30:00 `
+  -PasswordHistoryCount 24 -MaxPasswordAge 180.00:00:00 -MinPasswordAge 1.00:00:00 -ReversibleEncryptionEnabled $false
+Add-ADFineGrainedPasswordPolicySubject "PSO-Admins" -Subjects "Domain Admins"
+Get-ADUserResultantPasswordPolicy Administrator
+Get-ADUserResultantPasswordPolicy alex.morgan</pre></div>
+<p>Administrator için <b>PSO-Admins</b> görünür. Alex için hiçbir şey görünmez; bu, ona etki alanı ilkesinin uygulandığı anlamına gelir. Birden fazla PSO uygulandığında öncelik numarası düşük olan kazanır.</p>
+
+<h2 id="2-install-windows-11-on-client01">2. CLIENT01'e Windows 11 yükleyin</h2>
+<div class="cb"><span class="on">HOST · CLIENT01'i başlatın ve konsolunu açın</span><pre>Start-VM CLIENT01
+vmconnect.exe localhost CLIENT01</pre></div>
+<ol>
+<li>DVD'den önyükleme için bir tuşa basın. <b>Windows 11 Enterprise</b>'ı boş diske özel yükleme ile kurun.</li>
+<li>İlk çalıştırma kurulumunda (OOBE) bir Microsoft veya iş hesabı istendiğinde <b>Sign-in options → Domain join instead</b> (Oturum açma seçenekleri → Bunun yerine etki alanına katıl) seçeneğini seçin. Bu bir yerel hesap oluşturur; etki alanına daha sonra Windows içinden katılacaksınız.</li>
+<li>Yerel hesabı güçlü bir parolayla <code>localadmin</code> olarak adlandırın. İsteğe bağlı gizlilik ayarlarını reddedin.</li>
+</ol>
+<div class="note"><p>Bazı yeni derlemelerde "Domain join instead" seçeneği gizlidir. Komut istemi için <b>Shift+F10</b> tuşlarına basın ve yerel hesap ekranına ulaşmak için <code>start ms-cxh:localonly</code> çalıştırın.</p></div>
+<div class="cb"><span class="on">CLIENT01 · DHCP çalıştı mı?</span><pre>ipconfig /all</pre></div>
+<div class="out"><span class="on">Beklenen</span><pre>Connection-specific DNS Suffix  . : ad.contoso.edu
+IPv4 Address. . . . . . . . . . . : 10.10.10.100(Preferred)
+Default Gateway . . . . . . . . . : 10.10.10.1
+DHCP Server . . . . . . . . . . . : 10.10.10.10
+DNS Servers . . . . . . . . . . . : 10.10.10.10
+                                    10.10.10.11</pre></div>
+<div class="cb"><span class="on">DC01 · kirayı sunucu tarafından görün</span><pre>Get-DhcpServerv4Lease -ScopeId 10.10.10.0</pre></div>
+
+<h2 id="3-join-the-domain">3. Etki alanına katın</h2>
+<div class="cb"><span class="on">CLIENT01 (yönetici PowerShell) · kontrol edin, ardından yeni bir adla OU=Lab-PCs içine katın</span><pre>Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.contoso.edu
+Add-Computer -DomainName "ad.contoso.edu" -NewName "LAB-PC01" `
+  -OUPath "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -Credential (Get-Credential "CONTOSO\Administrator") -Restart</pre></div>
+<h3>Etki alanına katılma ne yapar?</h3>
+<ul>
+<li>AD'de bir <b>bilgisayar hesabı</b> (<code>LAB-PC01$</code>) oluşturur. Bilgisayarlar da güvenlik sorumlusudur ve bilgisayarın her 30 günde bir otomatik olarak değiştirdiği kendi parolaları vardır.</li>
+<li>Bu parolayı kullanarak bilgisayar ile etki alanı arasında bir <b>güvenli kanal</b> kurar.</li>
+<li><b>CONTOSO\Domain Admins</b> grubunu bilgisayarın yerel Administrators grubuna, <b>CONTOSO\Domain Users</b> grubunu da yerel Users grubuna ekler.</li>
+</ul>
+<div class="cb"><span class="on">DC01 · yeni bilgisayar nesnesi</span><pre>Get-ADComputer LAB-PC01 -Properties OperatingSystem, whenCreated | Select-Object Name, DistinguishedName, OperatingSystem, whenCreated
+Resolve-DnsName lab-pc01.ad.contoso.edu</pre></div>
+<div class="cb"><span class="on">CLIENT01 (yönetici, yeniden başlatmadan sonra) · güvenli kanal sağlıklı mı?</span><pre>Test-ComputerSecureChannel -Verbose
+nltest /sc_query:ad.contoso.edu</pre></div>
+
+<h2 id="4-sign-in-as-domain-users">4. Etki alanı kullanıcıları olarak oturum açın</h2>
+<p>Oturum açma ekranında <b>Other user</b> (Diğer kullanıcı) seçeneğini seçin ve ilk parolayla <code>alex.morgan@contoso.edu</code> yazın. Windows parola değişikliğini zorlar (5. aşamada <code>-ChangePasswordAtLogon</code> ayarlamıştınız). UPN çalışır, çünkü <code>contoso.edu</code>'yu UPN soneki olarak eklemiştiniz.</p>
+<div class="cb"><span class="on">CLIENT01 (Alex olarak) · ben kimim ve bana kim hizmet verdi?</span><pre>whoami /upn
+whoami /groups | Select-String "CONTOSO"
+$env:LOGONSERVER
+klist</pre></div>
+<div class="why">
+<p><code>whoami /groups</code>, <b>GG-Staff</b> ve <b>DL-Share-Exams-RW</b> gruplarını gösterir. Grup üyelikleri erişim belirtecinize <b>oturum açarken</b> yerleştirilir. Birini şimdi bir gruba eklerseniz, oturumu kapatıp yeniden açana kadar hiçbir şey değişmez.</p>
+<p><code>klist</code> Kerberos biletlerinizi gösterir: bir <b>krbtgt</b> bileti (oturum açarken aldığınız "bilet verme bileti") ve kullandığınız her hizmet için bir bilet.</p>
+</div>
+
+<h3>5. aşamadaki AGDLP paylaşımını test edin</h3>
+<div class="cb"><span class="on">CLIENT01 (Alex olarak) · personel yazabilir</span><pre>"hello from alex" | Set-Content \\DC02\Exams\alex-test.txt
+Get-ChildItem \\DC02\Exams</pre></div>
+<p>Oturumu kapatın. Bir öğrenci olarak oturum açın, örneğin <code>2021001002@students.contoso.edu</code>, ve şunu deneyin:</p>
+<div class="cb"><span class="on">CLIENT01 (öğrenci olarak) · öğrenciler reddedilir</span><pre>Get-ChildItem \\DC02\Exams</pre></div>
+<div class="out"><span class="on">Beklenen</span><pre>Get-ChildItem : Access to the path '\\DC02\Exams' is denied.</pre></div>
+<p>İşte AGDLP çalışıyor: hiçbir kişiye izin verilmedi, yalnızca DL grubuna.</p>
+
+<h2 id="5-group-policy-concepts">5. Grup İlkesi kavramları</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Kavram</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td data-l="Kavram">GPO</td><td data-l="Anlamı">Bir ayarlar paketi. İki yarı hâlinde saklanır: AD'de bir nesne ve SYSVOL'da bir klasör (<code>\\ad.contoso.edu\SYSVOL\ad.contoso.edu\Policies\{GUID}</code>).</td></tr>
+<tr><td data-l="Kavram">Bağlantı</td><td data-l="Anlamı">Bir GPO bir siteye, etki alanına veya OU'ya bağlanana kadar hiçbir şey yapmaz. Tek bir GPO birçok yere bağlanabilir.</td></tr>
+<tr><td data-l="Kavram">Bilgisayar ve Kullanıcı yapılandırması</td><td data-l="Anlamı">Bilgisayar ayarları bağlı OU'daki <b>bilgisayarlara</b> açılışta uygulanır. Kullanıcı ayarları bağlı OU'daki <b>kullanıcılara</b> oturum açarken uygulanır.</td></tr>
+<tr><td data-l="Kavram">Sıra (LSDOU)</td><td data-l="Anlamı">Yerel → Site → Etki alanı → OU → alt OU. Bu sırayla uygulanır; bu yüzden çakışmada en yakın olan kazanır.</td></tr>
+<tr><td data-l="Kavram">Block inheritance / Enforced (Devralmayı engelle / Zorunlu)</td><td data-l="Anlamı">Bir OU yukarıdan gelen GPO'ları engelleyebilir. Enforced olarak işaretlenen bir GPO engellenemez ve alttakilere karşı kazanır.</td></tr>
+<tr><td data-l="Kavram">Güvenlik filtreleme</td><td data-l="Anlamı">Varsayılan olarak bir GPO, Authenticated Users'a uygulanır. Bunu bir grupla daraltabilirsiniz.</td></tr>
+<tr><td data-l="Kavram">Geri döngü (loopback)</td><td data-l="Anlamı"><i>Kullanıcı</i> ayarlarını <i>bilgisayarın</i> OU'suna göre uygular. Laboratuvar bilgisayarları ve kiosklar için kullanılır.</td></tr>
+<tr><td data-l="Kavram">İlkeler ve Tercihler</td><td data-l="Anlamı">İlkeler zorlanır ve GPO kaldırıldığında geri alınır. Tercihler (sürücü eşlemeleri, kısayollar) bir başlangıç değeri belirler ve kendilerini kaldırmaları söylenmedikçe kalır.</td></tr>
+<tr><td data-l="Kavram">Yenileme</td><td data-l="Anlamı">Bilgisayarlarda her 90 dakikada bir (± 30 dakikaya kadar), DC'lerde 5 dakikada bir. Bazı ayarlar yalnızca açılışta veya oturum açarken uygulanır.</td></tr>
+</tbody></table></div>
+<p>DC01'de <code>gpmc.msc</code>'yi açın ve etki alanını genişletin. OU ağacınızı, iki varsayılan GPO'yu ve tüm GPO'ları tutan <i>Group Policy Objects</i> (Grup İlkesi Nesneleri) klasörünü göreceksiniz.</p>
+
+<h2 id="6-gpo-1-a-logon-notice-on-lab-pcs-computer-setting">6. GPO 1: laboratuvar bilgisayarlarında oturum açma bildirimi (bilgisayar ayarı)</h2>
+<div class="cb"><span class="on">DC01 · oluşturun, Lab-PCs'e bağlayın, kayıt defteri tabanlı iki ilke ayarlayın</span><pre>$ou = "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+New-GPO -Name "Lab-PCs Baseline" | New-GPLink -Target $ou
+$key = "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System"
+Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key $key -ValueName "LegalNoticeCaption" -Type String -Value "Contoso University"
+Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key $key -ValueName "LegalNoticeText"    -Type String -Value "This computer is for authorized use only."</pre></div>
+<p>GPO'yu <code>gpmc.msc</code> içinde açın (sağ tıklayın → Edit / Düzenle) ve aynı ayarları grafik arabirimde bulun: <i>Computer Configuration → Policies → Windows Settings → Security Settings → Local Policies → Security Options → Interactive logon: Message title / text</i> (… → Yerel İlkeler → Güvenlik Seçenekleri → Etkileşimli oturum açma: İleti başlığı / metni).</p>
+<div class="cb"><span class="on">CLIENT01 (yönetici) · şimdi uygulayın ve kontrol edin</span><pre>gpupdate /force
+gpresult /r /scope computer</pre></div>
+<p><i>Applied Group Policy Objects</i> (Uygulanan Grup İlkesi Nesneleri) altında <b>Lab-PCs Baseline</b> görünmelidir. Yeniden başlatın: bildirim oturum açma ekranından önce görünür.</p>
+
+<h2 id="7-gpo-2-s-drive-for-staff-user-preference">7. GPO 2: personel için S: sürücüsü (kullanıcı tercihi)</h2>
+<p>Sürücü eşlemeleri bir <b>Tercih</b>tir ve grafik arabirimde yapılır:</p>
+<ol>
+<li><code>gpmc.msc</code> içinde <b>CONTOSO → Users → Staff</b> öğesine sağ tıklayın → <i>Create a GPO in this domain, and Link it here</i> (Bu etki alanında bir GPO oluştur ve buraya bağla). Adını <b>Staff Drive Maps</b> koyun.</li>
+<li>Üzerine sağ tıklayın → <b>Edit</b> (Düzenle). <i>User Configuration → Preferences → Windows Settings → Drive Maps</i> (Kullanıcı Yapılandırması → Tercihler → Windows Ayarları → Sürücü Eşlemeleri) yoluna gidin.</li>
+<li>Sağ tıklayın → <i>New → Mapped Drive</i> (Yeni → Eşlenmiş Sürücü). Action (Eylem): <b>Update</b> (Güncelleştir). Location (Konum): <code>\\DC02\Exams</code>. Label (Etiket): <b>Exams</b>. Drive letter (Sürücü harfi): <b>S:</b>.</li>
+<li><b>Common</b> (Ortak) sekmesinde <b>Item-level targeting</b> (Öğe düzeyinde hedefleme) seçeneğini işaretleyin → Targeting… → New Item → <b>Security Group</b> (Güvenlik Grubu) → <code>CONTOSO\GG-Staff</code>. Bu ek bir güvenlik önlemidir: biri GPO'yu başka bir yere bağlasa bile sürücüyü yalnızca personel alır.</li>
+<li>OK'e tıklayın, düzenleyiciyi kapatın.</li>
+</ol>
+<p>LAB-PC01'de <code>alex.morgan@contoso.edu</code> olarak oturum açın: Dosya Gezgini'nde <b>S: Exams</b> görünür. Öğrenci olarak görünmez.</p>
+
+<h2 id="8-gpo-3-screen-lock-for-all-users-user-policy">8. GPO 3: tüm kullanıcılar için ekran kilidi (kullanıcı ilkesi)</h2>
+<div class="cb"><span class="on">DC01 · ekranı 10 dakika sonra kilitleyin, OU=Users'a bağlı (personel ve öğrenciler)</span><pre>New-GPO -Name "Users Screen Lock" | New-GPLink -Target "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+$k = "HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop"
+Set-GPRegistryValue -Name "Users Screen Lock" -Key $k -ValueName "ScreenSaveActive"    -Type String -Value "1"
+Set-GPRegistryValue -Name "Users Screen Lock" -Key $k -ValueName "ScreenSaverIsSecure" -Type String -Value "1"
+Set-GPRegistryValue -Name "Users Screen Lock" -Key $k -ValueName "ScreenSaveTimeOut"   -Type String -Value "600"</pre></div>
+<p>Düzenleyicide bunlar <i>User Configuration → Policies → Administrative Templates → Control Panel → Personalization</i> (Kullanıcı Yapılandırması → İlkeler → Yönetim Şablonları → Denetim Masası → Kişiselleştirme) altındadır. Staff OU'sunun bunu üst OU'su olan Users'tan nasıl devraldığına dikkat edin.</p>
+
+<h2 id="9-gpo-4-lock-down-lab-pcs-for-everyone-loopback">9. GPO 4: laboratuvar bilgisayarlarını herkes için kısıtlayın (geri döngü)</h2>
+<p>Sorun: öğrenci laboratuvarı bilgisayarlarında, personel bile olsa <i>kim</i> oturum açarsa açsın kısıtlamalar istiyorsunuz. Kullanıcı ayarları normalde kullanıcının OU'sunu izler; bu yüzden onların bilgisayarın OU'sunu izlemesini sağlamak için <b>geri döngü işleme</b> (loopback processing) kullanırsınız.</p>
+<div class="cb"><span class="on">DC01 · geri döngü (birleştirme) + Denetim Masası engeli, Lab-PCs'e bağlı</span><pre>$ou = "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+New-GPO -Name "Lab-PCs User Lockdown" | New-GPLink -Target $ou
+# Computer side: enable loopback, mode 1 = Merge (2 = Replace)
+Set-GPRegistryValue -Name "Lab-PCs User Lockdown" -Key "HKLM\Software\Policies\Microsoft\Windows\System" -ValueName "UserPolicyMode" -Type DWord -Value 1
+# User side: no Control Panel / Settings
+Set-GPRegistryValue -Name "Lab-PCs User Lockdown" -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" -ValueName "NoControlPanel" -Type DWord -Value 1</pre></div>
+<p>LAB-PC01'i yeniden başlatın, herhangi bir kullanıcı olarak oturum açın ve Ayarlar'ı veya Denetim Masası'nı açmayı deneyin: engellenmiştir. Şimdi LAB-PC01'i <code>OU=Staff-PCs</code> OU'suna taşıyın (<code>dsa.msc</code> içinde), yeniden başlatın: artık engellenmez. Geri döngü budur. Ardından onu <code>OU=Lab-PCs</code>'e geri taşıyın; 7. aşama onu orada bekler.</p>
+<div class="note"><p><b>Merge</b> (Birleştir) = kullanıcının normal GPO'ları + bilgisayar OU'sunun kullanıcı ayarları (çakışmada bilgisayarınkiler kazanır). <b>Replace</b> (Değiştir) = yalnızca bilgisayar OU'sunun kullanıcı ayarları. Öğrenci laboratuvarlarında genellikle Replace kullanılır.</p></div>
+
+<h2 id="10-troubleshoot-group-policy-like-a-pro">10. Grup İlkesi sorunlarını bir uzman gibi giderin</h2>
+<div class="cb"><span class="on">CLIENT01 · neyin uygulandığını ve nedenini gösteren tam HTML raporu</span><pre>gpresult /h $env:TEMP\gp.html /f
+Start-Process $env:TEMP\gp.html</pre></div>
+<p>Rapor uygulanan GPO'ları, <b>reddedilen</b> GPO'ları nedeniyle birlikte (ör. "Empty", "Security filtering", "Not linked") ve her ayar için kazanan GPO'yu listeler.</p>
+<ul>
+<li>GPMC'de <b>Group Policy Results</b> (Grup İlkesi Sonuçları; sağ tıklayın) aynı raporu uzaktan oluşturur. <b>Group Policy Modeling</b> (Grup İlkesi Modelleme) "bu kullanıcı şu bilgisayarda oturum açsaydı ne olurdu?" durumunu simüle eder.</li>
+<li>İstemcideki <b>Applications and Services Logs → Microsoft → Windows → GroupPolicy → Operational</b> (Uygulama ve Hizmet Günlükleri → … → Operational) günlüğü her işleme adımını gösterir.</li>
+</ul>
+<div class="cb"><span class="on">DC01 · tüm GPO'ları yedekleyin (büyük değişikliklerden önce bunu yapın)</span><pre>New-Item -ItemType Directory C:\GPOBackup -Force | Out-Null
+Backup-GPO -All -Path C:\GPOBackup
+Get-GPO -All | Select-Object DisplayName, GpoStatus, ModificationTime</pre></div>
+
+<h2 id="11-checkpoint">11. Denetim noktası</h2>
+<div class="cb"><span class="on">HOST</span><pre>Checkpoint-VM -Name DC01, DC02, CLIENT01 -SnapshotName "Client joined, GPOs working"</pre></div>
+
+<h2 id="troubleshooting">Sorun giderme</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Sorun</th><th>Çözüm</th></tr></thead>
+<tbody>
+<tr><td data-l="Sorun">Katılma başarısız: "domain controller could not be contacted"</td><td data-l="Çözüm">CLIENT01'in DNS'i DC'ler değil. <code>ipconfig /all</code> çıktısını ve DHCP seçeneği 006'yı kontrol edin.</td></tr>
+<tr><td data-l="Sorun">GPO <code>gpresult</code> çıktısında yok</td><td data-l="Çözüm">Yanlış OU'ya bağlanmış, nesne bir kapsayıcıda veya bilgisayar/kullanıcı sandığınızdan başka bir OU'da. DN'yi kontrol edin.</td></tr>
+<tr><td data-l="Sorun">GPO "Denied (Empty)" olarak listeleniyor</td><td data-l="Çözüm">Ayarları kullanıcı tarafına koyup GPO'yu geri döngü olmadan bir bilgisayar OU'suna bağlamışsınız (veya tersi).</td></tr>
+<tr><td data-l="Sorun">Bilgisayar ayarları değişmiyor</td><td data-l="Çözüm">Çoğu yeniden başlatma gerektirir. <code>gpupdate /force</code>, ardından yeniden başlatın.</td></tr>
+<tr><td data-l="Sorun">Yeni grup üyeliğinin etkisi yok</td><td data-l="Çözüm">Oturumu kapatıp yeniden açın (bilgisayar grup üyeliği için yeniden başlatın).</td></tr>
+<tr><td data-l="Sorun">"The trust relationship between this workstation and the primary domain failed"</td><td data-l="Çözüm">Bilgisayar parolası eşitliğini kaybetmiş (çoğu zaman eski bir denetim noktasını geri yüklemekten). Yerel hesapla oturum açın ve <code>Test-ComputerSecureChannel -Repair -Credential CONTOSO\Administrator</code> çalıştırın.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Kendinizi test edin</h2>
+<details class="q"><summary>En az 16 karakterlik parola gerektiren bir GPO'yu OU=Staff'a bağlıyorsunuz. Personel hesaplarına uygulanır mı?</summary><div>Hayır. Etki alanı hesaplarının parola ilkesi yalnızca etki alanı köküne bağlı GPO'dan gelir. Bunun yerine bir grup için PSO kullanın.</div></details>
+<details class="q"><summary>Kullanıcı ayarları içeren bir GPO OU=Lab-PCs'e bağlı. Neden hiçbir şey olmuyor?</summary><div>Kullanıcı ayarları bağlı OU'daki kullanıcılara uygulanır ve orada yalnızca bilgisayarlar var. Geri döngüyü etkinleştirin veya GPO'yu kullanıcıların OU'suna bağlayın.</div></details>
+<details class="q"><summary>Bilgisayar hesabının güvenli kanalında ne vardır?</summary><div>Bilgisayar ile etki alanı arasında, bilgisayar hesabının parolasına dayanan bir güven ilişkisi; bilgisayar bu parolayı otomatik olarak değiştirir.</div></details>
+<details class="q"><summary>Alex bir gruba eklendikten sonra neden oturumu kapatmak zorunda kaldı?</summary><div>Grup SID'leri erişim belirtecine oturum açarken yerleştirilir.</div></details>
+<details class="q"><summary>İki GPO aynı ayarı yapıyor: biri etki alanına, biri OU'ya bağlı. Hangisi kazanır?</summary><div>Daha sonra uygulandığı için (LSDOU) OU'ya bağlı olan; etki alanındaki Enforced değilse.</div></details>
+<details class="q"><summary>Bir GPO'nun neden uygulanmadığını hangi araç gösterir?</summary><div><code>gpresult /h</code> veya GPMC'nin Group Policy Results özelliği; reddedilen GPO'ları nedenleriyle listeler.</div></details>
+
+</article>
+<div class="complete"><p>"Hazır olma ölçütü" kontrolünü geçtiniz mi?</p><button class="btn" id="mark-done" data-n="6" type="button" aria-pressed="false">6. aşamayı tamamlandı olarak işaretle</button></div>
+<p class="reportline">Bu sayfada yanlış, anlaşılmayan veya güncelliğini yitirmiş bir şey mi var? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%206%3A%20&amp;page=tr%2Fstage-6.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a></p>
+<nav class="pager" aria-label="Önceki ve sonraki aşama"><a href="stage-5.html"><small>Önceki · Aşama 5</small><b>← Dizin nesneleri</b></a><a class="next" href="stage-7.html"><small>Sonraki · Aşama 7</small><b>Yerel yönetici, UAC ve LAPS →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Bu sayfada"><h2>Bu sayfada</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University ve bu kurstaki tüm adlar, etki alanları, IP adresleri ve telefon numaraları kurgusaldır. Microsoft ile bağlantılı değildir ve Microsoft tarafından onaylanmamıştır. Komutlar Windows Server 2025, Windows 11 ve Microsoft Entra'yı hedefler.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%206%3A%20&amp;page=tr%2Fstage-6.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a> · Hazırlayan: <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

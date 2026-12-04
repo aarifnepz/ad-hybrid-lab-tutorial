@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etapa 1: Fundamentos · AD Hybrid Lab</title>
+<meta name="description" content="Active Directory se apoya en las redes, DNS y PowerShell. Si estas bases fallan, cada etapa posterior parece magia y cada error parece aleatorio. Esta semana las aprendes en tu propio PC, con comandos que solo leen información y no cambian nada.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Etapa 1: Fundamentos · AD Hybrid Lab">
+<meta property="og:description" content="Active Directory se apoya en las redes, DNS y PowerShell. Si estas bases fallan, cada etapa posterior parece magia y cada error parece aleatorio. Esta semana las aprendes en tu propio PC, con comandos que solo leen información y no cambian nada.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-1.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-1.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-1.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-1.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-1.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-1.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-1.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Principal"><a href="index.html#path" aria-current="page">Ruta</a><a href="reference.html">Referencia</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>ES</span></summary><ul><li><a href="../stage-1.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-1.html" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="../pt-br/stage-1.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-1.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-1.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-1.html" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Ruta de aprendizaje"><h2>Ruta de aprendizaje</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1" aria-current="page"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Aprox. 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monta el laboratorio</span><small>Aprox. 1 día</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Tu primer controlador de dominio</span><small>2–3 días</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancia</span><small>2–3 días</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos del directorio</span><small>3–4 días</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes y directiva de grupo</span><small>3–4 días</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC y LAPS</span><small>Aprox. 2 días</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Protege, respalda y opera</span><small>2–3 días</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Qué viene después</span><small>2–4 semanas</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Inicio del curso</a><a href="reference.html">Capítulos de referencia</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Ruta de navegación"><a href="index.html">Inicio</a><span>/</span><a href="index.html#path">Ruta de aprendizaje</a><span>/</span><span>Etapa 1</span></nav>
+<details class="mobile-stages"><summary>Las 10 etapas</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1" aria-current="page"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Aprox. 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monta el laboratorio</span><small>Aprox. 1 día</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Tu primer controlador de dominio</span><small>2–3 días</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancia</span><small>2–3 días</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos del directorio</span><small>3–4 días</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes y directiva de grupo</span><small>3–4 días</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC y LAPS</span><small>Aprox. 2 días</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Protege, respalda y opera</span><small>2–3 días</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Qué viene después</span><small>2–4 semanas</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Etapa 1 de 10</span>
+<h1>Fundamentos</h1>
+<p class="lede">Active Directory se apoya en las redes, DNS y PowerShell. Si estas bases fallan, cada etapa posterior parece magia y cada error parece aleatorio. Esta semana las aprendes en tu propio PC, con comandos que solo <b>leen</b> información y no cambian nada.</p>
+<div class="facts">
+<div><b>Tiempo</b>Aprox. 1 semana, una o dos horas al día</div>
+<div><b>Dónde</b>Tu propio PC con Windows, PowerShell normal (no hace falta ser administrador salvo que se indique)</div>
+<div><b>Necesitas</b>Nada instalado. Hyper-V llega en la etapa 2.</div>
+</div>
+<div class="ready"><b>Listo cuando</b> sepas explicar para qué sirve un registro SRV, leer línea a línea la salida de <code>ipconfig /all</code> y ejecutar con soltura cmdlets sencillos con la canalización.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-ip-addressing">1. Direcciones IP</h2>
+<p>Cada dispositivo de una red tiene una <b>dirección IPv4</b>: 32 bits escritos como cuatro números del 0 al 255, por ejemplo <code>10.10.10.10</code>. La <b>máscara de subred</b> indica qué parte de la dirección es la red y qué parte es el dispositivo.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Notación</th><th>Máscara</th><th>Direcciones utilizables</th><th>Rango de ejemplo</th></tr></thead>
+<tbody>
+<tr><td data-l="Notación"><code>/24</code></td><td data-l="Máscara">255.255.255.0</td><td data-l="Utilizables">254</td><td data-l="Rango">10.10.10.1 – 10.10.10.254</td></tr>
+<tr><td data-l="Notación"><code>/23</code></td><td data-l="Máscara">255.255.254.0</td><td data-l="Utilizables">510</td><td data-l="Rango">10.10.10.1 – 10.10.11.254</td></tr>
+<tr><td data-l="Notación"><code>/25</code></td><td data-l="Máscara">255.255.255.128</td><td data-l="Utilizables">126</td><td data-l="Rango">10.10.10.1 – 10.10.10.126</td></tr>
+<tr><td data-l="Notación"><code>/16</code></td><td data-l="Máscara">255.255.0.0</td><td data-l="Utilizables">65 534</td><td data-l="Rango">10.10.0.1 – 10.10.255.254</td></tr>
+</tbody></table></div>
+<p>En una <code>/24</code>, la primera dirección (<code>.0</code>) es la <b>dirección de red</b> y la última (<code>.255</code>) es la <b>dirección de difusión</b>. Ninguna de las dos se puede asignar a un dispositivo; por eso se pueden usar 256 − 2 = 254.</p>
+<ul>
+<li><b>Puerta de enlace predeterminada:</b> el enrutador al que tu dispositivo envía el tráfico cuando el destino está <i>fuera</i> de su propia subred. En el laboratorio será <code>10.10.10.1</code>.</li>
+<li><b>Rangos privados</b> (no se enrutan en internet): <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>. Un enrutador que hace <b>NAT</b> los traduce a una dirección pública.</li>
+<li><b>169.254.x.x</b> significa que el dispositivo pidió una dirección y nadie respondió (no hay DHCP). Verla siempre es señal de problemas.</li>
+</ul>
+
+<h3>Pruébalo</h3>
+<div class="cb"><span class="on">TU PC · consulta tu configuración de red</span><pre>Get-NetIPConfiguration
+ipconfig /all</pre></div>
+<p>En <code>ipconfig /all</code>, busca estas líneas de tu adaptador activo y di en voz alta qué significa cada una:</p>
+<div class="out"><span class="on">Qué buscar</span><pre>IPv4 Address. . . . . . . . . . . : 192.168.1.34(Preferred)
+Subnet Mask . . . . . . . . . . . : 255.255.255.0
+Default Gateway . . . . . . . . . : 192.168.1.1
+DHCP Enabled. . . . . . . . . . . : Yes
+DHCP Server . . . . . . . . . . . : 192.168.1.1
+DNS Servers . . . . . . . . . . . : 192.168.1.1
+Connection-specific DNS Suffix  . : corp.example.com</pre></div>
+<div class="why"><p>Cada DC recibe una dirección <b>estática</b> en la etapa 2, y todo problema de dominio empieza por «¿tiene esta máquina la IP, la puerta de enlace y el servidor DNS correctos?». Vas a leer esta salida cientos de veces.</p></div>
+
+<h2 id="2-dns-the-most-important-part">2. DNS: la parte más importante</h2>
+<p>DNS convierte nombres en direcciones. Cuando escribes <code>www.contoso.edu</code>, tu PC pregunta a su <b>servidor DNS</b> (un «resolvedor»). Si el resolvedor no lo sabe, recorre la jerarquía: servidores raíz → servidores de <code>edu</code> → los servidores que son <b>autoritativos</b> para <code>contoso.edu</code>. Después, la respuesta se guarda en <b>caché</b> durante el tiempo que indique su <b>TTL</b> (período de vida).</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Registro</th><th>Significa</th><th>Dónde lo verás</th></tr></thead>
+<tbody>
+<tr><td data-l="Registro"><b>A</b></td><td data-l="Significa">Nombre → dirección IPv4</td><td data-l="Dónde"><code>dc01.ad.contoso.edu → 10.10.10.10</code></td></tr>
+<tr><td data-l="Registro"><b>AAAA</b></td><td data-l="Significa">Nombre → dirección IPv6</td><td data-l="Dónde">Lo mismo, para IPv6</td></tr>
+<tr><td data-l="Registro"><b>CNAME</b></td><td data-l="Significa">Alias: este nombre es en realidad aquel otro</td><td data-l="Dónde"><code>autodiscover</code> para Exchange Online (etapa 9)</td></tr>
+<tr><td data-l="Registro"><b>MX</b></td><td data-l="Significa">Qué servidor recibe el correo de un dominio</td><td data-l="Dónde">Correo hacia Microsoft 365 (etapa 9)</td></tr>
+<tr><td data-l="Registro"><b>TXT</b></td><td data-l="Significa">Texto libre</td><td data-l="Dónde">Verificación de dominio, SPF, DMARC (etapa 9)</td></tr>
+<tr><td data-l="Registro"><b>SRV</b></td><td data-l="Significa">Qué servidor ofrece un <i>servicio</i> y en qué puerto</td><td data-l="Dónde">Cómo encuentran los PC a los controladores de dominio (etapa 3)</td></tr>
+<tr><td data-l="Registro"><b>PTR</b></td><td data-l="Significa">Inverso: IP → nombre</td><td data-l="Dónde">Zona de búsqueda inversa (etapa 3)</td></tr>
+<tr><td data-l="Registro"><b>NS / SOA</b></td><td data-l="Significa">Quién es autoritativo para una zona</td><td data-l="Dónde">Se crean automáticamente con cada zona</td></tr>
+</tbody></table></div>
+
+<h3>Registros SRV: por qué AD no puede vivir sin ellos</h3>
+<p>Un PC no conoce los nombres de tus controladores de dominio. Solo conoce el nombre del dominio. Así que pregunta a DNS: «¿quién ofrece el servicio <b>LDAP</b> por <b>TCP</b> para los DC de <code>ad.contoso.edu</code>?».</p>
+<div class="out"><span class="on">Anatomía de un registro SRV</span><pre>_ldap._tcp.dc._msdcs.ad.contoso.edu   600  IN  SRV  0  100  389  dc01.ad.contoso.edu
+ │      │    │                            │            │  │    │    └ target host
+ │      │    │                            │            │  │    └ port (389 = LDAP)
+ │      │    │                            │            │  └ weight (share between equal servers)
+ │      │    │                            │            └ priority (lower = preferred)
+ │      │    └ "domain controllers" of this domain
+ │      └ protocol
+ └ service                                └ TTL in seconds</pre></div>
+<p>Los DC registran estos registros automáticamente. Si el servidor DNS de un PC es <code>8.8.8.8</code>, Google nunca ha oído hablar de tu dominio interno, la búsqueda falla y el PC dice que no se pudo contactar con el controlador de dominio («domain controller could not be contacted»). Ese único hecho explica la mayoría de los problemas de AD de los principiantes. (En el diagrama: target host = host de destino; port = puerto; weight = peso, el reparto entre servidores iguales; priority = prioridad, donde el valor más bajo es el preferido; «domain controllers» = los controladores de este dominio; protocol = protocolo; service = servicio; TTL en segundos.)</p>
+
+<h3>Pruébalo</h3>
+<div class="cb"><span class="on">TU PC · búsquedas DNS públicas</span><pre>Resolve-DnsName microsoft.com
+Resolve-DnsName microsoft.com -Type MX
+Resolve-DnsName microsoft.com -Type TXT
+Resolve-DnsName microsoft.com -Type NS
+Resolve-DnsName github.com -Type MX</pre></div>
+<p>Mira las respuestas MX. Si un dominio usa Microsoft 365 para el correo, su MX termina en <code>mail.protection.outlook.com</code>. En las respuestas TXT, busca <code>v=spf1</code> (qué servidores pueden enviar correo en nombre del dominio) y <code>MS=ms…</code> (un registro de verificación de dominio de Microsoft 365).</p>
+<div class="cb"><span class="on">TU PC · si el PC del trabajo está en un dominio, encuentra sus DC igual que lo hace Windows</span><pre>$env:USERDNSDOMAIN
+Resolve-DnsName -Type SRV "_ldap._tcp.dc._msdcs.$env:USERDNSDOMAIN"
+nltest /dsgetdc:$env:USERDNSDOMAIN</pre></div>
+<p>Si <code>$env:USERDNSDOMAIN</code> está vacío, tu PC no está unido a un dominio; sáltate este paso. Si no, verás los DC reales de tu organización con su prioridad, su peso y el puerto 389.</p>
+<div class="cb"><span class="on">TU PC · la caché DNS local</span><pre>ipconfig /displaydns | Select-Object -First 30
+Get-DnsClientCache | Select-Object -First 10 Entry, Type, TimeToLive, Data</pre></div>
+<div class="why"><p>En la etapa 3 tu DC se convierte en servidor DNS. Crearás una zona inversa, configurarás reenviadores y comprobarás los registros SRV. Saber qué hace cada registro convierte esos pasos en comprensión, no solo en teclear.</p></div>
+
+<h2 id="3-dhcp">3. DHCP</h2>
+<p>DHCP reparte la configuración IP automáticamente. Un PC nuevo hace un intercambio de cuatro pasos llamado <b>DORA</b>:</p>
+<ol>
+<li><b>Discover (detección):</b> el PC difunde «¿hay algún servidor DHCP?».</li>
+<li><b>Offer (oferta):</b> un servidor ofrece una dirección de su <b>ámbito</b> (rango).</li>
+<li><b>Request (solicitud):</b> el PC pide esa dirección.</li>
+<li><b>Acknowledge (confirmación):</b> el servidor la confirma, con un tiempo de <b>concesión</b>.</li>
+</ol>
+<p>Junto con la dirección, el servidor envía <b>opciones</b>: <code>003</code> enrutador (puerta de enlace), <code>006</code> servidores DNS, <code>015</code> nombre de dominio DNS. Una <b>reserva</b> asigna siempre la misma dirección a la misma dirección MAC. Los servidores como los DC no usan DHCP; se configuran de forma estática.</p>
+<div class="cb"><span class="on">TU PC · tu concesión DHCP</span><pre>ipconfig /all | Select-String "DHCP|Lease"</pre></div>
+
+<h2 id="4-ports-active-directory-uses">4. Puertos que usa Active Directory</h2>
+<p>Cuando «no funciona», a menudo es un firewall que bloquea uno de estos. Todavía no hace falta que te los aprendas de memoria, pero sí que los reconozcas.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Puerto</th><th>Servicio</th><th>Se usa para</th></tr></thead>
+<tbody>
+<tr><td data-l="Puerto">53</td><td data-l="Servicio">DNS</td><td data-l="Se usa para">Encontrar los DC y todo lo demás</td></tr>
+<tr><td data-l="Puerto">88</td><td data-l="Servicio">Kerberos</td><td data-l="Se usa para">Inicio de sesión y vales</td></tr>
+<tr><td data-l="Puerto">123</td><td data-l="Servicio">NTP</td><td data-l="Se usa para">Sincronización horaria</td></tr>
+<tr><td data-l="Puerto">135 + 49152–65535</td><td data-l="Servicio">RPC</td><td data-l="Se usa para">Replicación, administración</td></tr>
+<tr><td data-l="Puerto">389 / 636</td><td data-l="Servicio">LDAP / LDAPS</td><td data-l="Se usa para">Consultas al directorio</td></tr>
+<tr><td data-l="Puerto">445</td><td data-l="Servicio">SMB</td><td data-l="Se usa para">SYSVOL, archivos de directiva de grupo, recursos compartidos</td></tr>
+<tr><td data-l="Puerto">3268</td><td data-l="Servicio">Catálogo global</td><td data-l="Se usa para">Búsquedas en todo el bosque</td></tr>
+</tbody></table></div>
+<div class="cb"><span class="on">TU PC · comprueba si un puerto responde</span><pre>Test-NetConnection www.microsoft.com -Port 443
+Test-NetConnection 1.1.1.1 -Port 53</pre></div>
+<p><code>TcpTestSucceeded : True</code> significa que algo está escuchando y que nada te ha bloqueado.</p>
+
+<h2 id="5-windows-server-basics">5. Conceptos básicos de Windows Server</h2>
+<ul>
+<li><b>Ediciones:</b> Standard y Datacenter tienen las mismas funciones de AD. Datacenter solo añade derechos de virtualización y algunas funciones de almacenamiento.</li>
+<li><b>Desktop Experience (Experiencia de escritorio) frente a Server Core:</b> Core no tiene interfaz gráfica y es más seguro. Mientras aprendes usarás Desktop Experience y más adelante probarás Core.</li>
+<li><b>Roles frente a características:</b> un <i>rol</i> es una función principal (AD DS, DNS, DHCP). Una <i>característica</i> le da soporte (Copias de seguridad de Windows Server, herramientas RSAT).</li>
+<li><b>Server Manager</b> (Administrador del servidor) es el panel de control. La mayor parte del trabajo real se hace en las <b>consolas MMC</b> (archivos que terminan en <code>.msc</code>) y en PowerShell.</li>
+<li><b>Event Viewer</b> (Visor de eventos) es donde cada servicio explica qué ha fallado. Aprende a leerlo ya.</li>
+</ul>
+<div class="cb"><span class="on">TU PC · las mismas herramientas existen en Windows 11</span><pre>Get-Service | Where-Object Status -eq 'Running' | Select-Object -First 10
+Get-WinEvent -LogName System -MaxEvents 10 | Format-Table TimeCreated, Id, LevelDisplayName, ProviderName -AutoSize
+eventvwr.msc</pre></div>
+<p>Consolas que usarás en el DC: <code>dsa.msc</code> (usuarios y equipos), <code>dnsmgmt.msc</code> (DNS), <code>gpmc.msc</code> (directiva de grupo), <code>dssite.msc</code> (sitios), <code>dhcpmgmt.msc</code> (DHCP), <code>dsac.exe</code> (Active Directory Administrative Center, Centro de administración de Active Directory).</p>
+
+<h2 id="6-powershell-basics">6. Conceptos básicos de PowerShell</h2>
+<p>Todos los comandos de esta guía son de PowerShell. Dedica aquí la mayor parte de la semana.</p>
+
+<h3>Los cmdlets siguen el patrón Verbo-Sustantivo</h3>
+<p><code>Get-Service</code>, <code>New-ADUser</code>, <code>Set-DnsServerForwarder</code>. Si puedes adivinar el sustantivo, puedes encontrar el comando.</p>
+<div class="cb"><span class="on">TU PC · descubre comandos y su ayuda</span><pre>Get-Command -Noun Service
+Get-Command -Verb Get -Noun Net*
+Get-Help Get-Service -Examples
+Get-Help Get-Service -Online</pre></div>
+<p>Si la ayuda parece escasa, ejecuta <code>Update-Help</code> una vez desde un PowerShell de administrador.</p>
+
+<h3>Todo es un objeto</h3>
+<p>PowerShell pasa <b>objetos</b> con propiedades, no texto. <code>Get-Member</code> muestra lo que tiene un objeto.</p>
+<div class="cb"><span class="on">TU PC · mira dentro de un objeto</span><pre>Get-Service -Name Spooler | Get-Member
+(Get-Service -Name Spooler).Status
+Get-Service -Name Spooler | Select-Object Name, Status, StartType</pre></div>
+
+<h3>La canalización</h3>
+<p>El <code>|</code> envía objetos de un comando al siguiente. Los cuatro comandos que usarás constantemente:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Cmdlet</th><th>Hace</th><th>Forma corta</th></tr></thead>
+<tbody>
+<tr><td data-l="Cmdlet"><code>Where-Object</code></td><td data-l="Hace">Filtrar</td><td data-l="Corta"><code>?</code> o <code>where</code></td></tr>
+<tr><td data-l="Cmdlet"><code>Select-Object</code></td><td data-l="Hace">Elegir propiedades o los N primeros</td><td data-l="Corta"><code>select</code></td></tr>
+<tr><td data-l="Cmdlet"><code>Sort-Object</code></td><td data-l="Hace">Ordenar</td><td data-l="Corta"><code>sort</code></td></tr>
+<tr><td data-l="Cmdlet"><code>ForEach-Object</code></td><td data-l="Hace">Hacer algo con cada elemento</td><td data-l="Corta"><code>%</code> o <code>foreach</code></td></tr>
+</tbody></table></div>
+<div class="cb"><span class="on">TU PC · practica con la canalización</span><pre># Top 5 processes by memory
+Get-Process | Sort-Object WorkingSet -Descending | Select-Object -First 5 Name, @{n='MB';e={[math]::Round($_.WorkingSet/1MB)}}
+
+# Stopped services that should start automatically
+Get-Service | Where-Object { $_.StartType -eq 'Automatic' -and $_.Status -ne 'Running' }
+
+# Count files by extension in your Documents folder
+Get-ChildItem $HOME\Documents -File -Recurse -ErrorAction SilentlyContinue | Group-Object Extension | Sort-Object Count -Descending | Select-Object -First 10 Count, Name</pre></div>
+<h3>Variables, cadenas, matrices y tablas hash</h3>
+<div class="cb"><span class="on">TU PC · las piezas básicas de todos los scripts de esta guía</span><pre>$domain = "ad.contoso.edu"
+$ou     = "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+"The domain is $domain"                 # double quotes expand variables
+'The domain is $domain'                 # single quotes do not
+
+$names = "Alex", "María", "Lukas"        # array
+$names.Count
+$names[0]
+
+$user = @{ Name = "Alex"; Dept = "Computer Science" }   # hashtable (key = value)
+$user.Dept
+
+foreach ($n in $names) { "Hello $n" }</pre></div>
+<h3>Archivos CSV: así funciona la creación masiva de usuarios</h3>
+<div class="cb"><span class="on">TU PC · crea un CSV, léelo y recórrelo</span><pre>$csv = "$env:TEMP\students-practice.csv"
+@"
+StudentNo,FirstName,LastName
+2021001001,María,García
+2021001002,Lukas,Müller
+2021001003,Aisha,Khan
+"@ | Set-Content -Path $csv -Encoding UTF8
+
+$rows = Import-Csv $csv
+$rows | Format-Table
+foreach ($r in $rows) { "$($r.StudentNo)@students.contoso.edu  ->  $($r.FirstName) $($r.LastName)" }</pre></div>
+<p>Fíjate en <code>$($r.StudentNo)</code>: dentro de una cadena, una propiedad necesita <code>$( )</code> alrededor. Sin eso, se imprime el objeto entero seguido de <code>.StudentNo</code>. Es el error de scripting más habitual.</p>
+
+<h3>Comandos largos y permisos de administrador</h3>
+<ul>
+<li>Un <b>acento grave</b> <code>`</code> al final de una línea continúa el comando en la línea siguiente. Detrás no puede ir nada, ni siquiera un espacio.</li>
+<li>Muchos comandos de servidor necesitan un PowerShell <b>con privilegios elevados</b>: clic derecho → Run as administrator (Ejecutar como administrador).</li>
+<li>Si un archivo <code>.ps1</code> no se ejecuta, revisa <code>Get-ExecutionPolicy</code>. <code>Set-ExecutionPolicy RemoteSigned -Scope CurrentUser</code> permite ejecutar tus propios scripts.</li>
+<li>Guarda los scripts que contengan caracteres acentuados como <b>UTF-8 con BOM</b>. Windows PowerShell 5.1 lee mal el UTF-8 sin BOM, y la <code>é</code> se convierte en basura.</li>
+</ul>
+
+<h2 id="self-check">Autoevaluación</h2>
+<details class="q"><summary>Tu PC tiene la dirección 169.254.12.7. ¿Qué te dice eso?</summary><div>Pidió una dirección por DHCP y ningún servidor respondió. Revisa el cable o el conmutador, el servidor DHCP y si el ámbito está lleno.</div></details>
+<details class="q"><summary>¿Por qué un PC del dominio no puede usar 8.8.8.8 como servidor DNS?</summary><div>El DNS de Google no tiene registros de tu dominio interno, así que la búsqueda SRV de <code>_ldap._tcp.dc._msdcs…</code> falla y el PC no encuentra ningún DC.</div></details>
+<details class="q"><summary>¿Qué significan los números de «SRV 0 100 389 dc01…»?</summary><div>Prioridad 0 (gana el valor más bajo), peso 100 (reparto de carga entre servidores con la misma prioridad), puerto 389 (LDAP), host de destino dc01.</div></details>
+<details class="q"><summary>En una red /24, ¿cuántos dispositivos pueden recibir una dirección?</summary><div>254. No se pueden usar la dirección de red .0 ni la de difusión .255.</div></details>
+<details class="q"><summary>¿Qué tipo de registro demuestra a Microsoft 365 que el dominio es tuyo?</summary><div>Un registro TXT (también se acepta un registro MX, pero lo normal es TXT).</div></details>
+<details class="q"><summary>Escribe una línea que muestre los servicios en ejecución cuyo nombre empieza por «Win».</summary><div><code>Get-Service Win* | Where-Object Status -eq 'Running'</code></div></details>
+<details class="q"><summary>¿Por qué <code>"$r.StudentNo@x.com"</code> imprime algo incorrecto?</summary><div>Solo se expande <code>$r</code>. Usa <code>"$($r.StudentNo)@x.com"</code>.</div></details>
+
+</article>
+<div class="complete"><p>¿Has superado la comprobación «Listo cuando»?</p><button class="btn" id="mark-done" data-n="1" type="button" aria-pressed="false">Marcar la etapa 1 como completada</button></div>
+<p class="reportline">¿Algo está mal, poco claro o desactualizado en esta página? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BES%5D%20Stage%201%3A%20&amp;page=es%2Fstage-1.html&amp;language=Espa%C3%B1ol">Informar de un problema</a></p>
+<nav class="pager" aria-label="Etapa anterior y siguiente"><a href="index.html"><small>Volver</small><b>← Inicio del curso</b></a><a class="next" href="stage-2.html"><small>Siguiente · Etapa 2</small><b>Monta el laboratorio →</b></a></nav>
+</main>
+<aside class="toc" aria-label="En esta página"><h2>En esta página</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University y todos los nombres, dominios, direcciones IP y números de teléfono de este curso son ficticios. No está afiliado a Microsoft ni cuenta con su respaldo. Los comandos están pensados para Windows Server 2025, Windows 11 y Microsoft Entra.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BES%5D%20Stage%201%3A%20&amp;page=es%2Fstage-1.html&amp;language=Espa%C3%B1ol">Informar de un problema</a> · Creado por <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

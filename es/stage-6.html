@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etapa 6: Clientes y directiva de grupo · AD Hybrid Lab</title>
+<meta name="description" content="Por fin el dominio conoce un PC real. Configuras las directivas de contraseñas, instalas Windows 11, lo unes al dominio, inicias sesión como personal y como estudiante, y usas la directiva de grupo para controlar lo que pasa en ese PC.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Etapa 6: Clientes y directiva de grupo · AD Hybrid Lab">
+<meta property="og:description" content="Por fin el dominio conoce un PC real. Configuras las directivas de contraseñas, instalas Windows 11, lo unes al dominio, inicias sesión como personal y como estudiante, y usas la directiva de grupo para controlar lo que pasa en ese PC.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-6.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-6.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-6.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-6.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-6.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-6.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-6.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Principal"><a href="index.html#path" aria-current="page">Ruta</a><a href="reference.html">Referencia</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>ES</span></summary><ul><li><a href="../stage-6.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-6.html" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="../pt-br/stage-6.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-6.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-6.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-6.html" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Ruta de aprendizaje"><h2>Ruta de aprendizaje</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Aprox. 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monta el laboratorio</span><small>Aprox. 1 día</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Tu primer controlador de dominio</span><small>2–3 días</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancia</span><small>2–3 días</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos del directorio</span><small>3–4 días</small></span></a></li><li><a href="stage-6.html" data-stage-link="6" aria-current="page"><span class="n">6</span><span><span class="t">Clientes y directiva de grupo</span><small>3–4 días</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC y LAPS</span><small>Aprox. 2 días</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Protege, respalda y opera</span><small>2–3 días</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Qué viene después</span><small>2–4 semanas</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Inicio del curso</a><a href="reference.html">Capítulos de referencia</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Ruta de navegación"><a href="index.html">Inicio</a><span>/</span><a href="index.html#path">Ruta de aprendizaje</a><span>/</span><span>Etapa 6</span></nav>
+<details class="mobile-stages"><summary>Las 10 etapas</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Aprox. 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monta el laboratorio</span><small>Aprox. 1 día</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Tu primer controlador de dominio</span><small>2–3 días</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancia</span><small>2–3 días</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos del directorio</span><small>3–4 días</small></span></a></li><li><a href="stage-6.html" data-stage-link="6" aria-current="page"><span class="n">6</span><span><span class="t">Clientes y directiva de grupo</span><small>3–4 días</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC y LAPS</span><small>Aprox. 2 días</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Protege, respalda y opera</span><small>2–3 días</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Qué viene después</span><small>2–4 semanas</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Etapa 6 de 10</span>
+<h1>Clientes y directiva de grupo</h1>
+<p class="lede">Por fin el dominio conoce un PC real. Configuras las directivas de contraseñas, instalas Windows 11, lo unes al dominio, inicias sesión como personal y como estudiante, y usas la directiva de grupo para controlar lo que pasa en ese PC.</p>
+<div class="facts">
+<div><b>Tiempo</b>3–4 días</div>
+<div><b>Partes de la guía</b>Capítulo 1 · Partes 15–17</div>
+<div><b>Máquinas</b>DC01, DC02, CLIENT01 (Windows 11)</div>
+</div>
+<div class="ready"><b>Listo cuando</b> inicies sesión en LAB-PC01 como usuario del dominio, aparezca el aviso de inicio de sesión, el personal tenga una unidad S: en la que puede escribir, a los estudiantes se les deniegue el acceso y <code>gpresult /r</code> muestre todos los GPO que esperabas.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-password-policies">1. Directivas de contraseñas</h2>
+<h3>Cómo funciona</h3>
+<ul>
+<li>Un dominio tiene exactamente <b>una</b> directiva normal de contraseñas y de bloqueo. Viene del GPO vinculado a la <b>raíz del dominio</b>, normalmente <i>Default Domain Policy</i>.</li>
+<li>La configuración de contraseñas de un GPO vinculado a una unidad organizativa <b>no</b> afecta a las cuentas del dominio. Esto sorprende a todo el mundo alguna vez.</li>
+<li>Para tener reglas distintas por grupo, usa las <b>directivas de contraseña específicas</b> (Fine-Grained Password Policies, PSO), que se aplican a usuarios o a grupos globales.</li>
+</ul>
+<div class="cb"><span class="on">DC01 · consulta la directiva actual</span><pre>Get-ADDefaultDomainPasswordPolicy</pre></div>
+<div class="cb"><span class="on">DC01 · longitud, complejidad, historial y bloqueo</span><pre>Set-ADDefaultDomainPasswordPolicy -Identity "ad.contoso.edu" `
+  -MinPasswordLength 12 -ComplexityEnabled $true -PasswordHistoryCount 12 `
+  -LockoutThreshold 10 -LockoutDuration 00:15:00 -LockoutObservationWindow 00:15:00
+Get-ADDefaultDomainPasswordPolicy</pre></div>
+<div class="why">
+<p><b>Umbral de bloqueo de 10 intentos y 15 minutos:</b> suficiente para frenar a quien intenta adivinar contraseñas, pero no tan bajo como para que un estudiante con un teléfono que usa una contraseña antigua se bloquee cada hora.</p>
+<p><b>Caducidad:</b> el valor predeterminado es 42 días. Las recomendaciones actuales (NIST, Microsoft) prefieren contraseñas largas más MFA y <i>ningún</i> cambio periódico obligatorio. Si decides que no caduquen, establece <i>Maximum password age = 0</i> (Vigencia máxima de la contraseña) en la Default Domain Policy: <i>Computer Configuration → Policies → Windows Settings → Security Settings → Account Policies → Password Policy</i> (Configuración del equipo → Directivas → Configuración de Windows → Configuración de seguridad → Directivas de cuenta → Directiva de contraseñas).</p>
+</div>
+<h3>Una directiva más estricta para los administradores</h3>
+<div class="cb"><span class="on">DC01 · PSO para Domain Admins</span><pre>New-ADFineGrainedPasswordPolicy -Name "PSO-Admins" -Precedence 10 -MinPasswordLength 16 `
+  -ComplexityEnabled $true -LockoutThreshold 5 -LockoutDuration 00:30:00 -LockoutObservationWindow 00:30:00 `
+  -PasswordHistoryCount 24 -MaxPasswordAge 180.00:00:00 -MinPasswordAge 1.00:00:00 -ReversibleEncryptionEnabled $false
+Add-ADFineGrainedPasswordPolicySubject "PSO-Admins" -Subjects "Domain Admins"
+Get-ADUserResultantPasswordPolicy Administrator
+Get-ADUserResultantPasswordPolicy alex.morgan</pre></div>
+<p>Administrator muestra <b>PSO-Admins</b>. Alex no muestra nada, lo que significa que se le aplica la directiva del dominio. Cuando se aplican varias PSO, gana el número de precedencia más bajo.</p>
+
+<h2 id="2-install-windows-11-on-client01">2. Instala Windows 11 en CLIENT01</h2>
+<div class="cb"><span class="on">HOST · inicia CLIENT01 y abre su consola</span><pre>Start-VM CLIENT01
+vmconnect.exe localhost CLIENT01</pre></div>
+<ol>
+<li>Pulsa una tecla para arrancar desde el DVD. Instala <b>Windows 11 Enterprise</b> con una instalación personalizada en el disco vacío.</li>
+<li>En la configuración inicial (OOBE), cuando te pida una cuenta Microsoft o profesional, elige <b>Sign-in options → Domain join instead</b> (Opciones de inicio de sesión → Unirse a un dominio en su lugar). Así se crea una cuenta local; después unirás el equipo al dominio desde Windows.</li>
+<li>Llama a la cuenta local <code>localadmin</code> y ponle una contraseña segura. Rechaza la configuración de privacidad opcional.</li>
+</ol>
+<div class="note"><p>En algunas compilaciones recientes la opción «Domain join instead» está oculta. Pulsa <b>Mayús+F10</b> para abrir un símbolo del sistema y ejecuta <code>start ms-cxh:localonly</code> para llegar a la pantalla de cuenta local.</p></div>
+<div class="cb"><span class="on">CLIENT01 · ¿ha funcionado DHCP?</span><pre>ipconfig /all</pre></div>
+<div class="out"><span class="on">Resultado esperado</span><pre>Connection-specific DNS Suffix  . : ad.contoso.edu
+IPv4 Address. . . . . . . . . . . : 10.10.10.100(Preferred)
+Default Gateway . . . . . . . . . : 10.10.10.1
+DHCP Server . . . . . . . . . . . : 10.10.10.10
+DNS Servers . . . . . . . . . . . : 10.10.10.10
+                                    10.10.10.11</pre></div>
+<div class="cb"><span class="on">DC01 · mira la concesión desde el lado del servidor</span><pre>Get-DhcpServerv4Lease -ScopeId 10.10.10.0</pre></div>
+
+<h2 id="3-join-the-domain">3. Únete al dominio</h2>
+<div class="cb"><span class="on">CLIENT01 (PowerShell de administrador) · comprueba y únelo a OU=Lab-PCs con un nombre nuevo</span><pre>Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.contoso.edu
+Add-Computer -DomainName "ad.contoso.edu" -NewName "LAB-PC01" `
+  -OUPath "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -Credential (Get-Credential "CONTOSO\Administrator") -Restart</pre></div>
+<h3>Qué hace la unión</h3>
+<ul>
+<li>Crea una <b>cuenta de equipo</b> <code>LAB-PC01$</code> en AD. Los equipos también son entidades de seguridad, con su propia contraseña, que el PC cambia automáticamente cada 30 días.</li>
+<li>Establece un <b>canal seguro</b> entre el PC y el dominio usando esa contraseña.</li>
+<li>Añade <b>CONTOSO\Domain Admins</b> al grupo local Administrators del PC y <b>CONTOSO\Domain Users</b> a su grupo local Users.</li>
+</ul>
+<div class="cb"><span class="on">DC01 · el nuevo objeto de equipo</span><pre>Get-ADComputer LAB-PC01 -Properties OperatingSystem, whenCreated | Select-Object Name, DistinguishedName, OperatingSystem, whenCreated
+Resolve-DnsName lab-pc01.ad.contoso.edu</pre></div>
+<div class="cb"><span class="on">CLIENT01 (administrador, después del reinicio) · ¿está sano el canal seguro?</span><pre>Test-ComputerSecureChannel -Verbose
+nltest /sc_query:ad.contoso.edu</pre></div>
+
+<h2 id="4-sign-in-as-domain-users">4. Inicia sesión como usuario del dominio</h2>
+<p>En la pantalla de inicio de sesión, elige <b>Other user</b> (Otro usuario) y escribe <code>alex.morgan@contoso.edu</code> con la contraseña inicial. Windows obliga a cambiar la contraseña (pusiste <code>-ChangePasswordAtLogon</code> en la etapa 5). El UPN funciona porque añadiste <code>contoso.edu</code> como sufijo UPN.</p>
+<div class="cb"><span class="on">CLIENT01 (como Alex) · ¿quién soy y quién me ha atendido?</span><pre>whoami /upn
+whoami /groups | Select-String "CONTOSO"
+$env:LOGONSERVER
+klist</pre></div>
+<div class="why">
+<p><code>whoami /groups</code> muestra <b>GG-Staff</b> y <b>DL-Share-Exams-RW</b>. La pertenencia a grupos se guarda en tu token de acceso <b>al iniciar sesión</b>. Si ahora añades a alguien a un grupo, no cambia nada hasta que cierra sesión y vuelve a entrar.</p>
+<p><code>klist</code> muestra tus vales Kerberos: un vale <b>krbtgt</b> (tu «vale de concesión de vales», TGT, obtenido al iniciar sesión) y un vale por cada servicio que has usado.</p>
+</div>
+
+<h3>Prueba el recurso compartido AGDLP de la etapa 5</h3>
+<div class="cb"><span class="on">CLIENT01 (como Alex) · el personal puede escribir</span><pre>"hello from alex" | Set-Content \\DC02\Exams\alex-test.txt
+Get-ChildItem \\DC02\Exams</pre></div>
+<p>Cierra sesión. Inicia sesión como estudiante, por ejemplo <code>2021001002@students.contoso.edu</code>, y prueba:</p>
+<div class="cb"><span class="on">CLIENT01 (como estudiante) · a los estudiantes se les deniega</span><pre>Get-ChildItem \\DC02\Exams</pre></div>
+<div class="out"><span class="on">Resultado esperado</span><pre>Get-ChildItem : Access to the path '\\DC02\Exams' is denied.</pre></div>
+<p>Eso es AGDLP funcionando: no se han puesto permisos a ninguna persona, solo al grupo DL.</p>
+
+<h2 id="5-group-policy-concepts">5. Conceptos de directiva de grupo</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Concepto</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td data-l="Concepto">GPO</td><td data-l="Significado">Un paquete de configuraciones. Se guarda en dos mitades: un objeto en AD y una carpeta en SYSVOL (<code>\\ad.contoso.edu\SYSVOL\ad.contoso.edu\Policies\{GUID}</code>).</td></tr>
+<tr><td data-l="Concepto">Vínculo</td><td data-l="Significado">Un GPO no hace nada hasta que se vincula a un sitio, al dominio o a una unidad organizativa. Un mismo GPO puede vincularse a muchos sitios.</td></tr>
+<tr><td data-l="Concepto">Configuración del equipo frente a configuración de usuario</td><td data-l="Significado">La configuración del equipo se aplica a los <b>equipos</b> de la unidad organizativa vinculada, al arrancar. La configuración de usuario se aplica a los <b>usuarios</b> de la unidad organizativa vinculada, al iniciar sesión.</td></tr>
+<tr><td data-l="Concepto">Orden (LSDOU)</td><td data-l="Significado">Local → Sitio → Dominio → Unidad organizativa → unidad organizativa secundaria. Se aplican en ese orden, así que en caso de conflicto gana el más cercano.</td></tr>
+<tr><td data-l="Concepto">Bloquear herencia / Exigido</td><td data-l="Significado">Una unidad organizativa puede bloquear los GPO de niveles superiores. Un GPO marcado como Exigido (Enforced) no se puede bloquear y gana a los de niveles inferiores.</td></tr>
+<tr><td data-l="Concepto">Filtrado de seguridad</td><td data-l="Significado">De forma predeterminada, un GPO se aplica a Authenticated Users (usuarios autenticados). Puedes limitarlo a un grupo.</td></tr>
+<tr><td data-l="Concepto">Bucle invertido</td><td data-l="Significado">Aplica la configuración de <i>usuario</i> según la unidad organizativa del <i>equipo</i>. Se usa para los PC de aulas y los quioscos.</td></tr>
+<tr><td data-l="Concepto">Directivas frente a preferencias</td><td data-l="Significado">Las directivas se imponen y se deshacen cuando el GPO desaparece. Las preferencias (asignaciones de unidad, accesos directos) fijan un valor inicial y se quedan salvo que se les indique que se quiten.</td></tr>
+<tr><td data-l="Concepto">Actualización</td><td data-l="Significado">Cada 90 minutos (± hasta 30) en los PC y cada 5 minutos en los DC. Algunas configuraciones solo se aplican al arrancar o al iniciar sesión.</td></tr>
+</tbody></table></div>
+<p>Abre <code>gpmc.msc</code> en DC01 y expande el dominio. Verás tu árbol de unidades organizativas, los dos GPO predeterminados y una carpeta <i>Group Policy Objects</i> (Objetos de directiva de grupo) que contiene todos los GPO.</p>
+
+<h2 id="6-gpo-1-a-logon-notice-on-lab-pcs-computer-setting">6. GPO 1: un aviso de inicio de sesión en los PC de las aulas (configuración del equipo)</h2>
+<div class="cb"><span class="on">DC01 · crea, vincula a Lab-PCs y configura dos directivas basadas en el registro</span><pre>$ou = "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+New-GPO -Name "Lab-PCs Baseline" | New-GPLink -Target $ou
+$key = "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System"
+Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key $key -ValueName "LegalNoticeCaption" -Type String -Value "Contoso University"
+Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key $key -ValueName "LegalNoticeText"    -Type String -Value "This computer is for authorized use only."</pre></div>
+<p>Abre el GPO en <code>gpmc.msc</code> (clic derecho → Edit, Editar) y busca las mismas configuraciones en la interfaz gráfica: <i>Computer Configuration → Policies → Windows Settings → Security Settings → Local Policies → Security Options → Interactive logon: Message title / text</i> (Configuración del equipo → … → Directivas locales → Opciones de seguridad → Inicio de sesión interactivo: título y texto del mensaje).</p>
+<div class="cb"><span class="on">CLIENT01 (administrador) · aplica ahora y comprueba</span><pre>gpupdate /force
+gpresult /r /scope computer</pre></div>
+<p>En <i>Applied Group Policy Objects</i> (Objetos de directiva de grupo aplicados) deberías ver <b>Lab-PCs Baseline</b>. Reinicia: el aviso aparece antes de la pantalla de inicio de sesión.</p>
+
+<h2 id="7-gpo-2-s-drive-for-staff-user-preference">7. GPO 2: unidad S: para el personal (preferencia de usuario)</h2>
+<p>Las asignaciones de unidad son una <b>preferencia</b> y se hacen en la interfaz gráfica:</p>
+<ol>
+<li>En <code>gpmc.msc</code>, haz clic derecho en <b>CONTOSO → Users → Staff</b> → <i>Create a GPO in this domain, and Link it here</i> (Crear un GPO en este dominio y vincularlo aquí). Llámalo <b>Staff Drive Maps</b>.</li>
+<li>Clic derecho sobre él → <b>Edit</b> (Editar). Ve a <i>User Configuration → Preferences → Windows Settings → Drive Maps</i> (Configuración de usuario → Preferencias → Configuración de Windows → Asignaciones de unidad).</li>
+<li>Clic derecho → <i>New → Mapped Drive</i> (Nuevo → Unidad asignada). Action (Acción): <b>Update</b> (Actualizar). Location (Ubicación): <code>\\DC02\Exams</code>. Label (Etiqueta): <b>Exams</b>. Drive letter (Letra de unidad): <b>S:</b>.</li>
+<li>En la pestaña <b>Common</b> (Común), marca <b>Item-level targeting</b> (Destino de nivel de elemento) → Targeting… → New Item → <b>Security Group</b> (Grupo de seguridad) → <code>CONTOSO\GG-Staff</code>. Es una seguridad extra: aunque alguien vincule el GPO en otro sitio, solo el personal recibirá la unidad.</li>
+<li>Pulsa OK y cierra el editor.</li>
+</ol>
+<p>Inicia sesión en LAB-PC01 como <code>alex.morgan@contoso.edu</code>: <b>S: Exams</b> aparece en el Explorador de archivos. Como estudiante, no.</p>
+
+<h2 id="8-gpo-3-screen-lock-for-all-users-user-policy">8. GPO 3: bloqueo de pantalla para todos los usuarios (directiva de usuario)</h2>
+<div class="cb"><span class="on">DC01 · bloquea la pantalla a los 10 minutos, vinculado a OU=Users (personal y estudiantes)</span><pre>New-GPO -Name "Users Screen Lock" | New-GPLink -Target "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+$k = "HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop"
+Set-GPRegistryValue -Name "Users Screen Lock" -Key $k -ValueName "ScreenSaveActive"    -Type String -Value "1"
+Set-GPRegistryValue -Name "Users Screen Lock" -Key $k -ValueName "ScreenSaverIsSecure" -Type String -Value "1"
+Set-GPRegistryValue -Name "Users Screen Lock" -Key $k -ValueName "ScreenSaveTimeOut"   -Type String -Value "600"</pre></div>
+<p>En el editor están en <i>User Configuration → Policies → Administrative Templates → Control Panel → Personalization</i> (Configuración de usuario → Directivas → Plantillas administrativas → Panel de control → Personalización). Fíjate en que la unidad organizativa Staff lo hereda de su unidad organizativa principal, Users.</p>
+
+<h2 id="9-gpo-4-lock-down-lab-pcs-for-everyone-loopback">9. GPO 4: restringe los PC de las aulas para todos (bucle invertido)</h2>
+<p>El problema: en los PC de las aulas quieres restricciones para <i>cualquiera</i> que inicie sesión, incluso el personal. La configuración de usuario normalmente sigue a la unidad organizativa del usuario, así que usas el <b>procesamiento de bucle invertido</b> (loopback) para que siga a la del equipo.</p>
+<div class="cb"><span class="on">DC01 · bucle invertido (combinar) + bloquear el Panel de control, vinculado a Lab-PCs</span><pre>$ou = "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+New-GPO -Name "Lab-PCs User Lockdown" | New-GPLink -Target $ou
+# Computer side: enable loopback, mode 1 = Merge (2 = Replace)
+Set-GPRegistryValue -Name "Lab-PCs User Lockdown" -Key "HKLM\Software\Policies\Microsoft\Windows\System" -ValueName "UserPolicyMode" -Type DWord -Value 1
+# User side: no Control Panel / Settings
+Set-GPRegistryValue -Name "Lab-PCs User Lockdown" -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" -ValueName "NoControlPanel" -Type DWord -Value 1</pre></div>
+<p>En el lado del equipo se habilita el bucle invertido (modo 1 = Merge, combinar; 2 = Replace, reemplazar) y en el lado del usuario se bloquean el Panel de control y Configuración. Reinicia LAB-PC01, inicia sesión con cualquier usuario e intenta abrir Configuración o el Panel de control: está bloqueado. Ahora mueve LAB-PC01 a <code>OU=Staff-PCs</code> en <code>dsa.msc</code>, reinicia y ya no lo está. Eso es el bucle invertido. Después devuélvelo a <code>OU=Lab-PCs</code>; la etapa 7 espera encontrarlo allí.</p>
+<div class="note"><p><b>Combinar</b> (Merge) = los GPO normales del usuario + la configuración de usuario de la unidad organizativa del equipo (en caso de conflicto, gana la del equipo). <b>Reemplazar</b> (Replace) = solo la configuración de usuario de la unidad organizativa del equipo. Las aulas de estudiantes suelen usar Reemplazar.</p></div>
+
+<h2 id="10-troubleshoot-group-policy-like-a-pro">10. Soluciona problemas de directiva de grupo como un profesional</h2>
+<div class="cb"><span class="on">CLIENT01 · informe HTML completo de lo que se aplicó y por qué</span><pre>gpresult /h $env:TEMP\gp.html /f
+Start-Process $env:TEMP\gp.html</pre></div>
+<p>El informe muestra los GPO aplicados, los GPO <b>denegados</b> con el motivo (por ejemplo, «Empty», «Security filtering», «Not linked») y el GPO ganador de cada configuración.</p>
+<ul>
+<li>En GPMC, <b>Group Policy Results</b> (Resultados de directivas de grupo; clic derecho) genera el mismo informe de forma remota. <b>Group Policy Modeling</b> (Modelado de directivas de grupo) simula «qué pasaría si este usuario iniciara sesión en ese PC».</li>
+<li>El registro <b>Applications and Services Logs → Microsoft → Windows → GroupPolicy → Operational</b> (Registros de aplicaciones y servicios → … → Operativo) del cliente muestra cada paso del procesamiento.</li>
+</ul>
+<div class="cb"><span class="on">DC01 · copia de seguridad de todos los GPO (hazla antes de cambios grandes)</span><pre>New-Item -ItemType Directory C:\GPOBackup -Force | Out-Null
+Backup-GPO -All -Path C:\GPOBackup
+Get-GPO -All | Select-Object DisplayName, GpoStatus, ModificationTime</pre></div>
+
+<h2 id="11-checkpoint">11. Punto de control</h2>
+<div class="cb"><span class="on">HOST</span><pre>Checkpoint-VM -Name DC01, DC02, CLIENT01 -SnapshotName "Client joined, GPOs working"</pre></div>
+
+<h2 id="troubleshooting">Solución de problemas</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problema</th><th>Solución</th></tr></thead>
+<tbody>
+<tr><td data-l="Problema">La unión falla: «domain controller could not be contacted»</td><td data-l="Solución">El DNS de CLIENT01 no son los DC. Revisa <code>ipconfig /all</code> y la opción DHCP 006.</td></tr>
+<tr><td data-l="Problema">El GPO no aparece en <code>gpresult</code></td><td data-l="Solución">Está vinculado a la unidad organizativa equivocada, el objeto está en un contenedor o el equipo o el usuario están en otra unidad organizativa de la que crees. Comprueba el DN.</td></tr>
+<tr><td data-l="Problema">El GPO aparece como «Denied (Empty)»</td><td data-l="Solución">Pusiste configuraciones en el lado del usuario pero lo vinculaste a una unidad organizativa de equipos (o al revés), sin bucle invertido.</td></tr>
+<tr><td data-l="Problema">La configuración del equipo no cambia</td><td data-l="Solución">Muchas necesitan un reinicio. <code>gpupdate /force</code> y luego reinicia.</td></tr>
+<tr><td data-l="Problema">La nueva pertenencia a un grupo no tiene efecto</td><td data-l="Solución">Cierra sesión y vuelve a entrar (y reinicia si es la pertenencia a grupos del equipo).</td></tr>
+<tr><td data-l="Problema">«The trust relationship between this workstation and the primary domain failed»</td><td data-l="Solución">La contraseña del equipo se ha desincronizado (a menudo por restaurar un punto de control antiguo). Inicia sesión con la cuenta local y ejecuta <code>Test-ComputerSecureChannel -Repair -Credential CONTOSO\Administrator</code>.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Autoevaluación</h2>
+<details class="q"><summary>Vinculas a OU=Staff un GPO con un mínimo de 16 caracteres para las contraseñas. ¿Se aplica a las cuentas del personal?</summary><div>No. La directiva de contraseñas de las cuentas del dominio solo viene del GPO de la raíz del dominio. Para un grupo, usa una PSO.</div></details>
+<details class="q"><summary>Un GPO con configuración de usuario está vinculado a OU=Lab-PCs. ¿Por qué no pasa nada?</summary><div>La configuración de usuario se aplica a los usuarios de la unidad organizativa vinculada, y ahí solo hay equipos. Habilita el bucle invertido o vincúlalo a la unidad organizativa de los usuarios.</div></details>
+<details class="q"><summary>¿En qué se basa el canal seguro de la cuenta de equipo?</summary><div>En una confianza entre el PC y el dominio basada en la contraseña de la cuenta de equipo, que el PC cambia automáticamente.</div></details>
+<details class="q"><summary>¿Por qué Alex tuvo que cerrar sesión después de que lo añadieran a un grupo?</summary><div>Los SID de los grupos se meten en el token de acceso al iniciar sesión.</div></details>
+<details class="q"><summary>Dos GPO definen la misma configuración: uno vinculado al dominio y otro a la unidad organizativa. ¿Cuál gana?</summary><div>El de la unidad organizativa, porque se aplica después (LSDOU), salvo que el del dominio sea Exigido.</div></details>
+<details class="q"><summary>¿Qué herramienta muestra por qué no se aplicó un GPO?</summary><div><code>gpresult /h</code> o Group Policy Results de GPMC, que muestran los GPO denegados con el motivo.</div></details>
+
+</article>
+<div class="complete"><p>¿Has superado la comprobación «Listo cuando»?</p><button class="btn" id="mark-done" data-n="6" type="button" aria-pressed="false">Marcar la etapa 6 como completada</button></div>
+<p class="reportline">¿Algo está mal, poco claro o desactualizado en esta página? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BES%5D%20Stage%206%3A%20&amp;page=es%2Fstage-6.html&amp;language=Espa%C3%B1ol">Informar de un problema</a></p>
+<nav class="pager" aria-label="Etapa anterior y siguiente"><a href="stage-5.html"><small>Anterior · Etapa 5</small><b>← Objetos del directorio</b></a><a class="next" href="stage-7.html"><small>Siguiente · Etapa 7</small><b>Administrador local, UAC y LAPS →</b></a></nav>
+</main>
+<aside class="toc" aria-label="En esta página"><h2>En esta página</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University y todos los nombres, dominios, direcciones IP y números de teléfono de este curso son ficticios. No está afiliado a Microsoft ni cuenta con su respaldo. Los comandos están pensados para Windows Server 2025, Windows 11 y Microsoft Entra.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BES%5D%20Stage%206%3A%20&amp;page=es%2Fstage-6.html&amp;language=Espa%C3%B1ol">Informar de un problema</a> · Creado por <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Referans bölümleri · AD Hybrid Lab</title>
+<meta name="description" content="Komut odaklı referans: Active Directory'yi sıfırdan kurma, Windows LAPS ile yerel yönetici ve AD'yi Microsoft 365'e bağlama.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Referans bölümleri · AD Hybrid Lab">
+<meta property="og:description" content="Komut odaklı referans: Active Directory'yi sıfırdan kurma, Windows LAPS ile yerel yönetici ve AD'yi Microsoft 365'e bağlama.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/reference.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/reference.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/reference.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/reference.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/reference.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/reference.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/reference.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Ana menü"><a href="index.html#path">Öğrenme yolu</a><a href="reference.html" aria-current="page">Referans</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>TR</span></summary><ul><li><a href="../reference.html" hreflang="en" lang="en">English</a></li><li><a href="../es/reference.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/reference.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/reference.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/reference.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/reference.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Açık ve koyu tema arasında geçiş yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Referans bölümleri"><h2>Referans</h2><ol class="stagelist"><li><a href="#build"><span class="n">1</span><span><span class="t">AD'yi sıfırdan kurma</span><small>Kısım 0–21</small></span></a></li><li><a href="#laps"><span class="n">2</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yükseltme ve Windows LAPS</small></span></a></li><li><a href="#hybrid"><span class="n">3</span><span><span class="t">AD'den Microsoft 365'e</span><small>Hibrit kimlik</small></span></a></li></ol><div class="sidelinks"><a href="index.html#path">Öğrenme yolu</a><a href="stage-1.html">1. aşamaya başlayın</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="İçerik haritası"><a href="index.html">Ana sayfa</a><span>/</span><span>Referans</span></nav>
+<header class="stage-hero">
+<span class="stagenum">Referans</span>
+<h1>Referans bölümleri</h1>
+<p class="lede">Kursun özet, komut odaklı sürümü. Aşamaları tamamladıktan sonra hızlı başvuru kılavuzu olarak kullanın; her adımı ayrıntılı olarak öğrenme yolu açıklar.</p>
+<h3 style="margin:26px 0 0;font-size:17px">Parçalar nasıl birbirine bağlanır?</h3>
+<div class="flow" aria-label="Şirket içi AD'den Microsoft 365'e kimlik akışı">
+      <div class="st">
+        <h5>Şirket içi AD · ad.contoso.edu</h5>
+        <div class="row"><b>OU=Staff</b><code>name@contoso.edu</code></div>
+        <div class="row"><b>OU=Students</b><code>studentno@students.contoso.edu</code></div>
+        <div class="row"><b>Gruplar</b>M365-Staff, M365-Students</div>
+      </div>
+      <div class="arr"><span>LDAP okuma</span></div>
+      <div class="st mid">
+        <h5>Entra Connect Sync</h5>
+        <div class="row">Üye sunucu SYNC01</div>
+        <div class="row">30 dakikada bir, yalnızca giden HTTPS</div>
+        <div class="row">Kullanıcılar, gruplar, parola karmaları</div>
+      </div>
+      <div class="arr"><span>HTTPS</span></div>
+      <div class="st">
+        <h5>Microsoft 365 kiracısı (Entra ID)</h5>
+        <div class="row"><b>Doğrulanmış etki alanları</b>contoso.edu, students.contoso.edu</div>
+        <div class="row"><b>Grup tabanlı lisanslama</b>A1 / A3 / A5</div>
+        <div class="row"><b>Hizmetler</b>Exchange Online, OneDrive, Teams, Office uygulamaları</div>
+      </div>
+    </div>
+<p style="color:var(--mute);font-size:15px"><b>Kullanıcı deneyimi:</b> Outlook veya Word'ü açın → UPN + AD parolasıyla oturum açın → Office lisans üzerinden etkinleşir. Hibrit katılımlı bilgisayarlar sessiz SSO alır.</p>
+</header>
+<article class="doc">
+<section id="build" class="chapter">
+<span class="chnum">1. Bölüm</span>
+<h2 id="build-title">Şirket içi AD'yi sıfırdan kurma (laboratuvar)</h2>
+<p>Kendi bilgisayarınızda Hyper-V ile gerçekçi bir üniversite AD'si. Her kod bloğu <b>hangi makinede</b> çalıştırılacağını belirtir. Sanal makine komutlarını asla kendi dizüstü bilgisayarınızda çalıştırmayın.</p>
+
+<h3 id="build-part-0-concepts">Kısım 0 · Kavramlar</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Parça</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td data-l="Parça">Dizin (LDAP)</td><td data-l="Ne yapar">Kullanıcılar, gruplar, bilgisayarlar ve OU'lardan oluşan veritabanı</td></tr>
+<tr><td data-l="Parça">Kerberos</td><td data-l="Ne yapar">Biletlerle kimlik doğrulama: bir kez oturum açın, yeniden yazmadan paylaşımlara ve yazıcılara erişin</td></tr>
+<tr><td data-l="Parça">DNS</td><td data-l="Ne yapar">İstemciler DC'leri SRV kayıtlarıyla bulur. <b>AD sorunlarının çoğu DNS sorunudur.</b></td></tr>
+<tr><td data-l="Parça">Grup İlkesi</td><td data-l="Ne yapar">Ayarları bilgisayarlara ve kullanıcılara gönderir</td></tr>
+<tr><td data-l="Parça">Çoğaltma</td><td data-l="Ne yapar">Her DC tam, yazılabilir bir kopya tutar ve değişiklikleri eşitler</td></tr>
+</tbody></table></div>
+<p>Hiyerarşi: <b>Orman</b> (güvenlik sınırı) → <b>Etki alanı</b> → <b>OU'lar</b> → <b>nesneler</b>. Beş <b>FSMO rolünün</b> her biri tek bir DC'de çalışır; en önemlisi <b>PDC Emulator</b>'dür (saat kaynağı, parola değişiklikleri). İlk DC beşini de alır.</p>
+
+<h3 id="build-part-1-plan">Kısım 1 · Plan</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Karar</th><th>Laboratuvar değeri</th><th>Neden</th></tr></thead>
+<tbody>
+<tr><td data-l="Karar">AD etki alanı</td><td data-l="Değer"><code>ad.contoso.edu</code></td><td data-l="Neden">Size ait bir etki alanının alt etki alanı. <code>.local</code> (mDNS, sertifika yok) ve yalın <code>contoso.edu</code> (bölünmüş DNS) kullanmaktan kaçının.</td></tr>
+<tr><td data-l="Karar">NetBIOS</td><td data-l="Değer"><code>CONTOSO</code></td><td data-l="Neden">Kısa ad: <code>CONTOSO\alex</code>, en fazla 15 karakter</td></tr>
+<tr><td data-l="Karar">UPN etki alanları</td><td data-l="Değer">contoso.edu, students.contoso.edu</td><td data-l="Neden">Daha sonra UPN soneki olarak eklenir</td></tr>
+<tr><td data-l="Karar">Ağ</td><td data-l="Değer">10.10.10.0/24, ağ geçidi .1</td><td data-l="Neden">Yalıtılmış laboratuvar</td></tr>
+<tr><td data-l="Karar">DC01 / DC02</td><td data-l="Değer">.10 / .11</td><td data-l="Neden">Üretimde her zaman iki DC</td></tr>
+<tr><td data-l="Karar">SYNC01</td><td data-l="Değer">.20</td><td data-l="Neden">Daha sonra Entra Connect</td></tr>
+<tr><td data-l="Karar">CLIENT01</td><td data-l="Değer">DHCP</td><td data-l="Neden">Windows 11 test bilgisayarı</td></tr>
+<tr><td data-l="Karar">İşlev düzeyi</td><td data-l="Değer">2016 (<code>WinThreshold</code>)</td><td data-l="Neden">En uyumlu</td></tr>
+</tbody></table></div>
+<div class="note"><code>sAMAccountName</code>, UPN ve e-posta adresini düz ASCII olarak tutun (<code>jose.alvarez</code>, <code>josé.álvarez</code> değil). Aksanlı karakterler yalnızca <code>displayName</code>, <code>givenName</code>, <code>sn</code> özniteliklerine yazılır.</div>
+
+<h3 id="build-part-2-build-the-lab-hyper-v">Kısım 2 · Laboratuvarı kurma (Hyper-V)</h3>
+<p>16 GB+ RAM, ~150 GB disk ve yerel yönetici hakları gerekir. Yönetilen bir iş dizüstü bilgisayarı Hyper-V'yi engelleyebilir. Windows Server 2025 ve Windows 11 Enterprise değerlendirme ISO'larını Microsoft Evaluation Center'dan indirin.</p>
+<div class="cb"><span class="on">HOST (yönetici) · Hyper-V'yi etkinleştirin, ardından yeniden başlatın</span><pre>Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All</pre></div>
+<div class="cb"><span class="on">HOST (yönetici) · NAT'lı özel laboratuvar anahtarı</span><pre>New-VMSwitch -SwitchName "LabNAT" -SwitchType Internal
+New-NetIPAddress -IPAddress 10.10.10.1 -PrefixLength 24 -InterfaceAlias "vEthernet (LabNAT)"
+New-NetNat -Name "LabNAT" -InternalIPInterfaceAddressPrefix 10.10.10.0/24</pre></div>
+<div class="cb"><span class="on">HOST · DC01'i oluşturun (DC02, SYNC01, CLIENT01 için tekrarlayın)</span><pre>$iso = "C:\ISO\WindowsServer2025.iso"
+New-VM -Name DC01 -Generation 2 -MemoryStartupBytes 4GB -SwitchName LabNAT `
+       -NewVHDPath "C:\Hyper-V\DC01.vhdx" -NewVHDSizeBytes 60GB
+Set-VMProcessor -VMName DC01 -Count 2
+Add-VMDvdDrive  -VMName DC01 -Path $iso
+Set-VMFirmware  -VMName DC01 -FirstBootDevice (Get-VMDvdDrive -VMName DC01)
+Disable-VMIntegrationService -VMName DC01 -Name "Time Synchronization"
+Start-VM DC01</pre></div>
+<p>CLIENT01 için ayrıca <code>Set-VMKeyProtector -VMName CLIENT01 -NewLocalKeyProtector</code> ve <code>Enable-VMTPM -VMName CLIENT01</code> çalıştırın. Windows Server'ı <b>Desktop Experience</b> (Masaüstü Deneyimi) ile yükleyin. Her büyük adımdan sonra bir denetim noktası alın (yalnızca laboratuvarda; üretimdeki DC'leri asla geri almayın).</p>
+
+<h3 id="build-part-3-prepare-dc01">Kısım 3 · DC01'i hazırlama</h3>
+<p>Statik IP, son ad ve doğru saat, yükseltmeden <b>önce</b>.</p>
+<div class="cb"><span class="on">DC01</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.10 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 1.1.1.1   # temporary
+Set-TimeZone -Id "UTC"   # or your own zone: Get-TimeZone -ListAvailable
+Rename-Computer -NewName DC01 -Restart</pre></div>
+<p>Ardından Windows Update'i tamamen çalıştırın ve yeniden başlatın.</p>
+
+<h3 id="build-part-4-create-the-forest">Kısım 4 · Ormanı oluşturma</h3>
+<div class="cb"><span class="on">DC01 · rolü yükleyin</span><pre>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools</pre></div>
+<div class="cb"><span class="on">DC01 · ad.contoso.edu ormanını oluşturun</span><pre>Install-ADDSForest `
+  -DomainName "ad.contoso.edu" `
+  -DomainNetbiosName "CONTOSO" `
+  -ForestMode "WinThreshold" -DomainMode "WinThreshold" `
+  -InstallDns `
+  -SafeModeAdministratorPassword (Read-Host -AsSecureString "DSRM password") `
+  -Force</pre></div>
+<p>Bu, <code>ntds.dit</code>'i, SYSVOL'u ve AD ile tümleşik DNS bölgelerini oluşturur, DNS'i kendisine yönlendirir ve yeniden başlatır. <b>DSRM parolasını</b> güvenli bir yerde saklayın. <code>CONTOSO\Administrator</code> olarak oturum açın.</p>
+
+<h3 id="build-part-5-verify-health">Kısım 5 · Sağlığı doğrulama</h3>
+<div class="cb"><span class="on">DC01</span><pre>Get-ADDomain | Select-Object DNSRoot, NetBIOSName, PDCEmulator, DomainMode
+Get-ADForest | Select-Object Name, ForestMode, SchemaMaster
+netdom query fsmo
+dcdiag /q
+nslookup -type=SRV _ldap._tcp.dc._msdcs.ad.contoso.edu
+Get-Service NTDS, DNS, Netlogon, KDC | Format-Table Name, Status</pre></div>
+
+<h3 id="build-part-6-dns">Kısım 6 · DNS</h3>
+<div class="cb"><span class="on">DC01 · ileticiler, ters bölge, temizleme</span><pre>Set-DnsServerForwarder -IPAddress 1.1.1.1, 8.8.8.8
+Add-DnsServerPrimaryZone -NetworkId "10.10.10.0/24" -ReplicationScope Forest
+Set-DnsServerScavenging -ScavengingState $true -ScavengingInterval 7.00:00:00 -ApplyOnAllZones
+Set-DnsServerZoneAging -Name "ad.contoso.edu" -Aging $true</pre></div>
+<div class="note"><b>Altın kural:</b> etki alanının her üyesi DNS'ini 8.8.8.8'e değil, <b>yalnızca DC'lere</b> yönlendirir.</div>
+
+<h3 id="build-part-7-time-sync">Kısım 7 · Saat eşitlemesi</h3>
+<p>Kerberos 5 dakikadan fazla saat sapmasında başarısız olur. Yalnızca PDC Emulator dış kaynakla eşitlenir.</p>
+<div class="cb"><span class="on">DC01 (PDC Emulator)</span><pre>w32tm /config /manualpeerlist:"0.pool.ntp.org 1.pool.ntp.org" /syncfromflags:manual /reliable:yes /update
+Restart-Service w32time
+w32tm /query /status</pre></div>
+
+<h3 id="build-part-8-dhcp-optional">Kısım 8 · DHCP (isteğe bağlı)</h3>
+<div class="cb"><span class="on">DC01</span><pre>Install-WindowsFeature DHCP -IncludeManagementTools
+Add-DhcpServerInDC -DnsName "dc01.ad.contoso.edu" -IPAddress 10.10.10.10
+Add-DhcpServerv4Scope -Name "Lab" -StartRange 10.10.10.100 -EndRange 10.10.10.200 -SubnetMask 255.255.255.0
+Set-DhcpServerv4OptionValue -ScopeId 10.10.10.0 -Router 10.10.10.1 -DnsServer 10.10.10.10,10.10.10.11 -DnsDomain "ad.contoso.edu"</pre></div>
+
+<h3 id="build-part-9-second-dc">Kısım 9 · İkinci DC</h3>
+<p>DC02'yi Kısım 3'teki gibi hazırlayın (IP .11, DNS → 10.10.10.10), ardından:</p>
+<div class="cb"><span class="on">DC02</span><pre>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+Install-ADDSDomainController `
+  -DomainName "ad.contoso.edu" `
+  -InstallDns `
+  -Credential (Get-Credential "CONTOSO\Administrator") `
+  -SafeModeAdministratorPassword (Read-Host -AsSecureString "DSRM password") `
+  -Force</pre></div>
+<p>Yeniden başlatmadan sonra her DC önce ortağını, sonra kendisini gösterir:</p>
+<div class="cb"><span class="on">DC01</span><pre>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.11, 127.0.0.1</pre></div>
+<div class="cb"><span class="on">DC02</span><pre>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10, 127.0.0.1</pre></div>
+<div class="cb"><span class="on">DC01 · çoğaltma sağlığı</span><pre>repadmin /replsummary
+repadmin /showrepl</pre></div>
+
+<h3 id="build-part-10-sites">Kısım 10 · Siteler</h3>
+<div class="cb"><span class="on">DC01</span><pre>Get-ADReplicationSite "Default-First-Site-Name" | Rename-ADObject -NewName "Main-Campus"
+New-ADReplicationSubnet -Name "10.10.10.0/24" -Site "Main-Campus"</pre></div>
+
+<h3 id="build-part-11-ou-structure">Kısım 11 · OU yapısı</h3>
+<div class="tree">ad.contoso.edu
+└── CONTOSO
+    ├── Users
+    │   ├── Staff          ← name@contoso.edu
+    │   ├── Students       ← studentno@students.contoso.edu
+    │   └── Disabled       ← ayrılanlar/mezunlar (eşitlenmez)
+    ├── Groups
+    ├── Computers
+    │   ├── Staff-PCs
+    │   └── Lab-PCs
+    ├── Servers
+    ├── ServiceAccounts
+    └── Admins             ← ayrıcalıklı hesaplar</div>
+<div class="cb"><span class="on">DC01 · OU ağacını oluşturun</span><pre>$root = "DC=ad,DC=contoso,DC=edu"
+New-ADOrganizationalUnit -Name "CONTOSO" -Path $root
+$base = "OU=CONTOSO,$root"
+"Users","Groups","Computers","Servers","ServiceAccounts","Admins" | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path $base }
+"Staff","Students","Disabled" | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path "OU=Users,$base" }
+"Staff-PCs","Lab-PCs"         | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path "OU=Computers,$base" }
+redircmp "OU=Computers,$base"
+redirusr "OU=Users,$base"</pre></div>
+<p>OU'ları organizasyon şemasına göre değil, <b>ilkeyi nasıl uyguladığınıza ve hakları nasıl devrettiğinize</b> göre tasarlayın.</p>
+
+<h3 id="build-part-12-upn-suffixes">Kısım 12 · UPN sonekleri</h3>
+<div class="cb"><span class="on">DC01</span><pre>Get-ADForest | Set-ADForest -UPNSuffixes @{Add="contoso.edu","students.contoso.edu"}
+(Get-ADForest).UPNSuffixes</pre></div>
+
+<h3 id="build-part-13-groups-agdlp">Kısım 13 · Gruplar (AGDLP)</h3>
+<p><b>A</b>ccounts (hesaplar) → <b>G</b>lobal gruplar (role göre kişiler) → <b>D</b>omain <b>L</b>ocal gruplar (tek bir kaynağa erişim) → <b>P</b>ermissions (izinler).</p>
+<div class="cb"><span class="on">DC01</span><pre>$g = "OU=Groups,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+New-ADGroup -Name "GG-Staff"      -GroupScope Global -GroupCategory Security -Path $g
+New-ADGroup -Name "GG-Students"   -GroupScope Global -GroupCategory Security -Path $g
+New-ADGroup -Name "M365-Staff"    -GroupScope Global -GroupCategory Security -Path $g
+New-ADGroup -Name "M365-Students" -GroupScope Global -GroupCategory Security -Path $g
+New-ADGroup -Name "DL-Share-Exams-RW" -GroupScope DomainLocal -GroupCategory Security -Path $g
+Add-ADGroupMember "DL-Share-Exams-RW" -Members "GG-Staff"</pre></div>
+
+<h3 id="build-part-14-create-users">Kısım 14 · Kullanıcı oluşturma</h3>
+<div class="cb"><span class="on">DC01 · tek bir personel</span><pre>New-ADUser -Name "Alex Morgan" -GivenName "Alex" -Surname "Morgan" -DisplayName "Alex Morgan" `
+  -SamAccountName "alex.morgan" -UserPrincipalName "alex.morgan@contoso.edu" `
+  -EmailAddress "alex.morgan@contoso.edu" -Department "Computer Science" -Title "Assistant Professor" `
+  -Path "OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -AccountPassword (Read-Host -AsSecureString "Initial password") -ChangePasswordAtLogon $true -Enabled $true
+Set-ADUser "alex.morgan" -Add @{proxyAddresses = "SMTP:alex.morgan@contoso.edu"}
+Add-ADGroupMember "GG-Staff"   -Members "alex.morgan"
+Add-ADGroupMember "M365-Staff" -Members "alex.morgan"</pre></div>
+<div class="cb"><span class="on">DC01 · students.csv'den toplu öğrenci (StudentNo,FirstName,LastName)</span><pre>Add-Type -AssemblyName System.Web
+$ou = "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+$out = foreach ($s in Import-Csv C:\Import\students.csv) {
+    $upn = "$($s.StudentNo)@students.contoso.edu"
+    $pwd = [System.Web.Security.Membership]::GeneratePassword(14, 2)
+    New-ADUser -Name "$($s.FirstName) $($s.LastName) ($($s.StudentNo))" `
+      -GivenName $s.FirstName -Surname $s.LastName -DisplayName "$($s.FirstName) $($s.LastName)" `
+      -SamAccountName $s.StudentNo -UserPrincipalName $upn -EmailAddress $upn -EmployeeID $s.StudentNo `
+      -Path $ou -AccountPassword (ConvertTo-SecureString $pwd -AsPlainText -Force) `
+      -ChangePasswordAtLogon $true -Enabled $true
+    Set-ADUser $s.StudentNo -Add @{proxyAddresses = "SMTP:$upn"}
+    Add-ADGroupMember "GG-Students"   -Members $s.StudentNo
+    Add-ADGroupMember "M365-Students" -Members $s.StudentNo
+    [pscustomobject]@{StudentNo = $s.StudentNo; UPN = $upn; InitialPassword = $pwd}
+}
+$out | Export-Csv C:\Import\initial-passwords.csv -NoTypeInformation -Encoding UTF8</pre></div>
+<ul>
+<li><code>sAMAccountName</code> en fazla 20 karakterdir.</li>
+<li>CSV <b>UTF-8</b> olmalıdır, yoksa aksanlı karakterler bozulur.</li>
+<li>Parola çıktı dosyası hassastır: dağıtın, ardından silin.</li>
+<li>Üretimde bu işlem genellikle öğrenci bilgi sisteminden veya İK sisteminden otomatik yapılır.</li>
+</ul>
+<div class="cb"><span class="on">DC01 · kullanıcıları inceleyin</span><pre>Get-ADUser -Filter * -SearchBase "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Properties mail, proxyAddresses |
+  Select-Object SamAccountName, UserPrincipalName, mail, @{n='proxy';e={$_.proxyAddresses -join ';'}}</pre></div>
+<p>Grafik arabirim: <code>dsa.msc</code> (Attribute Editor / Öznitelik Düzenleyicisi için View → Advanced Features / Görünüm → Gelişmiş Özellikler seçeneğini açın) veya <code>dsac.exe</code>.</p>
+
+<h3 id="build-part-15-password-policies">Kısım 15 · Parola ilkeleri</h3>
+<div class="cb"><span class="on">DC01 · etki alanı genelinde ilke</span><pre>Set-ADDefaultDomainPasswordPolicy -Identity "ad.contoso.edu" `
+  -MinPasswordLength 12 -ComplexityEnabled $true -PasswordHistoryCount 12 `
+  -LockoutThreshold 10 -LockoutDuration 00:15:00 -LockoutObservationWindow 00:15:00
+Get-ADDefaultDomainPasswordPolicy</pre></div>
+<div class="cb"><span class="on">DC01 · yöneticiler için daha sıkı ayrıntılı parola ilkesi</span><pre>New-ADFineGrainedPasswordPolicy -Name "PSO-Admins" -Precedence 10 -MinPasswordLength 16 `
+  -ComplexityEnabled $true -LockoutThreshold 5 -LockoutDuration 00:30:00 -LockoutObservationWindow 00:30:00 `
+  -PasswordHistoryCount 24 -MaxPasswordAge 180.00:00:00 -MinPasswordAge 1.00:00:00 -ReversibleEncryptionEnabled $false
+Add-ADFineGrainedPasswordPolicySubject "PSO-Admins" -Subjects "Domain Admins"</pre></div>
+
+<h3 id="build-part-16-join-a-client-pc">Kısım 16 · Bir istemci bilgisayarı katma</h3>
+<div class="cb"><span class="on">CLIENT01 (yönetici)</span><pre>Resolve-DnsName ad.contoso.edu
+Add-Computer -DomainName "ad.contoso.edu" -NewName "LAB-PC01" `
+  -OUPath "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -Credential (Get-Credential "CONTOSO\Administrator") -Restart</pre></div>
+<div class="cb"><span class="on">CLIENT01 · alex.morgan@contoso.edu olarak oturum açtıktan sonra</span><pre>whoami /upn
+whoami /groups
+nltest /dsgetdc:ad.contoso.edu
+klist</pre></div>
+
+<h3 id="build-part-17-group-policy">Kısım 17 · Grup İlkesi</h3>
+<p>GPO, bir OU'ya <b>bağlanan</b> bir ayarlar paketidir. Bilgisayar ayarları açılışta, kullanıcı ayarları oturum açarken uygulanır. Öncelik: Yerel → Site → Etki alanı → OU (en yakın olan kazanır).</p>
+<div class="cb"><span class="on">DC01 · laboratuvar bilgisayarlarında oturum açma bildirimi</span><pre>$ou = "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+New-GPO -Name "Lab-PCs Baseline" | New-GPLink -Target $ou
+$key = "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System"
+Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key $key -ValueName "LegalNoticeCaption" -Type String -Value "Contoso University"
+Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key $key -ValueName "LegalNoticeText"    -Type String -Value "This computer is for authorized use only."</pre></div>
+<div class="cb"><span class="on">CLIENT01</span><pre>gpupdate /force
+gpresult /r</pre></div>
+
+<h3 id="build-part-18-secure-it-from-day-one">Kısım 18 · İlk günden güvenli hâle getirme</h3>
+<ol>
+<li><b>Ayrı yönetici hesapları:</b> günlük <code>alex.morgan</code> normal bir kullanıcıdır; <code>adm-alex.morgan</code> (<code>OU=Admins</code> içinde) ise Domain Admin'dir.</li>
+<li><b>Yerleşik Administrator:</b> kasada saklanan uzun, rastgele bir parola; yalnızca acil durumlar için.</li>
+<li><b>AD Geri Dönüşüm Kutusu</b> (aşağıda).</li>
+<li>Benzersiz yerel yönetici parolaları için <b>Windows LAPS</b> (2. Bölüm).</li>
+<li>Yöneticiler için <b>Protected Users</b> grubu.</li>
+<li><b>Sağlamlaştırma:</b> SMBv1 yok, DC'lerde yazdırma biriktiricisi yok, LDAP imzalama, gelişmiş denetim ilkesi, DC'lerde başka hiçbir şey yüklü değil.</li>
+<li><b>Katmanlama:</b> DC'ler Tier 0'dır; yöneticileri normal bilgisayarlarda asla oturum açmaz.</li>
+</ol>
+<div class="cb"><span class="on">DC01 · AD Geri Dönüşüm Kutusu'nu etkinleştirin</span><pre>Enable-ADOptionalFeature "Recycle Bin Feature" -Scope ForestOrConfigurationSet -Target "ad.contoso.edu" -Confirm:$false</pre></div>
+
+<h3 id="build-part-19-backup">Kısım 19 · Yedekleme</h3>
+<div class="cb"><span class="on">DC01 · ikinci disk E:'ye sistem durumu</span><pre>Install-WindowsFeature Windows-Server-Backup
+wbadmin start systemstatebackup -backupTarget:E: -quiet</pre></div>
+<p><b>Yetkili olmayan geri yükleme:</b> çöken bir DC geri gelir ve eksiklerini tamamlar. <b>Yetkili geri yükleme:</b> geri yüklenen kopyanın kazanması gerekir (ör. silinmiş bir OU). Geri Dönüşüm Kutusu ile silmelerin çoğu <code>Restore-ADObject</code> ile düzeltilir.</p>
+
+<h3 id="build-part-20-daily-operations">Kısım 20 · Günlük işlemler</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Görev</th><th>Komut</th></tr></thead>
+<tbody>
+<tr><td data-l="Görev">DC sağlığı</td><td data-l="Komut"><code>dcdiag /e /q</code></td></tr>
+<tr><td data-l="Görev">Çoğaltma</td><td data-l="Komut"><code>repadmin /replsummary</code></td></tr>
+<tr><td data-l="Görev">Kilitlenen kullanıcılar</td><td data-l="Komut"><code>Search-ADAccount -LockedOut</code> → <code>Unlock-ADAccount</code></td></tr>
+<tr><td data-l="Görev">Parola sıfırlama</td><td data-l="Komut"><code>Set-ADAccountPassword user -Reset</code></td></tr>
+<tr><td data-l="Görev">Eskimiş bilgisayarlar (90 gün)</td><td data-l="Komut"><code>Search-ADAccount -ComputersOnly -AccountInactive -TimeSpan 90.00:00:00</code></td></tr>
+<tr><td data-l="Görev">Ayrılan / mezun</td><td data-l="Komut"><code>Disable-ADAccount</code>, <code>OU=Disabled</code>'a taşıyın</td></tr>
+<tr><td data-l="Görev">Domain Admins</td><td data-l="Komut"><code>Get-ADGroupMember "Domain Admins" -Recursive</code></td></tr>
+</tbody></table></div>
+
+<h3 id="build-part-21-ready-for-microsoft-365">Kısım 21 · Microsoft 365'e hazır</h3>
+<ol>
+<li>Eşitlenen her kullanıcının doğrulanmış bir etki alanında UPN'si, ayrıca <code>mail</code> ve <code>proxyAddresses</code> değerleri vardır.</li>
+<li>Yinelenenleri ve hatalı karakterleri yakalamak için Microsoft'un <b>IdFix</b> aracını çalıştırın.</li>
+<li>SYNC01'i kurun (DC değil, üye sunucu), Entra Connect Sync'i Password Hash Sync ile yükleyin, yalnızca Staff, Students ve Groups'u eşitleyin. Disabled veya Admins <b>değil</b>.</li>
+<li>Lisansları <code>M365-Staff</code> / <code>M365-Students</code> gruplarına atayın.</li>
+</ol>
+
+<h3 id="build-common-beginner-mistakes">Yeni başlayanların sık yaptığı hatalar</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Belirti</th><th>Olağan neden</th></tr></thead>
+<tbody>
+<tr><td data-l="Belirti">Katılırken "DC could not be contacted"</td><td data-l="Neden">İstemcinin DNS'i yönlendiriciyi veya 8.8.8.8'i gösteriyor</td></tr>
+<tr><td data-l="Belirti">Kerberos / saat hataları</td><td data-l="Neden">5 dakikadan fazla saat sapması</td></tr>
+<tr><td data-l="Belirti">GPO uygulanmıyor</td><td data-l="Neden">Yanlış OU'ya bağlanmış veya nesne varsayılan Computers kapsayıcısında</td></tr>
+<tr><td data-l="Belirti">Yeniden başlatmadan sonra çoğaltma hataları</td><td data-l="Neden">DC'nin DNS'i yalnızca kendisini gösteriyor veya DC bir denetim noktasından geri alınmış</td></tr>
+<tr><td data-l="Belirti">Kullanıcılar @onmicrosoft.com olarak görünüyor</td><td data-l="Neden">UPN soneki kiracıda doğrulanmamış</td></tr>
+</tbody></table></div>
+<p><b>Öğrenme sırası:</b> ilk gün Kısım 2–7; ardından 9, 11, 14–17; sonra 18–19. Ardından hepsini ezbere yeniden kurun.</p>
+</section>
+<section id="laps" class="chapter">
+<span class="chnum">2. Bölüm</span>
+<h2 id="laps-title"><code>.\administrator</code> olarak yükleme: UAC, yerel hesaplar ve LAPS</h2>
+<p>Standart bir kullanıcı bir şey yüklediğinde UAC başka birinin kimlik bilgilerini ister. <code>.\administrator</code>, yalnızca o bilgisayarda bulunan <b>yerel</b> Administrator hesabıdır. BT çalışanı parolayı "omuz üstünden" yazar.</p>
+
+<h3 id="laps-local-vs-domain-accounts">Yerel ve etki alanı hesapları</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Yerel hesap</th><th>Etki alanı hesabı</th></tr></thead>
+<tbody>
+<tr><td data-l="">Saklandığı yer</td><td data-l="Yerel">Bilgisayarın kendi SAM'i</td><td data-l="Etki alanı">DC'lerdeki AD</td></tr>
+<tr><td data-l="">Bulunduğu yer</td><td data-l="Yerel">Yalnızca o makine</td><td data-l="Etki alanı">Etki alanına katılmış her makine</td></tr>
+<tr><td data-l="">Yazılışı</td><td data-l="Yerel"><code>.\administrator</code>, <code>LAB-PC01\administrator</code></td><td data-l="Etki alanı"><code>CONTOSO\alex.morgan</code></td></tr>
+<tr><td data-l="">Çevrimdışı çalışır mı?</td><td data-l="Yerel">Evet</td><td data-l="Etki alanı">Yalnızca önbelleğe alınmış kimlik bilgileriyle</td></tr>
+<tr><td data-l="">Yöneten</td><td data-l="Yerel">Her bilgisayar (veya LAPS)</td><td data-l="Etki alanı">Merkezi olarak AD</td></tr>
+</tbody></table></div>
+<p><b><code>.</code> "bu bilgisayar" anlamına gelir.</b> Etki alanındaki bir bilgisayarda yalın <code>administrator</code> genellikle <code>CONTOSO\administrator</code> demektir; bu, farklı parolaya sahip farklı bir hesaptır.</p>
+
+<h3 id="laps-who-is-an-admin-on-a-domain-pc">Etki alanındaki bir bilgisayarda kimler yöneticidir?</h3>
+<div class="tree">LAB-PC01\Administrators
+  ├── LAB-PC01\Administrator     ← yerleşik yerel hesap (SID -500 ile biter)
+  ├── CONTOSO\Domain Admins      ← etki alanına katılırken eklenir
+  └── (bazen bilgisayarı etki alanına katan kişi)</div>
+<div class="cb"><span class="on">CLIENT · yerel yöneticileri görün</span><pre>Get-LocalGroupMember -Group "Administrators"
+Get-LocalUser | Select-Object Name, Enabled, SID</pre></div>
+
+<h3 id="laps-what-happens-at-the-uac-prompt">UAC isteminde ne olur?</h3>
+<div class="tree">Kullanıcı (standart) setup.exe'yi çalıştırır
+  → yükleyici yönetici hakkı ister
+  → UAC bir KİMLİK BİLGİSİ istemi gösterir (Evet/Hayır değil)
+  → .\administrator + parola yazarsınız
+  → LSA YEREL SAM'i denetler (DC gerekmez)
+  → LAB-PC01\Administrator için yeni oturum açma oturumu + belirteç
+  → setup.exe, Alex'in masaüstünde Administrator OLARAK çalışır</div>
+<ul>
+<li><b>Kullanıcı başına yükleyiciler Administrator profiline yüklenir</b> (<code>AppData</code>, <code>HKCU</code>); bu yüzden Alex uygulamayı göremez. Makine genelinde / MSI yükleyiciyi kullanın.</li>
+<li><b>Eşlenmiş sürücüler (H:, S:) yükseltilmiş yükleyiciye görünmez.</b> Yerel olarak kopyalayın veya bir UNC yolu kullanın.</li>
+<li>Yerleşik Administrator (RID 500) varsayılan olarak Admin Approval Mode (Yönetici Onay Modu) ile sınırlanmaz ve Windows 10/11 onu kutudan çıktığı hâliyle devre dışı bırakır.</li>
+</ul>
+
+<h3 id="laps-the-danger-the-same-password-everywhere">Tehlike: her yerde aynı parola</h3>
+<ol>
+<li>Saldırgan <b>bir</b> bilgisayarda yönetici hakkı elde eder.</li>
+<li>SAM'den yerel parola <b>karmasını</b> (hash) çıkarır.</li>
+<li>Aynı karmaya sahip diğer her bilgisayara <b>pass-the-hash</b> yapar; kırmaya gerek yoktur.</li>
+<li>Bir Domain Admin'in oturum açtığı bir bilgisayar bulur, o kimlik bilgilerini çalar: <span class="slab">tüm etki alanı kaybedilir.</span></li>
+</ol>
+
+<h3 id="laps-the-fix-windows-laps">Çözüm: Windows LAPS</h3>
+<p>Windows 10/11 ve Server 2019+ içinde yerleşiktir. Her bilgisayar otomatik olarak değiştirilen, AD'de saklanan ve yalnızca yetkili personelin okuyabildiği <b>benzersiz, rastgele bir yerel yönetici parolası</b> alır.</p>
+<div class="cb"><span class="on">DC01 · 1. adım: AD'yi hazırlayın</span><pre>Update-LapsADSchema -Confirm:$false
+Set-LapsADComputerSelfPermission -Identity "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<div class="cb"><span class="on">DC01 · 2. adım: yardım masası parolaları okuyabilir</span><pre>New-ADGroup -Name "GG-Helpdesk" -GroupScope Global -GroupCategory Security -Path "OU=Groups,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+Set-LapsADReadPasswordPermission -Identity "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -AllowedPrincipals "CONTOSO\GG-Helpdesk"</pre></div>
+<h4>3. adım: OU=Computers'a bağlı "LAPS Policy" GPO'su</h4>
+<p>Computer Configuration → Policies → Administrative Templates → System → LAPS (Bilgisayar Yapılandırması → İlkeler → Yönetim Şablonları → Sistem → LAPS):</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Ayar</th><th>Değer</th></tr></thead>
+<tbody>
+<tr><td data-l="Ayar">Password backup directory (Parola yedekleme dizini)</td><td data-l="Değer">Enabled → Active Directory</td></tr>
+<tr><td data-l="Ayar">Password Settings (Parola Ayarları)</td><td data-l="Değer">Tüm karakter türleri, uzunluk 20, süre 30 gün</td></tr>
+<tr><td data-l="Ayar">Post-authentication actions (Kimlik doğrulama sonrası eylemler)</td><td data-l="Değer"><b>Reset password and log off</b>, yetkisiz kullanım süresi 8 saat</td></tr>
+<tr><td data-l="Ayar">Account to manage (Yönetilecek hesap)</td><td data-l="Değer">Boş = yerleşik Administrator veya özel bir ad</td></tr>
+</tbody></table></div>
+<p>Asıl önemli olan kimlik doğrulama sonrası eylemlerdir: yardım masası parolayı kullandığında LAPS onu yetkisiz kullanım süresinden sonra atar; böylece yazılırken izleyen bir kullanıcı onu yeniden kullanamaz.</p>
+<div class="cb"><span class="on">CLIENT (yönetici) · 4. adım: uygulayın ve kontrol edin</span><pre>gpupdate /force
+Invoke-LapsPolicyProcessing
+Get-WinEvent -LogName "Microsoft-Windows-LAPS/Operational" -MaxEvents 10 | Format-Table TimeCreated, Id, Message -Wrap</pre></div>
+<div class="cb"><span class="on">DC01 · bir parolayı okuyun (GG-Helpdesk veya Domain Admin)</span><pre>Get-LapsADPassword -Identity "LAB-PC01" -AsPlainText</pre></div>
+<div class="cb"><span class="on">DC01 · parola değişimini zorlayın</span><pre>Set-LapsADPasswordExpirationTime -Identity "LAB-PC01"</pre></div>
+<p>ADUC da bilgisayar nesnesinde bir <b>LAPS sekmesi</b> gösterir; bu sekmede parola ve <i>Expire now</i> (Şimdi süresini doldur) düğmesi bulunur.</p>
+
+<h3 id="laps-alternative-a-domain-group-for-workstation-admins">Alternatif: iş istasyonu yöneticileri için bir etki alanı grubu</h3>
+<p>GPO → Computer Configuration → Preferences → Control Panel Settings → Local Users and Groups (Bilgisayar Yapılandırması → Tercihler → Denetim Masası Ayarları → Yerel Kullanıcılar ve Gruplar) → <b>Administrators (built-in)</b>, eylem Update, <code>CONTOSO\GG-Workstation-Admins</code> ekleyin. Yardım masası çalışanı bundan sonra kendi <code>CONTOSO\adm-ws-sam</code> hesabını yazar; bu da denetlenebilir.</p>
+<div class="note warn"><b>Normal bir bilgisayarda asla Domain Admin parolası yazmayın.</b> İş istasyonları için yalnızca ayrı <code>adm-ws-</code> hesapları kullanın.</div>
+
+<h3 id="laps-better-long-term-users-don-t-install-at-all">Uzun vadede daha iyisi: kullanıcılar hiç yükleme yapmaz</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Yöntem</th><th>Nasıl çalışır</th></tr></thead>
+<tbody>
+<tr><td data-l="Yöntem">GPO Software Installation (Yazılım Yükleme)</td><td data-l="Nasıl">Bir OU'ya MSI atayın; açılışta yüklenir</td></tr>
+<tr><td data-l="Yöntem">Intune + Company Portal (Şirket Portalı)</td><td data-l="Nasıl">Onaylı uygulamalar self servis, SYSTEM olarak yüklenir, parola gerekmez</td></tr>
+<tr><td data-l="Yöntem">Configuration Manager</td><td data-l="Nasıl">Software Center (Yazılım Merkezi) ile şirket içi kurumsal seçenek</td></tr>
+<tr><td data-l="Yöntem">Endpoint Privilege Mgmt</td><td data-l="Nasıl">Onaylı tek bir uygulamayı yönetici parolası olmadan yükseltir</td></tr>
+<tr><td data-l="Yöntem">UAC ilkesi</td><td data-l="Nasıl">Öğrenci laboratuvarı bilgisayarlarında "Behavior of the elevation prompt for standard users" (Standart kullanıcılar için yükseltme isteminin davranışı) = Automatically deny (Otomatik olarak reddet)</td></tr>
+</tbody></table></div>
+
+<h3 id="laps-related-commands">İlgili komutlar</h3>
+<div class="cb"><span class="on">CLIENT · yönetici PowerShell penceresi (kimlik bilgisi ister)</span><pre>Start-Process powershell -Verb RunAs</pre></div>
+<div class="cb"><span class="on">CLIENT · farklı kullanıcı olarak çalıştırma (tek başına UAC yükseltmesi yapmaz)</span><pre>runas /user:.\Administrator "cmd.exe"</pre></div>
+<p><b>Shift + sağ tıklama → Run as different user</b> (Farklı kullanıcı olarak çalıştır) hesabı değiştirir; <b>Run as administrator</b> (Yönetici olarak çalıştır) yükseltir. Yükseltilmiş pencerede <code>whoami</code>, <code>lab-pc01\administrator</code> gösterir.</p>
+</section>
+<section id="hybrid" class="chapter">
+<span class="chnum">3. Bölüm</span>
+<h2 id="hybrid-title">Şirket içi AD'yi Microsoft 365'e bağlama</h2>
+<p>Her iki e-posta etki alanı da <b>tek bir kiracıda</b> bulunur. Kurulum yedi adımdır; çoğu kişinin hata yaptığı yer 2. adımdır.</p>
+
+<h3 id="hybrid-1-verify-both-domains-in-the-tenant">1. Her iki etki alanını kiracıda doğrulayın</h3>
+<p>Microsoft 365 admin center (Microsoft 365 yönetim merkezi) → <b>Settings → Domains</b> (Ayarlar → Etki alanları) → <code>contoso.edu</code> ve <code>students.contoso.edu</code> ekleyin. Sahipliği, her birinin size verdiği TXT kaydını DNS'te yayımlayarak kanıtlayın.</p>
+
+<h3 id="hybrid-2-make-the-upn-match-the-email-address">2. UPN'yi e-posta adresiyle eşleştirin</h3>
+<p>AD etki alanı tam olarak <code>contoso.edu</code> değilse (örneğin <code>ad.contoso.edu</code> veya <code>contoso.local</code>):</p>
+<ul>
+<li>Her iki etki alanını <b>alternatif UPN soneki</b> olarak ekleyin (AD Domains and Trusts → Properties / Active Directory Etki Alanları ve Güvenleri → Özellikler).</li>
+<li>Personel UPN'si <code>name@contoso.edu</code>, öğrenciler <code>studentno@students.contoso.edu</code>.</li>
+<li><code>mail</code> değerini aynı adrese, <code>proxyAddresses</code> değerini <code>SMTP:name@contoso.edu</code> olarak ayarlayın (büyük harfli <code>SMTP:</code> = birincil adres).</li>
+</ul>
+<div class="note warn">Bir UPN kiracıda doğrulanmamış bir sonek kullanıyorsa kullanıcı bulutta <code>xxx@yourtenant.onmicrosoft.com</code> olarak görünür. Bu en yaygın hatadır.</div>
+
+<h3 id="hybrid-3-organise-ad-into-ous-and-groups">3. AD'yi OU'lar ve gruplar hâlinde düzenleyin</h3>
+<ul>
+<li><code>OU=Staff</code> ve <code>OU=Students</code>; hizmet hesaplarını bunların dışında tutun.</li>
+<li>5. adımdaki lisanslama için <code>M365-Staff</code> ve <code>M365-Students</code> güvenlik grupları.</li>
+</ul>
+
+<h3 id="hybrid-4-install-entra-connect-sync">4. Entra Connect Sync'i yükleyin</h3>
+<ul>
+<li>Etki alanına katılmış üye sunucu, Windows Server 2016 veya sonrası (tercihen 2022/2025). Bir DC üzerinde de çalışabilir, ancak üye sunucu daha iyidir.</li>
+<li>Kurulum, bir <b>şirket içi Enterprise Admin</b> ve bir <b>bulut Hybrid Identity Admin veya Global Admin</b> gerektirir. Yalnızca giden HTTPS; gelen bağlantı noktası yok.</li>
+</ul>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Sihirbaz ayarı</th><th>Öneri</th></tr></thead>
+<tbody>
+<tr><td data-l="Ayar">Oturum açma yöntemi</td><td data-l="Öneri"><b>Password Hash Sync</b> + <b>Seamless SSO</b>. Basittir ve şirket içi çökse bile oturum açma çalışmaya devam eder. PTA ve AD FS ek altyapı gerektirir.</td></tr>
+<tr><td data-l="Ayar">OU filtreleme</td><td data-l="Öneri">Yalnızca Staff, Students ve lisans grupları</td></tr>
+<tr><td data-l="Ayar">Kaynak bağlantısı (source anchor)</td><td data-l="Öneri"><code>ms-DS-ConsistencyGuid</code> (varsayılan)</td></tr>
+<tr><td data-l="Ayar">İsteğe bağlı özellikler</td><td data-l="Öneri">Buluttaki self servis sıfırlamanın AD'yi güncellemesi için <b>Password writeback</b> (Entra ID P1 gerekir; A3/A5'e dâhildir)</td></tr>
+</tbody></table></div>
+<p>Ardından her 30 dakikada bir eşitler. Eşitlenen kullanıcılar <b>AD'de yönetilir</b>: adları ve parolaları portalda değil, şirket içinde değiştirin.</p>
+
+<h3 id="hybrid-5-assign-licences">5. Lisansları atayın</h3>
+<ul>
+<li>Grup tabanlı lisanslama: öğretim üyeleri için <code>M365-Staff</code> → Office 365 A1/A3; öğrenciler için <code>M365-Students</code> → A1 (veya A3 ya da ücretsiz "Microsoft 365 Apps for students" avantajı).</li>
+<li><span class="slab">Düz A1 = yalnızca web ve mobil Office.</span> Masaüstü Office uygulamaları A3 veya A5 gerektirir.</li>
+<li>Her kullanıcının bir <b>kullanım konumu</b> (iki harfli ülke kodu) olmalıdır: kiracı varsayılanını ayarlayın veya eşitleyin.</li>
+</ul>
+<p>Exchange içeren bir lisans, posta kutusunu Exchange Online'da oluşturur. OneDrive ve Teams de aynı şekilde gelir.</p>
+
+<h3 id="hybrid-6-mail-dns-for-each-domain">6. Her etki alanı için posta DNS'i</h3>
+<p><b>Her iki</b> etki alanı için: MX → <code>&lt;domain&gt;.mail.protection.outlook.com</code>, CNAME <code>autodiscover</code>, SPF <code>include:spf.protection.outlook.com</code>, DKIM (iki CNAME) ve DMARC. Hâlâ şirket içi Exchange çalıştırıyorsanız bu ayrı bir Exchange Hybrid projesidir.</p>
+
+<h3 id="hybrid-7-what-users-experience">7. Kullanıcılar ne yaşar?</h3>
+<p><code>name@contoso.edu</code> ve AD parolasıyla oturum açarlar; Office lisans üzerinden etkinleşir. Etki alanı bilgisayarlarının sessiz SSO alması için <b>Microsoft Entra hibrit katılımı</b> yapılandırın (Entra Connect bunu yapabilir).</p>
+
+<h3 id="hybrid-things-to-watch-in-a-university">Bir üniversitede dikkat edilecekler</h3>
+<ul>
+<li><b>Aynı zamanda öğrenci olan personel</b> (araştırma görevlileri) iki hesap ve iki lisans alır. Bunun kabul edilebilir olup olmadığına karar verin.</li>
+<li><b>Mezunlar:</b> devre dışı bırakmak veya eşitlenen OU'ların dışına taşımak lisansı ve sonunda posta kutusunu kaldırır. Erişimi ne kadar süre koruyacaklarına karar verin.</li>
+<li><b>İlk eşitlemeden önce aynı UPN/SMTP ile oluşturulmuş bulut hesapları</b> AD hesabıyla esnek eşleştirilir (soft match). Eşitlemeden önce kontrol edin.</li>
+<li><b>MFA telefon numaraları eşitlenmez.</b> AD'deki <code>mobile</code> asla bir MFA yöntemine dönüşmez; numaraları Graph üzerinden (<code>/users/{id}/authentication/phoneMethods</code>) yazın, örneğin öğrenci bilgi sisteminden.</li>
+<li><b>Entra Cloud Sync</b>, daha hafif, aracı tabanlı alternatif ve Microsoft'un stratejik yönüdür. Tek orman için uygundur; önce özellik sınırlamalarını kontrol edin.</li>
+</ul>
+</section>
+</article>
+<nav class="pager" aria-label="Daha fazla"><a href="index.html#path"><small>Adım adım öğrenin</small><b>← Öğrenme yolu</b></a><a class="next" href="stage-1.html"><small>Baştan başlayın</small><b>Aşama 1: Temeller →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Bu sayfada"><h2>Bu sayfada</h2><ol id="toc" data-levels="h2,h3"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University ve bu kurstaki tüm adlar, etki alanları, IP adresleri ve telefon numaraları kurgusaldır. Microsoft ile bağlantılı değildir ve Microsoft tarafından onaylanmamıştır. Komutlar Windows Server 2025, Windows 11 ve Microsoft Entra'yı hedefler.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Reference%3A%20&amp;page=tr%2Freference.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a> · Hazırlayan: <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AD Hybrid Lab · Apprendre Active Directory et Microsoft 365 par la pratique</title>
+<meta name="description" content="Un cours pratique et gratuit : construisez Active Directory de zéro dans un labo Hyper-V, sécurisez-le et connectez-le à Microsoft 365 avec Entra Connect. 10 étapes avec commandes, résultats attendus, dépannage et quiz.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AD Hybrid Lab · Apprendre Active Directory et Microsoft 365 par la pratique">
+<meta property="og:description" content="Un cours pratique et gratuit : construisez Active Directory de zéro dans un labo Hyper-V, sécurisez-le et connectez-le à Microsoft 365 avec Entra Connect. 10 étapes avec commandes, résultats attendus, dépannage et quiz.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/index.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/index.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/index.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/index.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/index.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/index.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/index.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Navigation principale"><a href="index.html#path">Parcours</a><a href="reference.html">Référence</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Langue : Français"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>FR</span></summary><ul><li><a href="../index.html" hreflang="en" lang="en">English</a></li><li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/index.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/index.html" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="../tr/index.html" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Basculer entre le thème clair et le thème sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<main id="main">
+<section class="band hero"><div class="wrap">
+<div>
+<h1>Apprenez Active Directory et Microsoft 365 <em>en les construisant</em></h1>
+<p class="lede">Un cours pratique et gratuit pour les apprenants en informatique. Vous construisez un petit réseau universitaire sur votre propre PC, étape par étape : contrôleurs de domaine, DNS, utilisateurs, stratégie de groupe, LAPS, sauvegardes et, pour finir, une connexion hybride à Microsoft 365.</p>
+<div class="cta"><a class="btn yel" href="stage-1.html">Commencer par l'étape 1 →</a><a class="btn ghost" href="#path">Voir le parcours d'apprentissage</a></div>
+<div class="stats"><div><b>10</b><span>étapes</span></div><div><b>6–8</b><span>semaines, quelques heures par jour</span></div><div><b>4</b><span>machines virtuelles</span></div><div><b>Gratuit</b><span>logiciels d'évaluation</span></div></div>
+</div>
+<div class="topo" role="img" aria-label="Réseau du labo : quatre machines virtuelles sur un réseau Hyper-V privé, connectées à Microsoft 365 via NAT">
+<div class="host">
+<div class="host-label">Votre PC · hôte Hyper-V</div>
+<div class="vms top">
+<div class="vm"><b>DC01</b><code>10.10.10.10</code><span>Contrôleur de domaine, DNS, DHCP</span></div>
+<div class="vm"><b>DC02</b><code>10.10.10.11</code><span>Second contrôleur de domaine, DNS</span></div>
+</div>
+<div class="switch">Commutateur LabNAT · 10.10.10.0/24</div>
+<div class="vms bottom">
+<div class="vm"><b>SYNC01</b><code>10.10.10.20</code><span>Entra Connect Sync</span></div>
+<div class="vm"><b>CLIENT01</b><code>DHCP</code><span>PC de test Windows 11</span></div>
+</div>
+<div class="host-foot">Domaine <code>ad.contoso.edu</code>, isolé de votre vrai réseau</div>
+</div>
+<div class="wire"><span>NAT vers Internet</span></div>
+<div class="cloud"><svg viewBox="0 0 46 32" aria-hidden="true"><path d="M13 29h22a9 9 0 0 0 1-18 12 12 0 0 0-23 3 8 8 0 0 0 0 15z" fill="none" stroke="#ffd84a" stroke-width="2.4" stroke-linejoin="round"/></svg><b>Microsoft 365</b><span>Entra ID<br>Exchange Online<br>Teams · OneDrive</span></div>
+</div>
+</div></section>
+
+<section class="band" id="path"><div class="wrap">
+<div class="sec-head"><div><h2>Le parcours d'apprentissage</h2><p>Suivez les étapes dans l'ordre. Chacune se termine par une vérification « Validé quand » ; ne passez pas à la suite tant qu'elle n'est pas réussie. Votre progression est enregistrée uniquement dans ce navigateur.</p></div>
+<div class="progress"><div class="bar"><i></i></div><small><span id="progress-label">0 étapes terminées sur 10</span><button id="progress-reset" type="button">Réinitialiser</button></small></div></div>
+<ol class="cards">
+<li class="card" data-n="1"><span class="num">1</span><h3><a href="stage-1.html">Les fondamentaux</a></h3><div class="meta">Pas de chapitre · environ 1 semaine</div><p>Adressage IP, masques de sous-réseau et passerelles. Types d'enregistrements DNS (A, CNAME, MX, TXT, SRV). Le rôle du DHCP. Les bases de Windows Server et de PowerShell.</p><p class="rw"><b>Validé quand</b> vous savez expliquer à quoi sert un enregistrement SRV et exécutez des cmdlets simples sans difficulté.</p><span class="tick" hidden>Terminée</span></li><li class="card" data-n="2"><span class="num">2</span><h3><a href="stage-2.html">Monter le labo</a></h3><div class="meta">Chapitre 1 · Parties 0–3 · environ 1 jour</div><p>Hyper-V avec un réseau NAT privé, quatre machines virtuelles et un premier serveur prêt à devenir contrôleur de domaine.</p><p class="rw"><b>Validé quand</b> DC01 a une IP statique, son nom définitif et le bon fuseau horaire.</p><span class="tick" hidden>Terminée</span></li><li class="card" data-n="3"><span class="num">3</span><h3><a href="stage-3.html">Votre premier contrôleur de domaine</a></h3><div class="meta">Chapitre 1 · Parties 4–7 · 2–3 jours</div><p>Créer la forêt, vérifier sa santé, configurer correctement le DNS et mettre en place la synchronisation de l'heure.</p><p class="rw"><b>Validé quand</b> <code>dcdiag /q</code> n'affiche rien et la recherche SRV de vos DC aboutit.</p><span class="tick" hidden>Terminée</span></li><li class="card" data-n="4"><span class="num">4</span><h3><a href="stage-4.html">Redondance</a></h3><div class="meta">Chapitre 1 · Parties 8–10 · 2–3 jours</div><p>DHCP, un second contrôleur de domaine, une réplication que vous pouvez prouver, et les sites.</p><p class="rw"><b>Validé quand</b> <code>repadmin /replsummary</code> affiche 0 échec et un utilisateur créé sur DC01 apparaît sur DC02.</p><span class="tick" hidden>Terminée</span></li><li class="card" data-n="5"><span class="num">5</span><h3><a href="stage-5.html">Objets de l'annuaire</a></h3><div class="meta">Chapitre 1 · Parties 11–14 · 3–4 jours</div><p>Conception des UO, suffixes UPN, groupes AGDLP, délégation, et création d'utilisateurs un par un et en masse.</p><p class="rw"><b>Validé quand</b> le personnel et les étudiants se trouvent dans leurs UO avec le bon UPN, <code>mail</code> et <code>proxyAddresses</code>.</p><span class="tick" hidden>Terminée</span></li><li class="card" data-n="6"><span class="num">6</span><h3><a href="stage-6.html">Clients et stratégie de groupe</a></h3><div class="meta">Chapitre 1 · Parties 15–17 · 3–4 jours</div><p>Stratégies de mot de passe, jonction d'un PC Windows 11, création et dépannage de GPO, et traitement par bouclage.</p><p class="rw"><b>Validé quand</b> vous pouvez vous connecter à LAB-PC01 avec un utilisateur du domaine et l'avis d'ouverture de session s'affiche.</p><span class="tick" hidden>Terminée</span></li><li class="card" data-n="7"><span class="num">7</span><h3><a href="stage-7.html">Admin local, UAC et LAPS</a></h3><div class="meta">Chapitre 2 · environ 2 jours</div><p>Comptes locaux et comptes de domaine, ce que fait vraiment <code>.\administrator</code>, le pass-the-hash, et Windows LAPS.</p><p class="rw"><b>Validé quand</b> <code>Get-LapsADPassword</code> renvoie un mot de passe et que celui-ci est renouvelé après utilisation.</p><span class="tick" hidden>Terminée</span></li><li class="card" data-n="8"><span class="num">8</span><h3><a href="stage-8.html">Sécuriser, sauvegarder, exploiter</a></h3><div class="meta">Chapitre 1 · Parties 18–20 · 2–3 jours</div><p>Modèle d'administration par niveaux, Corbeille AD, audit, renforcement des DC, sauvegardes de l'état du système et contrôle de santé hebdomadaire.</p><p class="rw"><b>Validé quand</b> vous savez restaurer un utilisateur supprimé avec <code>Restore-ADObject</code> et disposez d'une sauvegarde de l'état du système.</p><span class="tick" hidden>Terminée</span></li><li class="card" data-n="9"><span class="num">9</span><h3><a href="stage-9.html">Microsoft 365 en hybride</a></h3><div class="meta">Partie 21, puis chapitre 3 · 1–2 semaines</div><p>Un locataire d'essai, votre propre domaine de test, Entra Connect Sync, l'attribution de licences par groupe, le DNS de messagerie et le cycle de vie des comptes.</p><p class="rw"><b>Validé quand</b> un utilisateur du labo se connecte à Outlook sur le web avec son mot de passe AD.</p><span class="tick" hidden>Terminée</span></li><li class="card" data-n="10"><span class="num">10</span><h3><a href="stage-10.html">Et ensuite ?</a></h3><div class="meta">Au-delà du labo · 2–4 semaines</div><p>MFA, préinscription des méthodes téléphoniques avec Microsoft Graph, accès conditionnel, appareils joints en mode hybride et Intune.</p><p class="rw"><b>Validé quand</b> LAB-PC01 apparaît comme joint en mode hybride et figure dans Intune.</p><span class="tick" hidden>Terminée</span></li>
+</ol>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<div class="sec-head"><div><h2>Avant de commencer</h2><p>Tout ce qui est utilisé dans ce cours est gratuit pour l'apprentissage.</p></div></div>
+<div class="three">
+<div class="panel"><h3>Matériel</h3><ul><li>Un PC sous Windows 11 Professionnel ou Entreprise (pour Hyper-V)</li><li>16 Go de RAM ou plus</li><li>Environ 150 Go d'espace disque libre</li><li>La virtualisation activée dans le BIOS/UEFI</li></ul></div>
+<div class="panel"><h3>Logiciels</h3><ul><li>ISO d'évaluation de Windows Server 2025 (180 jours)</li><li>ISO d'évaluation de Windows 11 Entreprise (90 jours)</li><li>Tous deux disponibles sur le Microsoft Evaluation Center</li></ul></div>
+<div class="panel"><h3>Pour les étapes 9 et 10</h3><ul><li>Un locataire d'essai Microsoft 365 Business Premium</li><li>Un nom de domaine bon marché qui vous appartient</li><li>Jamais un locataire de production ni le domaine d'une vraie organisation</li></ul></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><h2>Comment fonctionne chaque tutoriel</h2></div></div>
+<div class="how">
+<div><b>Un objectif clair</b><p>Chaque étape commence par sa durée, les machines nécessaires et une vérification « Validé quand » que vous pouvez tester.</p></div>
+<div><b>Des commandes par machine</b><p>Chaque bloc de code indique où l'exécuter (HOST, DC01, CLIENT01…) et dispose d'un bouton Copier.</p></div>
+<div><b>Le résultat attendu</b><p>Voyez à quoi ressemble la réussite, et pourquoi chaque étape compte, avant de passer à la suite.</p></div>
+<div><b>Corriger et vérifier</b><p>Un tableau de dépannage et un court quiz aux réponses masquées clôturent chaque étape.</p></div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<div class="sec-head"><div><h2>Chapitres de référence</h2><p>La version condensée du cours, centrée sur les commandes, pour quand vous avez besoin d'un aide-mémoire.</p></div><a class="btn ghost" href="reference.html">Ouvrir la référence</a></div>
+<div class="three">
+<div class="panel"><h3>Chapitre 1 · Construire AD de zéro</h3><p>21 parties, de la planification aux sauvegardes, avec toutes les commandes dans l'ordre.</p><a class="more" href="reference.html#build">Lire le chapitre 1 →</a></div>
+<div class="panel"><h3>Chapitre 2 · Admin local, UAC et LAPS</h3><p>Ce que fait <code>.\administrator</code> et comment Windows LAPS remplace les mots de passe partagés.</p><a class="more" href="reference.html#laps">Lire le chapitre 2 →</a></div>
+<div class="panel"><h3>Chapitre 3 · D'AD à Microsoft 365</h3><p>Domaines, UPN, Entra Connect, licences et DNS de messagerie pour une configuration hybride.</p><a class="more" href="reference.html#hybrid">Lire le chapitre 3 →</a></div>
+</div>
+</div></section>
+</main>
+<footer class="footer"><div class="in">
+<p>Contoso University, ainsi que tous les noms, domaines, adresses IP et numéros de téléphone de ce cours, sont fictifs. Ce cours n'est ni affilié à Microsoft ni approuvé par Microsoft. Les commandes ciblent Windows Server 2025, Windows 11 et Microsoft Entra.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BFR%5D%20Home%3A%20&amp;page=fr%2Findex.html&amp;language=Fran%C3%A7ais">Signaler un problème</a> · Réalisé par <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

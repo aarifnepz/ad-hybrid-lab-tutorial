@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etapa 4: Redundância · AD Hybrid Lab</title>
+<meta name="description" content="Um único controlador de domínio é um ponto único de falha: se ele cair, ninguém consegue entrar. Nesta etapa você adiciona DHCP, um segundo DC que replica tudo do primeiro e sites que dizem aos computadores qual DC está mais perto.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Etapa 4: Redundância · AD Hybrid Lab">
+<meta property="og:description" content="Um único controlador de domínio é um ponto único de falha: se ele cair, ninguém consegue entrar. Nesta etapa você adiciona DHCP, um segundo DC que replica tudo do primeiro e sites que dizem aos computadores qual DC está mais perto.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-4.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-4.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-4.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-4.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-4.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-4.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-4.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Principal"><a href="index.html#path" aria-current="page">Trilha</a><a href="reference.html">Referência</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Idioma: Português (Brasil)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>PT</span></summary><ul><li><a href="../stage-4.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-4.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-4.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../de/stage-4.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-4.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-4.html" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Alternar entre tema claro e escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Trilha de aprendizagem"><h2>Trilha de aprendizagem</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Cerca de 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monte o laboratório</span><small>Cerca de 1 dia</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Seu primeiro controlador de domínio</span><small>2–3 dias</small></span></a></li><li><a href="stage-4.html" data-stage-link="4" aria-current="page"><span class="n">4</span><span><span class="t">Redundância</span><small>2–3 dias</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos do diretório</span><small>3–4 dias</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes e Política de Grupo</span><small>3–4 dias</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC e LAPS</span><small>Cerca de 2 dias</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Proteja, faça backup, opere</span><small>2–3 dias</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Próximos passos</span><small>2–4 semanas</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Início do curso</a><a href="reference.html">Capítulos de referência</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Trilha de navegação"><a href="index.html">Início</a><span>/</span><a href="index.html#path">Trilha de aprendizagem</a><span>/</span><span>Etapa 4</span></nav>
+<details class="mobile-stages"><summary>Todas as 10 etapas</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Cerca de 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monte o laboratório</span><small>Cerca de 1 dia</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Seu primeiro controlador de domínio</span><small>2–3 dias</small></span></a></li><li><a href="stage-4.html" data-stage-link="4" aria-current="page"><span class="n">4</span><span><span class="t">Redundância</span><small>2–3 dias</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos do diretório</span><small>3–4 dias</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes e Política de Grupo</span><small>3–4 dias</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC e LAPS</span><small>Cerca de 2 dias</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Proteja, faça backup, opere</span><small>2–3 dias</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Próximos passos</span><small>2–4 semanas</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Etapa 4 de 10</span>
+<h1>Redundância</h1>
+<p class="lede">Um único controlador de domínio é um ponto único de falha: se ele cair, ninguém consegue entrar. Nesta etapa você adiciona DHCP, um segundo DC que replica tudo do primeiro e sites que dizem aos computadores qual DC está mais perto.</p>
+<div class="facts">
+<div><b>Tempo</b>2–3 dias</div>
+<div><b>Partes do guia</b>Capítulo 1 · Partes 8–10</div>
+<div><b>Ponto de partida</b>DC01 íntegro da etapa 3, DC02 com o Windows Server instalado</div>
+</div>
+<div class="ready"><b>Pronto quando</b> <code>repadmin /replsummary</code> mostrar 0 falhas, um usuário criado no DC01 aparecer no DC02 em até um minuto, os dois DCs responderem DNS e o escopo DHCP estiver ativo.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-dhcp-on-dc01">1. DHCP no DC01</h2>
+<p>Servidores recebem endereços estáticos, mas os PCs do laboratório (e todos os PCs de laboratório de alunos em um campus) recebem os seus do DHCP. Em um domínio, um servidor DHCP precisa ser <b>autorizado</b> no AD antes de distribuir qualquer coisa. Isso impede que alguém conecte um servidor DHCP Windows não autorizado.</p>
+<div class="cb"><span class="on">DC01 · instale, conclua a pós-instalação, autorize</span><pre>Install-WindowsFeature DHCP -IncludeManagementTools
+netsh dhcp add securitygroups
+Restart-Service dhcpserver
+Add-DhcpServerInDC -DnsName "dc01.ad.contoso.edu" -IPAddress 10.10.10.10
+# tell Server Manager the post-install configuration is done (removes the yellow flag)
+Set-ItemProperty -Path HKLM:\SOFTWARE\Microsoft\ServerManager\Roles\12 -Name ConfigurationState -Value 2</pre></div>
+<div class="why"><p><code>netsh dhcp add securitygroups</code> cria os grupos locais <b>DHCP Administrators</b> e <b>DHCP Users</b> (Administradores DHCP e Usuários DHCP), que delegam o gerenciamento do DHCP. Normalmente, o assistente do Server Manager (Gerenciador do Servidor) faz isso e a autorização por você.</p></div>
+
+<h3>Crie o escopo e as opções dele</h3>
+<div class="cb"><span class="on">DC01 · escopo 10.10.10.100–200 com gateway, DNS e domínio</span><pre>Add-DhcpServerv4Scope -Name "Lab" -StartRange 10.10.10.100 -EndRange 10.10.10.200 -SubnetMask 255.255.255.0 -LeaseDuration 8.00:00:00
+Set-DhcpServerv4OptionValue -ScopeId 10.10.10.0 -Router 10.10.10.1 -DnsServer 10.10.10.10,10.10.10.11 -DnsDomain "ad.contoso.edu"
+Set-DhcpServerv4DnsSetting -ScopeId 10.10.10.0 -DynamicUpdates Always -DeleteDnsRROnLeaseExpiry $true</pre></div>
+<p>A opção de DNS já inclui o DC02 (<code>.11</code>), embora ele ainda não seja um DC. Até o fim desta etapa, ele será.</p>
+<div class="check"><ul>
+<li><code>Get-DhcpServerInDC</code> lista dc01.ad.contoso.edu.</li>
+<li><code>Get-DhcpServerv4Scope</code> mostra o escopo com <b>State Active</b>.</li>
+<li><code>Get-DhcpServerv4OptionValue -ScopeId 10.10.10.0</code> lista as opções 3, 6 e 15.</li>
+</ul></div>
+<p>Você verá uma concessão real na etapa 6, quando o CLIENT01 iniciar: <code>Get-DhcpServerv4Lease -ScopeId 10.10.10.0</code>.</p>
+
+<h2 id="2-prepare-dc02">2. Prepare o DC02</h2>
+<p>Se você não fez isso na etapa 2, instale o Windows Server 2025 (Desktop Experience) no DC02 e depois:</p>
+<div class="cb"><span class="on">DC02 · IP estático, DNS apontando para o DC01, fuso horário, nome</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.11 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10
+Set-TimeZone -Id "UTC"   # or your own zone: Get-TimeZone -ListAvailable
+Rename-Computer -NewName DC02 -Restart</pre></div>
+<div class="why"><p>O DNS do DC02 <b>precisa</b> apontar para o DC01. É a única forma de ele encontrar o domínio, exatamente como na consulta SRV da etapa 1.</p></div>
+<div class="cb"><span class="on">DC02 · ele enxerga o domínio?</span><pre>Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.contoso.edu
+Test-NetConnection dc01.ad.contoso.edu -Port 389</pre></div>
+<p>Os dois precisam funcionar antes de você continuar. Instale as atualizações agora também.</p>
+
+<h3>Ingresse o DC02 no domínio</h3>
+<div class="cb"><span class="on">DC02 · ingresse primeiro como servidor membro</span><pre>Add-Computer -DomainName "ad.contoso.edu" -Credential (Get-Credential "CONTOSO\Administrator") -Restart</pre></div>
+<p>Depois de reiniciar, entre como <code>CONTOSO\Administrator</code>. No DC01, <code>Get-ADComputer DC02</code> agora o encontra no contêiner <b>Computers</b>.</p>
+
+<h2 id="3-promote-dc02">3. Promova o DC02</h2>
+<div class="cb"><span class="on">DC02 · instale a função, faça o teste, promova</span><pre>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+$dsrm = Read-Host -AsSecureString "DSRM password for DC02"
+Test-ADDSDomainControllerInstallation -DomainName "ad.contoso.edu" -InstallDns -SafeModeAdministratorPassword $dsrm
+Install-ADDSDomainController `
+  -DomainName "ad.contoso.edu" `
+  -InstallDns `
+  -ReplicationSourceDC "DC01.ad.contoso.edu" `
+  -SafeModeAdministratorPassword $dsrm `
+  -Force</pre></div>
+<p>Como você entrou como Domain Admin, não é preciso usar <code>-Credential</code>. Durante a promoção, o DC02 copia do DC01 o banco de dados inteiro (segundos em um laboratório, horas em uma universidade grande), as zonas DNS e o SYSVOL. O objeto de computador dele vai para a OU <b>Domain Controllers</b>. Depois ele reinicia.</p>
+
+<h3>Ajuste as configurações de cliente DNS nos dois DCs</h3>
+<p>Boa prática com dois ou mais DCs: cada um pergunta <b>primeiro ao parceiro</b> e <b>depois a si mesmo</b>. Se um DC pergunta só a si mesmo e o serviço DNS dele ainda está iniciando no boot, ele não encontra o domínio e surgem ilhas de replicação.</p>
+<div class="cb"><span class="on">DC01</span><pre>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.11, 127.0.0.1</pre></div>
+<div class="cb"><span class="on">DC02</span><pre>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10, 127.0.0.1</pre></div>
+<p>Copie os encaminhadores para o DC02 também: <code>Set-DnsServerForwarder -IPAddress 1.1.1.1, 8.8.8.8</code> no DC02.</p>
+
+<h2 id="4-verify-replication">4. Verifique a replicação</h2>
+<h3>Como a replicação funciona</h3>
+<ul>
+<li>Toda alteração recebe um número (<b>USN</b>) no DC onde aconteceu. Os parceiros perguntam "o que mudou desde o USN X?" e puxam só isso.</li>
+<li>O <b>KCC</b> (Knowledge Consistency Checker, Verificador de Consistência de Conhecimento) cria as conexões de replicação automaticamente. Você pode vê-las em <code>dssite.msc</code>, em <i>NTDS Settings</i> (Configurações NTDS) de cada servidor.</li>
+<li>Dentro de um site, um DC notifica os parceiros cerca de 15 segundos depois de uma alteração. Entre sites, segue um agendamento (seção 5 abaixo).</li>
+<li>O AD armazena vários <b>contextos de nomenclatura</b> (partições): o domínio, Configuration, Schema, DomainDnsZones e ForestDnsZones. Cada um é replicado.</li>
+</ul>
+<div class="cb"><span class="on">DC01 · os dois DCs e as funções deles</span><pre>Get-ADDomainController -Filter * | Format-Table Name, IPv4Address, Site, IsGlobalCatalog, OperationMasterRoles -AutoSize</pre></div>
+<div class="cb"><span class="on">DC01 · resumo e detalhes da replicação</span><pre>repadmin /replsummary
+repadmin /showrepl DC02</pre></div>
+<div class="out"><span class="on">Resumo esperado</span><pre>Source DSA          largest delta    fails/total %%   error
+ DC01                     03m:41s    0 /   5    0
+ DC02                     02m:58s    0 /   5    0
+
+Destination DSA     largest delta    fails/total %%   error
+ DC01                     02m:58s    0 /   5    0
+ DC02                     03m:41s    0 /   5    0</pre></div>
+<p>Em <code>/showrepl</code>, todo contexto de nomenclatura deve terminar com <i>"Last attempt @ … was successful."</i> (a última tentativa foi bem-sucedida).</p>
+
+<h3>Comprove com um objeto de teste</h3>
+<div class="cb"><span class="on">DC01 · crie um usuário de teste, leia-o no DC02, faça a limpeza</span><pre>New-ADUser -Name "repltest" -Enabled $false
+repadmin /syncall /AdeP
+Get-ADUser repltest -Server DC02 | Select-Object Name, DistinguishedName
+Remove-ADUser repltest -Confirm:$false</pre></div>
+<p><code>/syncall /AdeP</code> força a replicação de todas as partições, entre sites, enviando a partir deste DC. No dia a dia você raramente precisa disso, mas é útil quando não quer esperar.</p>
+
+<h3>Replicação do SYSVOL</h3>
+<div class="cb"><span class="on">DC02 · os compartilhamentos existem e o DFSR está em uso</span><pre>Get-SmbShare -Name SYSVOL, NETLOGON
+dfsrmig /getglobalstate</pre></div>
+<p>Um domínio novo 2016+ usa DFSR desde o início, então o <code>dfsrmig</code> informa <b>'Eliminated'</b> (ou seja, o antigo FRS foi eliminado). É isso que você quer.</p>
+
+<h3>DNS nos dois</h3>
+<div class="cb"><span class="on">DC01 · as zonas também existem no DC02</span><pre>Get-DnsServerZone -ComputerName DC02 | Where-Object IsAutoCreated -eq $false | Select-Object ZoneName, IsDsIntegrated, ReplicationScope
+Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.contoso.edu -Server 10.10.10.11</pre></div>
+<p>A resposta SRV agora lista os <b>dois</b> DCs.</p>
+
+<h3>Opcional: failover de DHCP</h3>
+<p>O DHCP apenas no DC01 continua sendo um ponto único de falha. O failover compartilha o escopo entre dois servidores.</p>
+<div class="cb"><span class="on">DC02 · instale e autorize o DHCP</span><pre>Install-WindowsFeature DHCP -IncludeManagementTools
+netsh dhcp add securitygroups
+Restart-Service dhcpserver
+Add-DhcpServerInDC -DnsName "dc02.ad.contoso.edu" -IPAddress 10.10.10.11
+Set-ItemProperty -Path HKLM:\SOFTWARE\Microsoft\ServerManager\Roles\12 -Name ConfigurationState -Value 2</pre></div>
+<div class="cb"><span class="on">DC01 · balanceie a carga do escopo 50/50 com o DC02</span><pre>Add-DhcpServerv4Failover -ComputerName DC01 -PartnerServer DC02 -Name "DC01-DC02" `
+  -ScopeId 10.10.10.0 -LoadBalancePercent 50 -SharedSecret (Read-Host "Failover shared secret")
+Get-DhcpServerv4Failover</pre></div>
+
+<h2 id="5-sites-and-services">5. Sites e Serviços</h2>
+<p>Um <b>site</b> é um grupo de sub-redes bem conectadas, normalmente um campus ou um prédio. Os sites fazem dois trabalhos:</p>
+<ol>
+<li><b>Encontrar o DC mais próximo:</b> um PC associa o seu IP a uma sub-rede, a sub-rede a um site, e pede ao DNS os DCs <i>daquele site</i>.</li>
+<li><b>Controlar o tráfego de replicação:</b> dentro de um site, a replicação é imediata. Entre sites, ela segue um agendamento por meio de <b>links de site</b> com um custo.</li>
+</ol>
+<div class="cb"><span class="on">DC01 · renomeie o site padrão e adicione a sub-rede do laboratório</span><pre>Get-ADReplicationSite "Default-First-Site-Name" | Rename-ADObject -NewName "Main-Campus"
+New-ADReplicationSubnet -Name "10.10.10.0/24" -Site "Main-Campus"
+Restart-Service Netlogon
+Invoke-Command -ComputerName DC02 -ScriptBlock { Restart-Service Netlogon }</pre></div>
+<div class="why"><p>Reiniciar o Netlogon faz os dois DCs registrarem de novo os registros SRV específicos do site com o novo nome do site.</p></div>
+<div class="cb"><span class="on">DC01 · verifique</span><pre>nltest /dsgetsite
+Get-ADReplicationSubnet -Filter * | Select-Object Name, Site
+Resolve-DnsName -Type SRV _ldap._tcp.Main-Campus._sites.dc._msdcs.ad.contoso.edu</pre></div>
+
+<h3>Prática: um segundo campus</h3>
+<p>Imagine um segundo campus com a sub-rede <code>10.10.20.0/24</code>. Você não precisa de VMs lá; isto só cria os objetos para você ver como funciona.</p>
+<div class="cb"><span class="on">DC01 · segundo site, sub-rede, link de site</span><pre>New-ADReplicationSite -Name "Campus-B"
+New-ADReplicationSubnet -Name "10.10.20.0/24" -Site "Campus-B"
+New-ADReplicationSiteLink -Name "Main-CampusB" -SitesIncluded "Main-Campus","Campus-B" `
+  -Cost 100 -ReplicationFrequencyInMinutes 15 -InterSiteTransportProtocol IP
+Get-ADReplicationSite -Filter * | Select-Object Name
+Get-ADReplicationSiteLink -Filter * | Select-Object Name, Cost, ReplicationFrequencyInMinutes, SitesIncluded</pre></div>
+<p>Abra o <code>dssite.msc</code> e encontre tudo o que você acabou de criar. Na vida real, você colocaria um DC no Campus-B e na sub-rede dele; os PCs de lá entrariam autenticando nesse DC mesmo que o link com o Main-Campus estivesse lento.</p>
+
+<h2 id="6-checkpoint">6. Ponto de verificação</h2>
+<div class="cb"><span class="on">HOST · ponto de verificação dos dois DCs no mesmo momento</span><pre>Checkpoint-VM -Name DC01, DC02 -SnapshotName "Two DCs replicating"</pre></div>
+<div class="note warn"><p>Se algum dia restaurar pontos de verificação no laboratório, restaure <b>os dois DCs para o mesmo ponto de verificação</b>. Reverter só um recria o problema de reversão de USN.</p></div>
+
+<h2 id="troubleshooting">Solução de problemas</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problema</th><th>Solução</th></tr></thead>
+<tbody>
+<tr><td data-l="Problema">O DC02 não ingressa: "domain controller could not be contacted"</td><td data-l="Solução">O DNS do DC02 não é 10.10.10.10, ou o DC01 está desligado. Verifique com a consulta SRV.</td></tr>
+<tr><td data-l="Problema">Erro de replicação 1722 "RPC server unavailable" (servidor RPC indisponível)</td><td data-l="Solução">Resolução de nomes ou firewall. <code>Resolve-DnsName dc01</code> a partir do DC02 e o inverso. <code>Test-NetConnection dc01 -Port 135</code>.</td></tr>
+<tr><td data-l="Problema">"Target principal name is incorrect" ou acesso negado</td><td data-l="Solução">Normalmente é o horário. Compare <code>w32tm /query /status</code> nos dois. O DC02 deve mostrar o DC01 como fonte.</td></tr>
+<tr><td data-l="Problema">Compartilhamento SYSVOL ausente no DC02</td><td data-l="Solução">Aguarde 15 minutos e verifique se há erros no log de eventos <b>DFS Replication</b> (Replicação DFS) do DC02.</td></tr>
+<tr><td data-l="Problema">O DHCP não entrega endereços</td><td data-l="Solução">Não autorizado, escopo inativo ou o cliente está em outro switch. <code>Get-DhcpServerInDC</code>, <code>Get-DhcpServerv4Scope</code>.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Autoavaliação</h2>
+<details class="q"><summary>Por que o DNS do DC02 precisa apontar para o DC01 antes do ingresso?</summary><div>Ele encontra o domínio por meio de registros SRV que, nesse momento, só o DNS do DC01 tem.</div></details>
+<details class="q"><summary>Por que cada DC lista o parceiro primeiro e a si mesmo em segundo?</summary><div>No boot, o serviço DNS do próprio DC pode ainda não estar pronto. Perguntar primeiro ao parceiro garante que ele sempre encontre o domínio.</div></details>
+<details class="q"><summary>O que o KCC faz?</summary><div>Calcula e cria automaticamente as conexões de replicação entre os DCs.</div></details>
+<details class="q"><summary>Por que autorizar um servidor DHCP no AD?</summary><div>Servidores DHCP Windows em um domínio se recusam a atender até serem autorizados, o que bloqueia servidores não autorizados.</div></details>
+<details class="q"><summary>Como um PC decide em qual site está?</summary><div>Ele compara o próprio endereço IP com as sub-redes definidas em Sites e Serviços.</div></details>
+<details class="q"><summary>Com que rapidez a replicação acontece dentro de um site? E entre sites?</summary><div>Dentro de um site: cerca de 15 segundos após uma alteração (notificação de alteração). Entre sites: conforme o agendamento do link de site, por padrão a cada 180 minutos; no link de prática você definiu 15.</div></details>
+
+</article>
+<div class="complete"><p>Passou na verificação "Pronto quando"?</p><button class="btn" id="mark-done" data-n="4" type="button" aria-pressed="false">Marcar a etapa 4 como concluída</button></div>
+<p class="reportline">Algo errado, confuso ou desatualizado nesta página? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BPT%5D%20Stage%204%3A%20&amp;page=pt-br%2Fstage-4.html&amp;language=Portugu%C3%AAs%20%28Brasil%29">Relatar um problema</a></p>
+<nav class="pager" aria-label="Etapa anterior e próxima"><a href="stage-3.html"><small>Anterior · Etapa 3</small><b>← Seu primeiro controlador de domínio</b></a><a class="next" href="stage-5.html"><small>Próxima · Etapa 5</small><b>Objetos do diretório →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Nesta página"><h2>Nesta página</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>A Contoso University e todos os nomes, domínios, endereços IP e números de telefone deste curso são fictícios. Sem afiliação com a Microsoft nem endosso dela. Os comandos são voltados ao Windows Server 2025, Windows 11 e Microsoft Entra.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BPT%5D%20Stage%204%3A%20&amp;page=pt-br%2Fstage-4.html&amp;language=Portugu%C3%AAs%20%28Brasil%29">Relatar um problema</a> · Feito por <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

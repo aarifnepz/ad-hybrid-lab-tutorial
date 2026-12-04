@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aşama 1: Temeller · AD Hybrid Lab</title>
+<meta name="description" content="Active Directory ağ, DNS ve PowerShell üzerine kuruludur. Bunlar sağlam değilse sonraki her aşama sihir gibi gelir ve her hata rastgele görünür. Bu hafta bunları kendi bilgisayarınızda, yalnızca bilgi okuyan ve hiçbir şeyi değiştirmeyen komutlarla öğreneceksiniz.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aşama 1: Temeller · AD Hybrid Lab">
+<meta property="og:description" content="Active Directory ağ, DNS ve PowerShell üzerine kuruludur. Bunlar sağlam değilse sonraki her aşama sihir gibi gelir ve her hata rastgele görünür. Bu hafta bunları kendi bilgisayarınızda, yalnızca bilgi okuyan ve hiçbir şeyi değiştirmeyen komutlarla öğreneceksiniz.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-1.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-1.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-1.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-1.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-1.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-1.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-1.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Ana menü"><a href="index.html#path" aria-current="page">Öğrenme yolu</a><a href="reference.html">Referans</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>TR</span></summary><ul><li><a href="../stage-1.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-1.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-1.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-1.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-1.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-1.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Açık ve koyu tema arasında geçiş yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Öğrenme yolu"><h2>Öğrenme yolu</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1" aria-current="page"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Kurs ana sayfası</a><a href="reference.html">Referans bölümleri</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="İçerik haritası"><a href="index.html">Ana sayfa</a><span>/</span><a href="index.html#path">Öğrenme yolu</a><span>/</span><span>Aşama 1</span></nav>
+<details class="mobile-stages"><summary>10 aşamanın tümü</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1" aria-current="page"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Aşama 1 / 10</span>
+<h1>Temeller</h1>
+<p class="lede">Active Directory ağ, DNS ve PowerShell üzerine kuruludur. Bunlar sağlam değilse sonraki her aşama sihir gibi gelir ve her hata rastgele görünür. Bu hafta bunları kendi bilgisayarınızda, yalnızca bilgi <b>okuyan</b> ve hiçbir şeyi değiştirmeyen komutlarla öğreneceksiniz.</p>
+<div class="facts">
+<div><b>Süre</b>Yaklaşık 1 hafta, günde bir iki saat</div>
+<div><b>Nerede</b>Kendi Windows bilgisayarınız, normal PowerShell (aksi belirtilmedikçe yönetici hakları gerekmez)</div>
+<div><b>Gerekenler</b>Hiçbir şey yüklemeniz gerekmez. Hyper-V 2. aşamada gelir.</div>
+</div>
+<div class="ready"><b>Hazır olma ölçütü:</b> bir SRV kaydının ne işe yaradığını açıklayabiliyor, <code>ipconfig /all</code> çıktısını satır satır okuyabiliyor ve basit cmdlet'leri işlem hattıyla rahatça çalıştırabiliyorsunuz.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-ip-addressing">1. IP adresleme</h2>
+<p>Bir ağdaki her cihazın bir <b>IPv4 adresi</b> vardır: <code>10.10.10.10</code> gibi, 0 ile 255 arasında dört sayı olarak yazılan 32 bit. <b>Alt ağ maskesi</b>, adresin hangi kısmının ağı, hangi kısmının cihazı gösterdiğini belirtir.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Gösterim</th><th>Maske</th><th>Kullanılabilir adresler</th><th>Örnek aralık</th></tr></thead>
+<tbody>
+<tr><td data-l="Gösterim"><code>/24</code></td><td data-l="Maske">255.255.255.0</td><td data-l="Kullanılabilir">254</td><td data-l="Aralık">10.10.10.1 – 10.10.10.254</td></tr>
+<tr><td data-l="Gösterim"><code>/23</code></td><td data-l="Maske">255.255.254.0</td><td data-l="Kullanılabilir">510</td><td data-l="Aralık">10.10.10.1 – 10.10.11.254</td></tr>
+<tr><td data-l="Gösterim"><code>/25</code></td><td data-l="Maske">255.255.255.128</td><td data-l="Kullanılabilir">126</td><td data-l="Aralık">10.10.10.1 – 10.10.10.126</td></tr>
+<tr><td data-l="Gösterim"><code>/16</code></td><td data-l="Maske">255.255.0.0</td><td data-l="Kullanılabilir">65.534</td><td data-l="Aralık">10.10.0.1 – 10.10.255.254</td></tr>
+</tbody></table></div>
+<p>Bir <code>/24</code> ağında ilk adres (<code>.0</code>) <b>ağ adresi</b>, son adres (<code>.255</code>) ise <b>yayın adresidir</b>. Bunların hiçbiri bir cihaza verilemez; bu yüzden 256 − 2 = 254 adres kullanılabilir.</p>
+<ul>
+<li><b>Varsayılan ağ geçidi:</b> hedef kendi alt ağının <i>dışında</i> olduğunda cihazınızın trafiği gönderdiği yönlendirici. Laboratuvarda bu <code>10.10.10.1</code> olacak.</li>
+<li><b>Özel aralıklar</b> (internette yönlendirilmez): <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>. <b>NAT</b> yapan bir yönlendirici bunları genel bir adrese çevirir.</li>
+<li><b>169.254.x.x</b>, cihazın adres istediği ama kimsenin yanıt vermediği (DHCP yok) anlamına gelir. Bunu görmek her zaman bir sorun işaretidir.</li>
+</ul>
+
+<h3>Deneyin</h3>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · ağ yapılandırmanızı görün</span><pre>Get-NetIPConfiguration
+ipconfig /all</pre></div>
+<p><code>ipconfig /all</code> çıktısında etkin bağdaştırıcınız için şu satırları bulun ve her birinin ne anlama geldiğini yüksek sesle söyleyin:</p>
+<div class="out"><span class="on">Nelere bakmalı</span><pre>IPv4 Address. . . . . . . . . . . : 192.168.1.34(Preferred)
+Subnet Mask . . . . . . . . . . . : 255.255.255.0
+Default Gateway . . . . . . . . . : 192.168.1.1
+DHCP Enabled. . . . . . . . . . . : Yes
+DHCP Server . . . . . . . . . . . : 192.168.1.1
+DNS Servers . . . . . . . . . . . : 192.168.1.1
+Connection-specific DNS Suffix  . : corp.example.com</pre></div>
+<div class="why"><p>2. aşamada her DC <b>statik</b> bir adres alır ve her etki alanı sorunu "bu makinede doğru IP, ağ geçidi ve DNS sunucusu var mı?" sorusuyla başlar. Bu çıktıyı yüzlerce kez okuyacaksınız.</p></div>
+
+<h2 id="2-dns-the-most-important-part">2. DNS: en önemli kısım</h2>
+<p>DNS adları adreslere çevirir. <code>www.contoso.edu</code> yazdığınızda bilgisayarınız <b>DNS sunucusuna</b> (bir "çözümleyiciye") sorar. Çözümleyici bilmiyorsa hiyerarşide ilerler: kök sunucular → <code>edu</code> sunucuları → <b>yetkili</b> sunucular (<code>contoso.edu</code> bölgesinden sorumlu olanlar). Yanıt daha sonra <b>TTL</b> (yaşam süresi) değerinin belirttiği süre boyunca <b>önbelleğe alınır</b>.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Kayıt</th><th>Anlamı</th><th>Nerede karşınıza çıkacak</th></tr></thead>
+<tbody>
+<tr><td data-l="Kayıt"><b>A</b></td><td data-l="Anlamı">Ad → IPv4 adresi</td><td data-l="Nerede"><code>dc01.ad.contoso.edu → 10.10.10.10</code></td></tr>
+<tr><td data-l="Kayıt"><b>AAAA</b></td><td data-l="Anlamı">Ad → IPv6 adresi</td><td data-l="Nerede">Aynısı, IPv6 için</td></tr>
+<tr><td data-l="Kayıt"><b>CNAME</b></td><td data-l="Anlamı">Takma ad: bu ad aslında şu addır</td><td data-l="Nerede">Exchange Online için <code>autodiscover</code> (9. aşama)</td></tr>
+<tr><td data-l="Kayıt"><b>MX</b></td><td data-l="Anlamı">Bir etki alanının e-postasını hangi sunucunun aldığı</td><td data-l="Nerede">Microsoft 365'e posta (9. aşama)</td></tr>
+<tr><td data-l="Kayıt"><b>TXT</b></td><td data-l="Anlamı">Serbest metin</td><td data-l="Nerede">Etki alanı doğrulama, SPF, DMARC (9. aşama)</td></tr>
+<tr><td data-l="Kayıt"><b>SRV</b></td><td data-l="Anlamı">Bir <i>hizmeti</i> hangi sunucunun, hangi bağlantı noktasında sunduğu</td><td data-l="Nerede">Bilgisayarların etki alanı denetleyicilerini nasıl bulduğu (3. aşama)</td></tr>
+<tr><td data-l="Kayıt"><b>PTR</b></td><td data-l="Anlamı">Ters: IP → ad</td><td data-l="Nerede">Geriye doğru arama bölgesi (3. aşama)</td></tr>
+<tr><td data-l="Kayıt"><b>NS / SOA</b></td><td data-l="Anlamı">Bir bölge için kimin yetkili olduğu</td><td data-l="Nerede">Her bölgeyle birlikte otomatik oluşturulur</td></tr>
+</tbody></table></div>
+
+<h3>SRV kayıtları: AD neden onlarsız yaşayamaz?</h3>
+<p>Bir bilgisayar etki alanı denetleyicilerinizin adlarını bilmez. Yalnızca etki alanı adını bilir. Bu yüzden DNS'e sorar: "<b>LDAP</b> hizmetini <b>TCP</b> üzerinden kim sunuyor, <code>ad.contoso.edu</code> etki alanının DC'leri için?"</p>
+<div class="out"><span class="on">Bir SRV kaydının anatomisi</span><pre>_ldap._tcp.dc._msdcs.ad.contoso.edu   600  IN  SRV  0  100  389  dc01.ad.contoso.edu
+ │      │    │                            │            │  │    │    └ target host
+ │      │    │                            │            │  │    └ port (389 = LDAP)
+ │      │    │                            │            │  └ weight (share between equal servers)
+ │      │    │                            │            └ priority (lower = preferred)
+ │      │    └ "domain controllers" of this domain
+ │      └ protocol
+ └ service                                └ TTL in seconds</pre></div>
+<p>(Şemadaki notlar: target host = hedef ana bilgisayar; port = bağlantı noktası; weight = ağırlık, eşit sunucular arasında paylaşım; priority = öncelik, düşük olan tercih edilir; "domain controllers" of this domain = bu etki alanının etki alanı denetleyicileri; protocol = protokol; service = hizmet; TTL in seconds = saniye cinsinden TTL.) DC'ler bu kayıtları otomatik olarak kaydeder. Bir bilgisayarın DNS sunucusu <code>8.8.8.8</code> ise Google iç etki alanınızı hiç duymamıştır, sorgu başarısız olur ve bilgisayar "etki alanı denetleyicisine başvurulamadı" der. Bu tek gerçek, yeni başlayanların AD sorunlarının çoğunu açıklar.</p>
+
+<h3>Deneyin</h3>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · genel DNS sorguları</span><pre>Resolve-DnsName microsoft.com
+Resolve-DnsName microsoft.com -Type MX
+Resolve-DnsName microsoft.com -Type TXT
+Resolve-DnsName microsoft.com -Type NS
+Resolve-DnsName github.com -Type MX</pre></div>
+<p>MX yanıtlarına bakın. Bir etki alanı posta için Microsoft 365 kullanıyorsa MX kaydı <code>mail.protection.outlook.com</code> ile biter. TXT yanıtlarında <code>v=spf1</code> (etki alanı adına hangi sunucuların posta gönderebileceği) ve <code>MS=ms…</code> (Microsoft 365 etki alanı doğrulama kaydı) değerlerini arayın.</p>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · iş bilgisayarınız bir etki alanındaysa DC'lerini Windows'un yaptığı gibi bulun</span><pre>$env:USERDNSDOMAIN
+Resolve-DnsName -Type SRV "_ldap._tcp.dc._msdcs.$env:USERDNSDOMAIN"
+nltest /dsgetdc:$env:USERDNSDOMAIN</pre></div>
+<p><code>$env:USERDNSDOMAIN</code> boşsa bilgisayarınız etki alanına katılmamıştır; bu adımı atlayın. Aksi hâlde kuruluşunuzun gerçek DC'lerini öncelik, ağırlık ve 389 numaralı bağlantı noktasıyla görürsünüz.</p>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · yerel DNS önbelleği</span><pre>ipconfig /displaydns | Select-Object -First 30
+Get-DnsClientCache | Select-Object -First 10 Entry, Type, TimeToLive, Data</pre></div>
+<div class="why"><p>3. aşamada DC'niz bir DNS sunucusu olur. Bir geriye doğru arama bölgesi oluşturacak, ileticileri ayarlayacak ve SRV kayıtlarını kontrol edeceksiniz. Her kaydın ne yaptığını bilmek bu adımları ezberden yazmaktan çıkarıp anlamaya dönüştürür.</p></div>
+
+<h2 id="3-dhcp">3. DHCP</h2>
+<p>DHCP, IP ayarlarını otomatik olarak dağıtır. Yeni bir bilgisayar <b>DORA</b> adı verilen dört adımlı bir alışveriş yapar:</p>
+<ol>
+<li><b>Discover (Keşif):</b> bilgisayar "DHCP sunucusu var mı?" diye yayın yapar.</li>
+<li><b>Offer (Teklif):</b> bir sunucu <b>kapsamından</b> (aralığından) bir adres teklif eder.</li>
+<li><b>Request (İstek):</b> bilgisayar o adresi ister.</li>
+<li><b>Acknowledge (Onay):</b> sunucu bir <b>kira</b> süresiyle birlikte onaylar.</li>
+</ol>
+<p>Sunucu adresle birlikte <b>seçenekler</b> de gönderir: <code>003</code> yönlendirici (ağ geçidi), <code>006</code> DNS sunucuları, <code>015</code> DNS etki alanı adı. Bir <b>ayırma</b> (rezervasyon), aynı MAC adresine her zaman aynı adresi verir. DC'ler gibi sunucular DHCP'yi hiç kullanmaz; statik olarak yapılandırılırlar.</p>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · DHCP kiranız</span><pre>ipconfig /all | Select-String "DHCP|Lease"</pre></div>
+
+<h2 id="4-ports-active-directory-uses">4. Active Directory'nin kullandığı bağlantı noktaları</h2>
+<p>"Çalışmıyor" dendiğinde çoğu zaman bunlardan birini engelleyen bir güvenlik duvarı vardır. Henüz ezberlemeniz gerekmez ama tanıyabilmelisiniz.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Bağlantı noktası</th><th>Hizmet</th><th>Kullanım amacı</th></tr></thead>
+<tbody>
+<tr><td data-l="Bağlantı noktası">53</td><td data-l="Hizmet">DNS</td><td data-l="Kullanım amacı">DC'leri ve diğer her şeyi bulma</td></tr>
+<tr><td data-l="Bağlantı noktası">88</td><td data-l="Hizmet">Kerberos</td><td data-l="Kullanım amacı">Oturum açma ve biletler</td></tr>
+<tr><td data-l="Bağlantı noktası">123</td><td data-l="Hizmet">NTP</td><td data-l="Kullanım amacı">Saat eşitlemesi</td></tr>
+<tr><td data-l="Bağlantı noktası">135 + 49152–65535</td><td data-l="Hizmet">RPC</td><td data-l="Kullanım amacı">Çoğaltma, yönetim</td></tr>
+<tr><td data-l="Bağlantı noktası">389 / 636</td><td data-l="Hizmet">LDAP / LDAPS</td><td data-l="Kullanım amacı">Dizin sorguları</td></tr>
+<tr><td data-l="Bağlantı noktası">445</td><td data-l="Hizmet">SMB</td><td data-l="Kullanım amacı">SYSVOL, Grup İlkesi dosyaları, dosya paylaşımları</td></tr>
+<tr><td data-l="Bağlantı noktası">3268</td><td data-l="Hizmet">Genel Katalog</td><td data-l="Kullanım amacı">Orman genelinde aramalar</td></tr>
+</tbody></table></div>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · bir bağlantı noktasının yanıt verip vermediğini test edin</span><pre>Test-NetConnection www.microsoft.com -Port 443
+Test-NetConnection 1.1.1.1 -Port 53</pre></div>
+<p><code>TcpTestSucceeded : True</code>, bir şeyin dinlediği ve hiçbir şeyin sizi engellemediği anlamına gelir.</p>
+
+<h2 id="5-windows-server-basics">5. Windows Server temelleri</h2>
+<ul>
+<li><b>Sürümler:</b> Standard ve Datacenter aynı AD özelliklerine sahiptir. Datacenter yalnızca sanallaştırma hakları ve birkaç depolama özelliği ekler.</li>
+<li><b>Desktop Experience (Masaüstü Deneyimi) ve Server Core:</b> Core'da grafik arabirim yoktur ve daha güvenlidir. Öğrenirken Desktop Experience kullanacak, Core'u daha sonra deneyeceksiniz.</li>
+<li><b>Roller ve özellikler:</b> <i>rol</i> ana görevdir (AD DS, DNS, DHCP). <i>Özellik</i> onu destekler (Windows Server Backup (Windows Server Yedekleme), RSAT araçları).</li>
+<li><b>Server Manager</b> (Sunucu Yöneticisi) panodur. Asıl işlerin çoğu <b>MMC konsollarında</b> (<code>.msc</code> ile biten dosyalar) ve PowerShell'de yapılır.</li>
+<li><b>Event Viewer</b> (Olay Görüntüleyicisi), her hizmetin neyin ters gittiğini anlattığı yerdir. Onu okumayı şimdi öğrenin.</li>
+</ul>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · aynı araçlar Windows 11'de de var</span><pre>Get-Service | Where-Object Status -eq 'Running' | Select-Object -First 10
+Get-WinEvent -LogName System -MaxEvents 10 | Format-Table TimeCreated, Id, LevelDisplayName, ProviderName -AutoSize
+eventvwr.msc</pre></div>
+<p>DC'de kullanacağınız konsollar: <code>dsa.msc</code> (kullanıcılar ve bilgisayarlar), <code>dnsmgmt.msc</code> (DNS), <code>gpmc.msc</code> (Grup İlkesi), <code>dssite.msc</code> (siteler), <code>dhcpmgmt.msc</code> (DHCP), <code>dsac.exe</code> (Administrative Center (Yönetim Merkezi)).</p>
+
+<h2 id="6-powershell-basics">6. PowerShell temelleri</h2>
+<p>Bu kılavuzdaki her komut PowerShell'dir. Bu haftanın çoğunu burada geçirin.</p>
+
+<h3>Cmdlet'ler Fiil-İsim biçimindedir</h3>
+<p><code>Get-Service</code>, <code>New-ADUser</code>, <code>Set-DnsServerForwarder</code>. İsmi tahmin edebiliyorsanız komutu bulabilirsiniz.</p>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · komutları ve yardımı keşfedin</span><pre>Get-Command -Noun Service
+Get-Command -Verb Get -Noun Net*
+Get-Help Get-Service -Examples
+Get-Help Get-Service -Online</pre></div>
+<p>Yardım yetersiz görünüyorsa yönetici olarak açılmış bir PowerShell'den bir kez <code>Update-Help</code> çalıştırın.</p>
+
+<h3>Her şey bir nesnedir</h3>
+<p>PowerShell metin değil, özellikleri olan <b>nesneler</b> aktarır. <code>Get-Member</code> bir nesnenin nelere sahip olduğunu gösterir.</p>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · bir nesnenin içine bakın</span><pre>Get-Service -Name Spooler | Get-Member
+(Get-Service -Name Spooler).Status
+Get-Service -Name Spooler | Select-Object Name, Status, StartType</pre></div>
+
+<h3>İşlem hattı</h3>
+<p><code>|</code> nesneleri bir komuttan diğerine gönderir. Sürekli kullanacağınız dört komut:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Cmdlet</th><th>Ne yapar</th><th>Kısa biçim</th></tr></thead>
+<tbody>
+<tr><td data-l="Cmdlet"><code>Where-Object</code></td><td data-l="Ne yapar">Filtreler</td><td data-l="Kısa"><code>?</code> veya <code>where</code></td></tr>
+<tr><td data-l="Cmdlet"><code>Select-Object</code></td><td data-l="Ne yapar">Özellikleri veya ilk N öğeyi seçer</td><td data-l="Kısa"><code>select</code></td></tr>
+<tr><td data-l="Cmdlet"><code>Sort-Object</code></td><td data-l="Ne yapar">Sıralar</td><td data-l="Kısa"><code>sort</code></td></tr>
+<tr><td data-l="Cmdlet"><code>ForEach-Object</code></td><td data-l="Ne yapar">Her öğe için bir şey yapar</td><td data-l="Kısa"><code>%</code> veya <code>foreach</code></td></tr>
+</tbody></table></div>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · işlem hattı alıştırması</span><pre># Top 5 processes by memory
+Get-Process | Sort-Object WorkingSet -Descending | Select-Object -First 5 Name, @{n='MB';e={[math]::Round($_.WorkingSet/1MB)}}
+
+# Stopped services that should start automatically
+Get-Service | Where-Object { $_.StartType -eq 'Automatic' -and $_.Status -ne 'Running' }
+
+# Count files by extension in your Documents folder
+Get-ChildItem $HOME\Documents -File -Recurse -ErrorAction SilentlyContinue | Group-Object Extension | Sort-Object Count -Descending | Select-Object -First 10 Count, Name</pre></div>
+
+<h3>Değişkenler, dizeler, diziler, karma tablolar</h3>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · bu kılavuzdaki her betiğin yapı taşları</span><pre>$domain = "ad.contoso.edu"
+$ou     = "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+"The domain is $domain"                 # double quotes expand variables
+'The domain is $domain'                 # single quotes do not
+
+$names = "Alex", "María", "Lukas"        # array
+$names.Count
+$names[0]
+
+$user = @{ Name = "Alex"; Dept = "Computer Science" }   # hashtable (key = value)
+$user.Dept
+
+foreach ($n in $names) { "Hello $n" }</pre></div>
+
+<h3>CSV dosyaları: toplu kullanıcı oluşturma nasıl çalışır?</h3>
+<div class="cb"><span class="on">BİLGİSAYARINIZ · bir CSV oluşturun, geri okuyun, üzerinde döngü kurun</span><pre>$csv = "$env:TEMP\students-practice.csv"
+@"
+StudentNo,FirstName,LastName
+2021001001,María,García
+2021001002,Lukas,Müller
+2021001003,Aisha,Khan
+"@ | Set-Content -Path $csv -Encoding UTF8
+
+$rows = Import-Csv $csv
+$rows | Format-Table
+foreach ($r in $rows) { "$($r.StudentNo)@students.contoso.edu  ->  $($r.FirstName) $($r.LastName)" }</pre></div>
+<p><code>$($r.StudentNo)</code> ifadesine dikkat edin: bir dizenin içinde, bir özelliğin etrafında <code>$( )</code> olması gerekir. Bu olmadan tüm nesne yazdırılır ve ardından <code>.StudentNo</code> gelir. Bu, en yaygın betik yazma hatasıdır.</p>
+
+<h3>Uzun komutlar ve yönetici hakları</h3>
+<ul>
+<li>Bir satırın sonundaki <b>ters tırnak</b> <code>`</code> komutu sonraki satırda devam ettirir. Ondan sonra hiçbir şey, bir boşluk bile gelmemelidir.</li>
+<li>Birçok sunucu komutu <b>yükseltilmiş</b> bir PowerShell gerektirir: sağ tıklayın → Run as administrator (Yönetici olarak çalıştır).</li>
+<li>Bir <code>.ps1</code> dosyası çalışmıyorsa <code>Get-ExecutionPolicy</code> değerini kontrol edin. <code>Set-ExecutionPolicy RemoteSigned -Scope CurrentUser</code> kendi betiklerinizin çalışmasına izin verir.</li>
+<li>Aksanlı karakterler içeren betikleri <b>UTF-8 with BOM</b> (BOM'lu UTF-8) olarak kaydedin. Windows PowerShell 5.1, BOM'suz UTF-8'i yanlış okur ve <code>é</code> anlamsız karakterlere dönüşür.</li>
+</ul>
+
+<h2 id="self-check">Kendinizi test edin</h2>
+<details class="q"><summary>Bilgisayarınızın adresi 169.254.12.7. Bu size ne söyler?</summary><div>DHCP ile adres istemiş ve hiçbir sunucu yanıt vermemiştir. Kabloyu veya anahtarı, DHCP sunucusunu ve kapsamın dolu olup olmadığını kontrol edin.</div></details>
+<details class="q"><summary>Etki alanındaki bir bilgisayar neden DNS sunucusu olarak 8.8.8.8 kullanamaz?</summary><div>Google'ın DNS'inde iç etki alanınıza ait kayıt yoktur; bu yüzden <code>_ldap._tcp.dc._msdcs…</code> için SRV sorgusu başarısız olur ve bilgisayar bir DC bulamaz.</div></details>
+<details class="q"><summary>"SRV 0 100 389 dc01…" içindeki sayılar ne anlama gelir?</summary><div>Öncelik 0 (düşük olan kazanır), ağırlık 100 (aynı önceliğe sahip sunucular arasında yük paylaşımı), bağlantı noktası 389 (LDAP), hedef ana bilgisayar dc01.</div></details>
+<details class="q"><summary>Bir /24 ağında kaç cihaz adres alabilir?</summary><div>254. .0 ağ adresi ve .255 yayın adresi kullanılamaz.</div></details>
+<details class="q"><summary>Bir etki alanının size ait olduğunu Microsoft 365'e hangi kayıt türü kanıtlar?</summary><div>Bir TXT kaydı (MX kaydı da kabul edilir, ancak normalde TXT kullanılır).</div></details>
+<details class="q"><summary>Adı "Win" ile başlayan çalışan hizmetleri listeleyen tek satırlık bir komut yazın.</summary><div><code>Get-Service Win* | Where-Object Status -eq 'Running'</code></div></details>
+<details class="q"><summary><code>"$r.StudentNo@x.com"</code> neden yanlış şeyi yazdırır?</summary><div>Yalnızca <code>$r</code> genişletilir. <code>"$($r.StudentNo)@x.com"</code> kullanın.</div></details>
+
+</article>
+<div class="complete"><p>"Hazır olma ölçütü" kontrolünü geçtiniz mi?</p><button class="btn" id="mark-done" data-n="1" type="button" aria-pressed="false">1. aşamayı tamamlandı olarak işaretle</button></div>
+<p class="reportline">Bu sayfada yanlış, anlaşılmayan veya güncelliğini yitirmiş bir şey mi var? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%201%3A%20&amp;page=tr%2Fstage-1.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a></p>
+<nav class="pager" aria-label="Önceki ve sonraki aşama"><a href="index.html"><small>Geri</small><b>← Kurs ana sayfası</b></a><a class="next" href="stage-2.html"><small>Sonraki · Aşama 2</small><b>Laboratuvarı kurma →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Bu sayfada"><h2>Bu sayfada</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University ve bu kurstaki tüm adlar, etki alanları, IP adresleri ve telefon numaraları kurgusaldır. Microsoft ile bağlantılı değildir ve Microsoft tarafından onaylanmamıştır. Komutlar Windows Server 2025, Windows 11 ve Microsoft Entra'yı hedefler.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%201%3A%20&amp;page=tr%2Fstage-1.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a> · Hazırlayan: <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

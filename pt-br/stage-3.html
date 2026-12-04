@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etapa 3: Seu primeiro controlador de domínio · AD Hybrid Lab</title>
+<meta name="description" content="O DC01 se torna o primeiro controlador de domínio de uma floresta nova, ad.contoso.edu. Depois você verifica se ele está íntegro, configura o DNS corretamente e o transforma na fonte de horário de todo o domínio.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Etapa 3: Seu primeiro controlador de domínio · AD Hybrid Lab">
+<meta property="og:description" content="O DC01 se torna o primeiro controlador de domínio de uma floresta nova, ad.contoso.edu. Depois você verifica se ele está íntegro, configura o DNS corretamente e o transforma na fonte de horário de todo o domínio.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-3.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-3.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-3.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-3.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-3.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-3.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-3.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Principal"><a href="index.html#path" aria-current="page">Trilha</a><a href="reference.html">Referência</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Idioma: Português (Brasil)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>PT</span></summary><ul><li><a href="../stage-3.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-3.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-3.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../de/stage-3.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-3.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-3.html" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Alternar entre tema claro e escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Trilha de aprendizagem"><h2>Trilha de aprendizagem</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Cerca de 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monte o laboratório</span><small>Cerca de 1 dia</small></span></a></li><li><a href="stage-3.html" data-stage-link="3" aria-current="page"><span class="n">3</span><span><span class="t">Seu primeiro controlador de domínio</span><small>2–3 dias</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundância</span><small>2–3 dias</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos do diretório</span><small>3–4 dias</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes e Política de Grupo</span><small>3–4 dias</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC e LAPS</span><small>Cerca de 2 dias</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Proteja, faça backup, opere</span><small>2–3 dias</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Próximos passos</span><small>2–4 semanas</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Início do curso</a><a href="reference.html">Capítulos de referência</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Trilha de navegação"><a href="index.html">Início</a><span>/</span><a href="index.html#path">Trilha de aprendizagem</a><span>/</span><span>Etapa 3</span></nav>
+<details class="mobile-stages"><summary>Todas as 10 etapas</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Cerca de 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monte o laboratório</span><small>Cerca de 1 dia</small></span></a></li><li><a href="stage-3.html" data-stage-link="3" aria-current="page"><span class="n">3</span><span><span class="t">Seu primeiro controlador de domínio</span><small>2–3 dias</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundância</span><small>2–3 dias</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos do diretório</span><small>3–4 dias</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes e Política de Grupo</span><small>3–4 dias</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Administrador local, UAC e LAPS</span><small>Cerca de 2 dias</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Proteja, faça backup, opere</span><small>2–3 dias</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Próximos passos</span><small>2–4 semanas</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Etapa 3 de 10</span>
+<h1>Seu primeiro controlador de domínio</h1>
+<p class="lede">O DC01 se torna o primeiro controlador de domínio de uma floresta nova, <code>ad.contoso.edu</code>. Depois você verifica se ele está íntegro, configura o DNS corretamente e o transforma na fonte de horário de todo o domínio.</p>
+<div class="facts">
+<div><b>Tempo</b>2–3 dias</div>
+<div><b>Partes do guia</b>Capítulo 1 · Partes 4–7</div>
+<div><b>Ponto de partida</b>DC01 preparado na etapa 2, com um ponto de verificação</div>
+</div>
+<div class="ready"><b>Pronto quando</b> <code>dcdiag /q</code> não imprimir nada, a consulta SRV <code>_ldap._tcp.dc._msdcs.ad.contoso.edu</code> retornar o DC01, a pesquisa reversa de 10.10.10.10 retornar o nome dele e <code>w32tm /query /status</code> mostrar uma fonte de horário da internet.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-what-promotion-actually-does">1. O que a "promoção" realmente faz</h2>
+<p>Promover um servidor a DC é uma mudança grande. Quando você executa o comando do passo 3, o Windows:</p>
+<ul>
+<li>Cria o banco de dados do AD <code>C:\Windows\NTDS\ntds.dit</code> e os logs de transação dele.</li>
+<li>Cria o <b>SYSVOL</b> (<code>C:\Windows\SYSVOL</code>), compartilhado como <code>\\ad.contoso.edu\SYSVOL</code>. Os arquivos de Política de Grupo e os scripts de logon ficam aqui e são replicados entre os DCs.</li>
+<li>Cria os grupos internos: <b>Domain Admins</b>, <b>Enterprise Admins</b>, <b>Schema Admins</b>, <b>Domain Users</b>, <b>Domain Computers</b> e outros (em um Windows Server em português: Admins. do domínio, Admins. corporativos, Administradores de esquema, Usuários do domínio, Computadores do domínio).</li>
+<li>Transforma o <b>Administrator</b> local no Administrator do <b>domínio</b>, com a mesma senha. Depois disso, um DC não tem contas locais utilizáveis.</li>
+<li>Instala o DNS e cria as zonas <code>ad.contoso.edu</code> e <code>_msdcs.ad.contoso.edu</code>, armazenadas <b>dentro do AD</b> (integradas ao AD), para que sejam replicadas automaticamente para os outros DCs.</li>
+<li>Registra os registros SRV que você conheceu na etapa 1, para que os clientes encontrem este DC.</li>
+<li>Dá ao DC01 as cinco funções FSMO e o torna um Catálogo Global.</li>
+</ul>
+
+<h2 id="2-install-the-ad-ds-role">2. Instale a função AD DS</h2>
+<p>Isso só copia os binários. Nada é configurado ainda.</p>
+<div class="cb"><span class="on">DC01 (PowerShell de administrador) · instale a função e as ferramentas</span><pre>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools</pre></div>
+<div class="out"><span class="on">Esperado</span><pre>Success Restart Needed Exit Code      Feature Result
+------- -------------- ---------      --------------
+True    No             Success        {Active Directory Domain Services, Group P...</pre></div>
+
+<h2 id="3-create-the-forest">3. Crie a floresta</h2>
+<h3>Primeiro, um teste</h3>
+<p><code>Test-ADDSForestInstallation</code> recebe os mesmos parâmetros e verifica tudo sem alterar nada. Profissionais sempre o executam primeiro.</p>
+<div class="cb"><span class="on">DC01 · teste a promoção</span><pre>$dsrm = Read-Host -AsSecureString "DSRM password"
+Test-ADDSForestInstallation `
+  -DomainName "ad.contoso.edu" `
+  -DomainNetbiosName "CONTOSO" `
+  -ForestMode "WinThreshold" -DomainMode "WinThreshold" `
+  -InstallDns `
+  -SafeModeAdministratorPassword $dsrm</pre></div>
+<p>Procure <code>Status : Success</code>. Avisos são normais (veja abaixo). Qualquer <b>Error</b> (erro) precisa ser corrigido antes.</p>
+
+<h3>Agora pra valer</h3>
+<div class="cb"><span class="on">DC01 · crie a floresta ad.contoso.edu (reaproveita o $dsrm de cima)</span><pre>Install-ADDSForest `
+  -DomainName "ad.contoso.edu" `
+  -DomainNetbiosName "CONTOSO" `
+  -ForestMode "WinThreshold" -DomainMode "WinThreshold" `
+  -InstallDns `
+  -SafeModeAdministratorPassword $dsrm `
+  -Force</pre></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Parâmetro</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td data-l="Parâmetro"><code>-DomainName</code></td><td data-l="Significado">O nome DNS do novo domínio (e raiz da floresta)</td></tr>
+<tr><td data-l="Parâmetro"><code>-DomainNetbiosName</code></td><td data-l="Significado">O nome curto anterior ao Windows 2000, como em <code>CONTOSO\alex</code></td></tr>
+<tr><td data-l="Parâmetro"><code>-ForestMode / -DomainMode</code></td><td data-l="Significado">Nível funcional. <code>WinThreshold</code> = Windows Server 2016, o nível mais alto que a maioria dos recursos exige. O Server 2025 tem o próprio nível (<code>Win2025</code>), mas aí todos os DCs precisam ser 2025.</td></tr>
+<tr><td data-l="Parâmetro"><code>-InstallDns</code></td><td data-l="Significado">Instala o DNS neste DC e cria as zonas</td></tr>
+<tr><td data-l="Parâmetro"><code>-SafeModeAdministratorPassword</code></td><td data-l="Significado">A senha do <b>DSRM</b>: uma senha local de emergência para iniciar o DC em modo de reparo quando o próprio AD está quebrado</td></tr>
+<tr><td data-l="Parâmetro"><code>-Force</code></td><td data-l="Significado">Não pergunta "tem certeza?"</td></tr>
+</tbody></table></div>
+<p>Espere dois avisos amarelos. Os dois são normais em um laboratório:</p>
+<ul>
+<li>Sobre <b>"Allow cryptography algorithms compatible with Windows NT 4.0"</b> (Permitir algoritmos de criptografia compatíveis com o Windows NT 4.0): um padrão seguro, nada a fazer.</li>
+<li><b>"A delegation for this DNS server cannot be created…"</b> (Não é possível criar uma delegação para este servidor DNS…): os servidores de <code>contoso.edu</code> na internet não apontam para o DNS do seu laboratório. Isso é esperado e correto.</li>
+</ul>
+<p>O servidor reinicia sozinho. A primeira inicialização demora mais ("Applying computer settings", Aplicando configurações do computador).</p>
+<div class="note"><p>Guarde a senha do DSRM em um gerenciador de senhas. Você vai usá-la na etapa 8 se praticar uma restauração.</p></div>
+
+<h3>Entre pela primeira vez</h3>
+<p>Na tela de entrada, escolha <i>Other user</i> (Outro usuário) e digite <code>CONTOSO\Administrator</code> com a mesma senha que o Administrator local tinha.</p>
+
+<h2 id="4-check-that-the-dc-is-healthy">4. Verifique se o DC está íntegro</h2>
+<p>Aguarde cerca de 5 minutos depois da primeira entrada para que todos os serviços se estabilizem. Depois:</p>
+<div class="cb"><span class="on">DC01 · dados do domínio e da floresta</span><pre>Get-ADDomain | Select-Object DNSRoot, NetBIOSName, PDCEmulator, DomainMode
+Get-ADForest | Select-Object Name, ForestMode, SchemaMaster, GlobalCatalogs
+netdom query fsmo</pre></div>
+<div class="out"><span class="on">Esperado</span><pre>DNSRoot           NetBIOSName PDCEmulator              DomainMode
+-------           ----------- -----------              ----------
+ad.contoso.edu CONTOSO     DC01.ad.contoso.edu   Windows2016Domain
+
+Schema master               DC01.ad.contoso.edu
+Domain naming master        DC01.ad.contoso.edu
+PDC                         DC01.ad.contoso.edu
+RID pool manager            DC01.ad.contoso.edu
+Infrastructure master       DC01.ad.contoso.edu</pre></div>
+
+<div class="cb"><span class="on">DC01 · dcdiag (o modo silencioso só imprime problemas)</span><pre>dcdiag /q</pre></div>
+<p><b>Nenhuma saída é o objetivo.</b> Para ver tudo o que ele testa, execute <code>dcdiag</code> sem <code>/q</code>: cada teste (Connectivity, Advertising, FsmoCheck, KccEvent, NetLogons, Services, SysVolCheck…) deve dizer <i>passed test</i> (passou no teste).</p>
+<div class="note"><p>Nos primeiros 10–15 minutos depois da promoção, o <code>dcdiag</code> costuma reclamar de <b>DFSREvent</b>, <b>SystemLog</b> ou <b>SysVolCheck</b> enquanto o SYSVOL termina a configuração inicial. Aguarde e execute de novo antes de investigar.</p></div>
+
+<div class="cb"><span class="on">DC01 · os registros SRV que os clientes usam para encontrar você</span><pre>Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.contoso.edu
+Resolve-DnsName -Type SRV _kerberos._tcp.ad.contoso.edu
+Get-DnsServerResourceRecord -ZoneName "_msdcs.ad.contoso.edu" -RRType Srv | Select-Object -First 10 HostName, @{n='Target';e={$_.RecordData.DomainName}}</pre></div>
+<div class="cb"><span class="on">DC01 · os serviços que fazem um DC</span><pre>Get-Service NTDS, DNS, Netlogon, KDC, DFSR, W32Time | Format-Table Name, Status, StartType</pre></div>
+<p>Todos devem estar <code>Running</code>. <b>NTDS</b> é o diretório, <b>KDC</b> é o Kerberos, <b>Netlogon</b> registra os registros SRV e cuida dos logons, <b>DFSR</b> replica o SYSVOL.</p>
+
+<h3>Faça um tour pelos consoles</h3>
+<ul>
+<li><code>dsa.msc</code> (Active Directory Users and Computers, ou Usuários e Computadores do Active Directory): abra o domínio. Você verá os contêineres <b>Builtin</b>, <b>Computers</b>, <b>Domain Controllers</b>, <b>Users</b> e outros. Em <b>Users</b>, encontre <b>Administrator</b>, <b>Guest</b> (Convidado, desabilitado) e <b>krbtgt</b> (desabilitado; ele guarda a chave que assina cada tíquete Kerberos, nunca o exclua).</li>
+<li><code>dnsmgmt.msc</code> (DNS Manager, ou Gerenciador DNS): abra <i>Forward Lookup Zones → _msdcs.ad.contoso.edu → dc → _tcp</i> (Zonas de Pesquisa Direta) e encontre o registro <code>_ldap</code> que você acabou de consultar.</li>
+<li><code>gpmc.msc</code> (Group Policy Management, ou Gerenciamento de Política de Grupo): já existem dois GPOs, <b>Default Domain Policy</b> e <b>Default Domain Controllers Policy</b>.</li>
+<li><code>dssite.msc</code> (Sites and Services, ou Sites e Serviços do Active Directory): um site chamado <i>Default-First-Site-Name</i> com o DC01 dentro. Você o renomeia na etapa 4.</li>
+</ul>
+
+<h2 id="5-configure-dns-properly">5. Configure o DNS corretamente</h2>
+<h3>Encaminhadores</h3>
+<p>Seu DC responde sozinho por <code>ad.contoso.edu</code>. Para todo o resto (microsoft.com, windowsupdate…), ele deve perguntar a um resolvedor externo confiável. Esses são os <b>encaminhadores</b> (forwarders). Sem eles, o DC usa as <b>dicas de raiz</b> (root hints), que são mais lentas.</p>
+<div class="cb"><span class="on">DC01 · encaminhadores</span><pre>Set-DnsServerForwarder -IPAddress 1.1.1.1, 8.8.8.8
+Get-DnsServerForwarder
+Resolve-DnsName www.microsoft.com</pre></div>
+<p>Na universidade, você usaria os resolvedores do campus ou do provedor em vez dos públicos.</p>
+
+<h3>Zona de pesquisa reversa</h3>
+<p>Transforma um IP de volta em nome (registros PTR). Muitas ferramentas e logs dependem dela, e o <code>nslookup</code> reclama sem ela.</p>
+<div class="cb"><span class="on">DC01 · zona reversa para 10.10.10.0/24 e registro do PTR do DC01</span><pre>Add-DnsServerPrimaryZone -NetworkId "10.10.10.0/24" -ReplicationScope Forest
+ipconfig /registerdns
+Start-Sleep -Seconds 20
+Resolve-DnsName 10.10.10.10</pre></div>
+<div class="out"><span class="on">Esperado</span><pre>Name                       Type   TTL   Section    NameHost
+----                       ----   ---   -------    --------
+10.10.10.10.in-addr.arpa   PTR    1200  Answer     DC01.ad.contoso.edu</pre></div>
+
+<h3>Envelhecimento e limpeza</h3>
+<p>Os PCs registram os próprios registros A. Quando um PC é renomeado ou desativado, o registro antigo fica para sempre, a menos que a <b>limpeza</b> (scavenging) o remova. Os registros recebem um carimbo de data/hora; tudo o que não for atualizado por 14 dias (7 dias sem atualização + 7 dias de atualização, por padrão) fica obsoleto e é excluído.</p>
+<div class="cb"><span class="on">DC01 · habilite o envelhecimento e a limpeza</span><pre>Set-DnsServerScavenging -ScavengingState $true -ScavengingInterval 7.00:00:00 -ApplyOnAllZones
+Set-DnsServerZoneAging -Name "ad.contoso.edu" -Aging $true
+Set-DnsServerZoneAging -Name "10.10.10.in-addr.arpa" -Aging $true
+Get-DnsServerScavenging</pre></div>
+<div class="note warn"><p>Registros estáticos criados à mão não têm carimbo de data/hora e nunca são limpos. Mas, em produção, ative a limpeza com cuidado: se os intervalos forem menores que o tempo de concessão do DHCP, registros ativos podem sumir.</p></div>
+
+<h3>As configurações de DNS do próprio DC01</h3>
+<div class="cb"><span class="on">DC01 · verifique</span><pre>Get-DnsClientServerAddress -InterfaceAlias "Ethernet" -AddressFamily IPv4</pre></div>
+<p>A promoção definiu isso como <code>127.0.0.1</code> (ele mesmo). Isso está correto para um único DC. Na etapa 4, com dois DCs, cada um vai apontar primeiro para o parceiro.</p>
+
+<h2 id="6-time-sync">6. Sincronização de horário</h2>
+<p>Os tíquetes Kerberos carregam carimbos de data/hora. Se o relógio de um PC estiver mais de <b>5 minutos</b> diferente do relógio do DC, o logon falha. O AD resolve isso com uma hierarquia:</p>
+<div class="tree">NTP da internet (pool.ntp.org)
+   └── Emulador de PDC (DC01)          ← o único que você configura
+         ├── outros DCs (DC02)
+         └── servidores membros e PCs  ← seguem automaticamente</div>
+<div class="cb"><span class="on">DC01 (Emulador de PDC) · fonte de horário externa</span><pre>w32tm /config /manualpeerlist:"0.pool.ntp.org 1.pool.ntp.org" /syncfromflags:manual /reliable:yes /update
+Restart-Service w32time
+w32tm /resync
+w32tm /query /status
+w32tm /query /source</pre></div>
+<div class="out"><span class="on">Esperado (os valores variam)</span><pre>Leap Indicator: 0(no warning)
+Stratum: 3 (secondary reference - syncd by (S)NTP)
+Source: 0.pool.ntp.org
+...
+0.pool.ntp.org</pre></div>
+<p>Se <code>Source</code> disser <code>Local CMOS Clock</code> ou <code>VM IC Time Synchronization Provider</code>, a configuração não foi aplicada; confira o comando e se a porta UDP 123 não está bloqueada. Você pode ver a diferença de horário ao vivo com:</p>
+<div class="cb"><span class="on">DC01 · compare com o relógio da internet</span><pre>w32tm /stripchart /computer:0.pool.ntp.org /samples:3 /dataonly</pre></div>
+<div class="why"><p>Se a função de Emulador de PDC algum dia passar para outro DC, esse DC também precisa receber esta configuração, e o antigo precisa voltar para <code>/syncfromflags:domhier</code>.</p></div>
+
+<h2 id="7-checkpoint">7. Ponto de verificação</h2>
+<div class="cb"><span class="on">HOST · salve este estado íntegro</span><pre>Checkpoint-VM -Name DC01 -SnapshotName "Forest created, DNS and time configured"</pre></div>
+
+<h2 id="troubleshooting">Solução de problemas</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problema</th><th>Solução</th></tr></thead>
+<tbody>
+<tr><td data-l="Problema">A promoção falha: a senha do Administrator local não atende aos requisitos</td><td data-l="Solução">Defina uma senha forte: <code>net user Administrator *</code> e tente de novo.</td></tr>
+<tr><td data-l="Problema">A promoção falha: nome já em uso / conflito de NetBIOS</td><td data-l="Solução">Você está em uma rede com outro domínio. O laboratório precisa usar o switch isolado LabNAT.</td></tr>
+<tr><td data-l="Problema">Não consigo entrar depois de reiniciar</td><td data-l="Solução">Use <code>CONTOSO\Administrator</code>, não apenas <code>Administrator</code>. A senha é a antiga senha local.</td></tr>
+<tr><td data-l="Problema">A consulta SRV falha</td><td data-l="Solução">Confira se o cliente DNS do DC01 aponta para 127.0.0.1. Execute <code>Restart-Service Netlogon</code> para registrar os registros de novo e depois <code>dcdiag /test:dns</code>.</td></tr>
+<tr><td data-l="Problema">Nomes da internet não são resolvidos</td><td data-l="Solução"><code>Get-DnsServerForwarder</code>; confira se a VM tem internet (<code>Test-NetConnection 1.1.1.1 -Port 53</code>).</td></tr>
+<tr><td data-l="Problema">O horário continua em Local CMOS Clock</td><td data-l="Solução">Execute de novo exatamente a linha <code>w32tm /config</code>, reinicie o w32time e execute <code>w32tm /resync /rediscover</code>.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Autoavaliação</h2>
+<details class="q"><summary>O que acontece com o Administrator local do DC01 durante a promoção?</summary><div>Ele se torna o Administrator do domínio (CONTOSO\Administrator) com a mesma senha. Os DCs não têm contas SAM locais utilizáveis.</div></details>
+<details class="q"><summary>Para que serve a senha do DSRM?</summary><div>Para iniciar o DC no Modo de Restauração dos Serviços de Diretório (Directory Services Restore Mode), com o AD offline, para repará-lo ou restaurá-lo.</div></details>
+<details class="q"><summary>Por que as zonas DNS são "integradas ao AD"?</summary><div>Elas ficam armazenadas no banco de dados do AD e são replicadas junto com ele, então todo DC que executa DNS tem os mesmos registros sem transferências de zona separadas.</div></details>
+<details class="q"><summary>Qual DC deve sincronizar o horário com a internet, e por que só ele?</summary><div>O Emulador de PDC. Todos os outros seguem a hierarquia do domínio, então existe exatamente uma fonte da verdade.</div></details>
+<details class="q"><summary>O que significa "nenhuma saída" de <code>dcdiag /q</code>?</summary><div>Todos os testes passaram. O modo silencioso só imprime falhas.</div></details>
+<details class="q"><summary>O que é a krbtgt?</summary><div>A conta cuja chave assina todos os tíquetes Kerberos do domínio. Ela é desabilitada para logon por design e nunca deve ser excluída.</div></details>
+
+</article>
+<div class="complete"><p>Passou na verificação "Pronto quando"?</p><button class="btn" id="mark-done" data-n="3" type="button" aria-pressed="false">Marcar a etapa 3 como concluída</button></div>
+<p class="reportline">Algo errado, confuso ou desatualizado nesta página? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BPT%5D%20Stage%203%3A%20&amp;page=pt-br%2Fstage-3.html&amp;language=Portugu%C3%AAs%20%28Brasil%29">Relatar um problema</a></p>
+<nav class="pager" aria-label="Etapa anterior e próxima"><a href="stage-2.html"><small>Anterior · Etapa 2</small><b>← Monte o laboratório</b></a><a class="next" href="stage-4.html"><small>Próxima · Etapa 4</small><b>Redundância →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Nesta página"><h2>Nesta página</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>A Contoso University e todos os nomes, domínios, endereços IP e números de telefone deste curso são fictícios. Sem afiliação com a Microsoft nem endosso dela. Os comandos são voltados ao Windows Server 2025, Windows 11 e Microsoft Entra.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BPT%5D%20Stage%203%3A%20&amp;page=pt-br%2Fstage-3.html&amp;language=Portugu%C3%AAs%20%28Brasil%29">Relatar um problema</a> · Feito por <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

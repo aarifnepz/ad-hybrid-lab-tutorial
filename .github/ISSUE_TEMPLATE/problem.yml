@@ -1,0 +1,52 @@
+name: Report a problem
+description: Something in the tutorial is wrong, unclear, out of date, badly translated or broken.
+title: "Problem: "
+labels: ["problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the AD Hybrid Lab tutorial. You can write in English, Spanish, Portuguese, German, French or Turkish.
+        **Please don't paste passwords, keys, real domain names or other personal data.**
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page and section where you found the problem. Filled in automatically when you use the "Report a problem" link on the site.
+      placeholder: es/stage-3.html#3-create-the-forest
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language of the page
+      placeholder: English
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - A command fails or gives different output
+        - A step is unclear or missing
+        - Information is out of date
+        - Translation problem
+        - Typo, broken link or layout problem
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead. Paste error messages as text, not screenshots, if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested fix (optional)
+  - type: input
+    id: environment
+    attributes:
+      label: Your setup (optional)
+      placeholder: Windows Server 2025, Windows 11 24H2, Hyper-V on Windows 11 Pro

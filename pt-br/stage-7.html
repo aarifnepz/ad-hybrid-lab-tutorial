@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etapa 7: Administrador local, UAC e LAPS · AD Hybrid Lab</title>
+<meta name="description" content="Você vive na prática a situação de &quot;digitar .\administrator no prompt do UAC&quot;, vê exatamente o que isso faz, entende por que uma única senha compartilhada é perigosa e a substitui pelo Windows LAPS: uma senha única e rotativa por PC, que o helpdesk lê no AD.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Etapa 7: Administrador local, UAC e LAPS · AD Hybrid Lab">
+<meta property="og:description" content="Você vive na prática a situação de &quot;digitar .\administrator no prompt do UAC&quot;, vê exatamente o que isso faz, entende por que uma única senha compartilhada é perigosa e a substitui pelo Windows LAPS: uma senha única e rotativa por PC, que o helpdesk lê no AD.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-7.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-7.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-7.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-7.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-7.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-7.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-7.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Principal"><a href="index.html#path" aria-current="page">Trilha</a><a href="reference.html">Referência</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Idioma: Português (Brasil)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>PT</span></summary><ul><li><a href="../stage-7.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-7.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-7.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="../de/stage-7.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-7.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-7.html" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Alternar entre tema claro e escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Trilha de aprendizagem"><h2>Trilha de aprendizagem</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Cerca de 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monte o laboratório</span><small>Cerca de 1 dia</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Seu primeiro controlador de domínio</span><small>2–3 dias</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundância</span><small>2–3 dias</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos do diretório</span><small>3–4 dias</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes e Política de Grupo</span><small>3–4 dias</small></span></a></li><li><a href="stage-7.html" data-stage-link="7" aria-current="page"><span class="n">7</span><span><span class="t">Administrador local, UAC e LAPS</span><small>Cerca de 2 dias</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Proteja, faça backup, opere</span><small>2–3 dias</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Próximos passos</span><small>2–4 semanas</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Início do curso</a><a href="reference.html">Capítulos de referência</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Trilha de navegação"><a href="index.html">Início</a><span>/</span><a href="index.html#path">Trilha de aprendizagem</a><span>/</span><span>Etapa 7</span></nav>
+<details class="mobile-stages"><summary>Todas as 10 etapas</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Fundamentos</span><small>Cerca de 1 semana</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Monte o laboratório</span><small>Cerca de 1 dia</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Seu primeiro controlador de domínio</span><small>2–3 dias</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundância</span><small>2–3 dias</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Objetos do diretório</span><small>3–4 dias</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clientes e Política de Grupo</span><small>3–4 dias</small></span></a></li><li><a href="stage-7.html" data-stage-link="7" aria-current="page"><span class="n">7</span><span><span class="t">Administrador local, UAC e LAPS</span><small>Cerca de 2 dias</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Proteja, faça backup, opere</span><small>2–3 dias</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 híbrido</span><small>1–2 semanas</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Próximos passos</span><small>2–4 semanas</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Etapa 7 de 10</span>
+<h1>Administrador local, UAC e LAPS</h1>
+<p class="lede">Você vive na prática a situação de "digitar <code>.\administrator</code> no prompt do UAC", vê exatamente o que isso faz, entende por que uma única senha compartilhada é perigosa e a substitui pelo Windows LAPS: uma senha única e rotativa por PC, que o helpdesk lê no AD.</p>
+<div class="facts">
+<div><b>Tempo</b>Cerca de 2 dias</div>
+<div><b>Parte do guia</b>Capítulo 2</div>
+<div><b>Máquinas</b>DC01, LAB-PC01 (em OU=Lab-PCs)</div>
+</div>
+<div class="ready"><b>Pronto quando</b> <code>Get-LapsADPassword LAB-PC01 -AsPlainText</code> retornar uma senha, você a usar para elevar privilégios como Alex, a senha mudar sozinha depois do período de carência e uma conta de helpdesk conseguir lê-la enquanto o Alex não consegue.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-two-account-databases-on-one-pc">1. Dois bancos de dados de contas em um PC</h2>
+<p>Um PC ingressado no domínio ainda tem o próprio pequeno banco de dados de contas, o <b>SAM</b>. Então um nome de conta pode significar duas coisas diferentes:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Conta local</th><th>Conta de domínio</th></tr></thead>
+<tbody>
+<tr><td data-l="">Armazenada em</td><td data-l="Local">No SAM do próprio PC</td><td data-l="Domínio">No AD, nos DCs</td></tr>
+<tr><td data-l="">Existe em</td><td data-l="Local">Somente naquele PC</td><td data-l="Domínio">Em todo PC ingressado no domínio</td></tr>
+<tr><td data-l="">Escrita como</td><td data-l="Local"><code>.\Administrator</code> = <code>LAB-PC01\Administrator</code></td><td data-l="Domínio"><code>CONTOSO\alex.morgan</code> ou <code>alex.morgan@contoso.edu</code></td></tr>
+<tr><td data-l="">Precisa de um DC para entrar</td><td data-l="Local">Não</td><td data-l="Domínio">Sim (ou credenciais em cache)</td></tr>
+</tbody></table></div>
+<p><b>O ponto significa "este computador".</b> Em um PC do domínio, um <code>Administrator</code> sem prefixo normalmente é interpretado como <code>CONTOSO\Administrator</code>, o administrador do <i>domínio</i>. Digitar a senha de um Domain Admin em um PC de aluno é exatamente o que você nunca deve fazer (a etapa 8 explica por quê).</p>
+
+<h3>Veja com seus olhos</h3>
+<p>Entre no LAB-PC01 com a conta local da etapa 6: nome de usuário <code>.\localadmin</code>.</p>
+<div class="cb"><span class="on">LAB-PC01 (como .\localadmin, PowerShell de administrador) · usuários e administradores locais</span><pre>Get-LocalUser | Select-Object Name, Enabled, SID
+Get-LocalGroupMember -Group "Administrators"</pre></div>
+<div class="out"><span class="on">Esperado (SIDs abreviados)</span><pre>Name               Enabled SID
+----               ------- ---
+Administrator      False   S-1-5-21-…-500
+DefaultAccount     False   S-1-5-21-…-503
+Guest              False   S-1-5-21-…-501
+localadmin         True    S-1-5-21-…-1001
+WDAGUtilityAccount False   S-1-5-21-…-504
+
+ObjectClass Name                      PrincipalSource
+----------- ----                      ---------------
+User        LAB-PC01\Administrator    Local
+User        LAB-PC01\localadmin       Local
+Group       CONTOSO\Domain Admins     ActiveDirectory</pre></div>
+<p>O <b>Administrator</b> interno (o SID dele sempre termina em <b>-500</b>) vem desabilitado por padrão no Windows 11. <b>CONTOSO\Domain Admins</b> foi adicionado quando o PC ingressou no domínio. (Em um Windows em português, o grupo local se chama Administradores e a conta interna, Administrador.)</p>
+
+<h2 id="2-experience-over-the-shoulder-elevation">2. Experimente a elevação "por cima do ombro"</h2>
+<p>Para este exercício, habilite o Administrator interno com uma senha temporária. O LAPS vai assumir essa senha na seção 4.</p>
+<div class="cb"><span class="on">LAB-PC01 (como .\localadmin, administrador) · habilite o Administrator interno</span><pre>Enable-LocalUser -Name Administrator
+Set-LocalUser -Name Administrator -Password (Read-Host -AsSecureString "Temporary password")</pre></div>
+<p>Saia e entre como <code>alex.morgan@contoso.edu</code> (um usuário padrão). Abra uma janela normal do PowerShell:</p>
+<div class="cb"><span class="on">LAB-PC01 (como Alex, janela normal) · anote estes valores</span><pre>whoami
+$env:USERPROFILE
+whoami /groups | Select-String "Mandatory"
+Get-PSDrive S</pre></div>
+<p>Agora peça uma janela elevada:</p>
+<div class="cb"><span class="on">LAB-PC01 (como Alex) · dispara o UAC</span><pre>Start-Process powershell -Verb RunAs</pre></div>
+<p>Como o Alex não é administrador, o UAC mostra um <b>prompt de credenciais</b> em vez de Sim/Não. Escolha <i>More choices → Use a different account</i> (Mais opções → Usar uma conta diferente), digite <code>.\Administrator</code> e a senha temporária. Na nova janela:</p>
+<div class="cb"><span class="on">LAB-PC01 (janela elevada) · compare</span><pre>whoami
+$env:USERPROFILE
+whoami /groups | Select-String "Mandatory"
+Get-PSDrive S</pre></div>
+<div class="out"><span class="on">O que você verá</span><pre>                 Alex's window                  Elevated window
+whoami           contoso\alex.morgan            lab-pc01\administrator
+USERPROFILE      C:\Users\alex.morgan           C:\Users\Administrator
+Integrity        Medium Mandatory Level        High Mandatory Level
+Get-PSDrive S    S: \\DC02\Exams               Cannot find drive 'S'</pre></div>
+<div class="why">
+<p>A janela elevada é de um <b>usuário diferente</b>, na própria sessão de logon, rodando na área de trabalho do Alex. É por isso que:</p>
+<ul>
+<li><b>Instaladores por usuário</b> (muitos instaladores que gravam em <code>AppData</code>) instalam em <code>C:\Users\Administrator</code>, e o Alex nunca vê o aplicativo. Use a versão "para todos os usuários" ou o MSI.</li>
+<li><b>As unidades mapeadas do Alex não existem</b> ali. Copie o instalador para <code>C:\Temp</code> ou use <code>\\DC02\Exams\setup.exe</code>, nunca <code>S:\setup.exe</code>.</li>
+</ul>
+</div>
+
+<h2 id="3-why-one-shared-password-is-dangerous">3. Por que uma única senha compartilhada é perigosa</h2>
+<p>Muitas organizações criam a imagem de todos os PCs com a mesma senha do Administrator local. Então:</p>
+<ol>
+<li>Um invasor (ou um aluno curioso) obtém privilégio de administrador em <b>um</b> PC.</li>
+<li>Ele extrai desse PC o <b>hash</b> da senha do Administrator local.</li>
+<li>O Windows aceita o próprio hash como prova de identidade pela rede (<b>pass-the-hash</b>). O mesmo hash abre <b>todos</b> os PCs com essa senha, sem quebrar nada.</li>
+<li>Em um desses PCs, um Domain Admin entrou recentemente. As credenciais dele são retiradas da memória, e o domínio inteiro cai.</li>
+</ol>
+<p>Esse caminho de movimentação lateral aparece em boa parte das invasões reais. A solução é que <b>nenhum par de PCs compartilhe a mesma senha de administrador local</b>. Fazer isso à mão em centenas de PCs de laboratório é impossível, e é para isso que serve o LAPS.</p>
+
+<h2 id="4-set-up-windows-laps">4. Configure o Windows LAPS</h2>
+<p>O Windows LAPS vem integrado ao Windows 11 e ao Windows Server 2019 e posteriores. Cada PC gera uma senha aleatória para a conta local gerenciada, grava-a <b>no próprio objeto de computador</b> no AD e a troca conforme um agendamento. Só as pessoas que você autorizar podem lê-la.</p>
+
+<h3>Passo 1: prepare o AD</h3>
+<div class="cb"><span class="on">DC01 · estenda o esquema e permita que os computadores gravem a própria senha</span><pre>Update-LapsADSchema -Confirm:$false
+Set-LapsADComputerSelfPermission -Identity "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<div class="why"><p>A atualização do esquema adiciona atributos como <code>msLAPS-Password</code> e <code>msLAPS-PasswordExpirationTime</code> aos objetos de computador. Ela exige direitos de Schema Admin, que o CONTOSO\Administrator tem. A autopermissão deixa cada PC gravar somente no próprio objeto. Ela é definida em OU=Computers e herdada por Lab-PCs e Staff-PCs.</p></div>
+
+<h3>Passo 2: decida quem pode ler as senhas</h3>
+<p>O GG-Helpdesk existe desde a etapa 5. Crie uma pessoa de helpdesk e dê ao grupo direitos de leitura:</p>
+<div class="cb"><span class="on">DC01 · usuário de helpdesk + permissão de leitura do LAPS</span><pre>New-ADUser -Name "Sam Taylor (Helpdesk)" -GivenName "Sam" -Surname "Taylor" -SamAccountName "helpdesk.sam" `
+  -UserPrincipalName "helpdesk.sam@contoso.edu" -Path "OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -AccountPassword (Read-Host -AsSecureString "Password") -Enabled $true
+Add-ADGroupMember "GG-Helpdesk" -Members "helpdesk.sam"
+Set-LapsADReadPasswordPermission -Identity "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -AllowedPrincipals "CONTOSO\GG-Helpdesk"
+Find-LapsADExtendedRights -Identity "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p><code>Find-LapsADExtendedRights</code> lista quem pode ler senhas do LAPS nessa OU: <b>Domain Admins</b> e <b>GG-Helpdesk</b>.</p>
+
+<h3>Passo 3: a política do LAPS (GPO)</h3>
+<div class="cb"><span class="on">DC01 · crie e vincule o GPO</span><pre>New-GPO -Name "LAPS Policy" | New-GPLink -Target "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p>Edite-o no <code>gpmc.msc</code>: <i>Computer Configuration → Policies → Administrative Templates → System → LAPS</i> (Configuração do Computador → Políticas → Modelos Administrativos → Sistema → LAPS). Defina:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Configuração</th><th>Valor</th><th>Por quê</th></tr></thead>
+<tbody>
+<tr><td data-l="Configuração">Configure password backup directory (Configurar diretório de backup de senha)</td><td data-l="Valor">Enabled (Habilitado) → <b>Active Directory</b></td><td data-l="Por quê">Armazenar a senha no objeto de computador</td></tr>
+<tr><td data-l="Configuração">Password Settings (Configurações de senha)</td><td data-l="Valor">Enabled. Complexidade: maiúsculas + minúsculas + números + caracteres especiais. Comprimento <b>20</b>. Idade <b>30</b> dias.</td><td data-l="Por quê">Longa, aleatória, trocada todo mês</td></tr>
+<tr><td data-l="Configuração">Post-authentication actions (Ações pós-autenticação)</td><td data-l="Valor">Enabled. Período de carência de <b>1</b> hora (laboratório). Ação: <b>Reset the password and logoff the managed account</b> (redefinir a senha e fazer logoff da conta gerenciada).</td><td data-l="Por quê">Uma senha que foi usada, e talvez vista, é descartada</td></tr>
+<tr><td data-l="Configuração">Do not allow password expiration time longer than required by policy (Não permitir tempo de expiração da senha maior que o exigido pela política)</td><td data-l="Valor">Enabled</td><td data-l="Por quê">Impede que alguém estenda a expiração</td></tr>
+<tr><td data-l="Configuração">Name of administrator account to manage (Nome da conta de administrador a ser gerenciada)</td><td data-l="Valor">Not configured (Não configurado)</td><td data-l="Por quê">Gerenciar o Administrator interno (-500)</td></tr>
+</tbody></table></div>
+<p>Em produção, é comum um período de carência de 8–24 horas, para que o helpdesk consiga terminar tarefas mais longas.</p>
+<div class="note"><p><b>Opcional, mais seguro:</b> <i>Enable password encryption</i> (Habilitar criptografia de senha) armazena a senha criptografada no AD. Por padrão, só os Domain Admins conseguem descriptografá-la, então defina também <i>Configure authorized password decryptors</i> (Configurar descriptografadores de senha autorizados) como <code>CONTOSO\GG-Helpdesk</code>.</p></div>
+
+<h3>Passo 4: aplique no PC</h3>
+<div class="cb"><span class="on">LAB-PC01 (administrador, por exemplo como .\localadmin) · aplique e processe o LAPS agora</span><pre>gpupdate /force
+Invoke-LapsPolicyProcessing
+Get-WinEvent -LogName "Microsoft-Windows-LAPS/Operational" -MaxEvents 10 | Format-Table TimeCreated, Id, Message -Wrap</pre></div>
+<p>Procure mensagens dizendo que a senha foi atualizada e que o backup foi feito no Active Directory. Erros aqui normalmente significam que o GPO não foi aplicado (verifique <code>gpresult /r /scope computer</code>) ou que falta a autopermissão.</p>
+
+<h3>Passo 5: leia a senha</h3>
+<div class="cb"><span class="on">DC01 · como Domain Admin</span><pre>Get-LapsADPassword -Identity "LAB-PC01" -AsPlainText</pre></div>
+<div class="out"><span class="on">Esperado (os valores variam)</span><pre>ComputerName        : LAB-PC01
+DistinguishedName   : CN=LAB-PC01,OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu
+Account             : Administrator
+Password            : 7k#Qe2…(20 characters)
+PasswordUpdateTime  : 03/12/2026 14:05:11
+ExpirationTimestamp : 02/01/2027 14:05:11
+Source              : CleartextPassword
+DecryptionStatus    : NotApplicable</pre></div>
+<p>Com a criptografia ativada (veja a nota acima), Source mostra <code>EncryptedPassword</code> e DecryptionStatus mostra <code>Success</code>.</p>
+<p>Pela interface gráfica: no <code>dsa.msc</code>, abra o objeto de computador LAB-PC01. Uma guia <b>LAPS</b> mostra a senha, a expiração e um botão <b>Expire now</b> (Expirar agora).</p>
+<p>A senha temporária que você definiu na seção 2 não funciona mais: o LAPS a substituiu.</p>
+
+<h3>Passo 6: use-a como o helpdesk faria</h3>
+<ol>
+<li>Entre no LAB-PC01 como Alex.</li>
+<li>Execute <code>Start-Process powershell -Verb RunAs</code> e informe <code>.\Administrator</code> e a senha do LAPS.</li>
+<li>Faça algo de "administrador" e depois feche a janela.</li>
+<li>Depois do período de carência de 1 hora, o LAPS define uma nova senha e encerra a sessão do Administrator.</li>
+</ol>
+<div class="cb"><span class="on">DC01 · uma hora depois, o PasswordUpdateTime mudou</span><pre>Get-LapsADPassword -Identity "LAB-PC01" -AsPlainText | Select-Object Password, PasswordUpdateTime</pre></div>
+
+<h3>Passo 7: quem pode lê-la?</h3>
+<p>O LAB-PC01 já tem o módulo LAPS do PowerShell integrado. Entre nele como <code>helpdesk.sam@contoso.edu</code>:</p>
+<div class="cb"><span class="on">LAB-PC01 (como helpdesk.sam) · permitido</span><pre>Get-LapsADPassword -Identity "LAB-PC01" -AsPlainText</pre></div>
+<p>A senha é exibida. Saia, entre como Alex e execute o mesmo comando: nenhuma senha é retornada (ou você recebe um erro de acesso). É a permissão do Passo 2 funcionando.</p>
+
+<h3>Force uma nova senha</h3>
+<div class="cb"><span class="on">DC01 · expire-a agora; o PC a troca no próximo ciclo de política</span><pre>Set-LapsADPasswordExpirationTime -Identity "LAB-PC01"</pre></div>
+<div class="cb"><span class="on">LAB-PC01 (administrador) · ou troque-a imediatamente a partir do PC</span><pre>Reset-LapsPassword</pre></div>
+
+<h2 id="5-alternative-a-named-helpdesk-admin-group">5. Alternativa: um grupo nominal de administradores do helpdesk</h2>
+<p>Um <code>.\Administrator</code> compartilhado não diz a você <b>quem</b> elevou. Muitas organizações também dão ao helpdesk contas de administrador próprias que só funcionam em estações de trabalho.</p>
+<div class="cb"><span class="on">DC01 · grupo de administradores de estações de trabalho e uma conta de administrador para o Sam</span><pre>New-ADGroup -Name "GG-Workstation-Admins" -GroupScope Global -GroupCategory Security -Path "OU=Groups,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+New-ADUser -Name "adm-ws-sam" -SamAccountName "adm-ws-sam" -UserPrincipalName "adm-ws-sam@contoso.edu" `
+  -Path "OU=Admins,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -AccountPassword (Read-Host -AsSecureString "Password") -Enabled $true
+Add-ADGroupMember "GG-Workstation-Admins" -Members "adm-ws-sam"
+New-GPO -Name "Workstation Local Admins" | New-GPLink -Target "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p>Edite <b>Workstation Local Admins</b>: <i>Computer Configuration → Preferences → Control Panel Settings → Local Users and Groups</i> (Configuração do Computador → Preferências → Configurações do Painel de Controle → Usuários e Grupos Locais) → New → <b>Local Group</b> (Grupo Local). Action <b>Update</b>, Group name <b>Administrators (built-in)</b> (Administradores (interno)), Members → Add <code>CONTOSO\GG-Workstation-Admins</code>. OK.</p>
+<div class="cb"><span class="on">LAB-PC01 · depois de gpupdate /force e uma reinicialização</span><pre>Get-LocalGroupMember -Group "Administrators"</pre></div>
+<p>Agora o grupo aparece na lista. Em um prompt do UAC, o Sam digita <code>CONTOSO\adm-ws-sam</code>. O log de Segurança do PC registra essa conta, então você sabe quem foi.</p>
+<div class="note warn"><p>Mantenha as contas <code>adm-ws-</code> fora dos Domain Admins. Se um PC que elas usaram for comprometido, o invasor obtém privilégio de administrador de estação de trabalho, não o domínio.</p></div>
+
+<h2 id="6-optional-no-elevation-at-all-on-student-labs">6. Opcional: nenhuma elevação nos laboratórios de alunos</h2>
+<p>Nos PCs de laboratório, os alunos nem deveriam ver um prompt de credenciais.</p>
+<div class="cb"><span class="on">DC01 · negue automaticamente pedidos de elevação de usuários padrão em Lab-PCs</span><pre>Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System" `
+  -ValueName "ConsentPromptBehaviorUser" -Type DWord -Value 0</pre></div>
+<p>Valor <code>0</code> = negar automaticamente, <code>3</code> = solicitar credenciais (padrão). Na interface gráfica, é <i>Security Options → User Account Control: Behavior of the elevation prompt for standard users</i> (Opções de Segurança → Controle de Conta de Usuário: comportamento do prompt de elevação para usuários padrão). A contrapartida: nesses PCs, o helpdesk também não consegue elevar "por cima do ombro"; ele entra com a própria conta de administrador ou usa ferramentas de implantação.</p>
+
+<h2 id="7-the-long-term-answer">7. A resposta de longo prazo</h2>
+<p>Digitar senhas a cada instalação não funciona em escala de centenas de PCs. O software deveria chegar sem que ninguém precise elevar:</p>
+<ul>
+<li><b>GPO Software Installation</b> (Instalação de Software via GPO): atribua um MSI a uma OU; ele é instalado na inicialização.</li>
+<li><b>Intune + Company Portal</b> (Portal da Empresa, etapa 10): os usuários escolhem aplicativos aprovados, que são instalados como SYSTEM.</li>
+<li><b>Configuration Manager</b>: local (on-premises), com o Software Center (Centro de Software).</li>
+<li><b>Endpoint Privilege Management</b>: permite que um usuário eleve um aplicativo aprovado sem senha.</li>
+</ul>
+
+<h2 id="troubleshooting">Solução de problemas</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problema</th><th>Solução</th></tr></thead>
+<tbody>
+<tr><td data-l="Problema">Não há pasta LAPS no editor de GPO</td><td data-l="Solução">Edite o GPO no DC01 (o Server 2025 tem os modelos). Ferramentas mais antigas precisam do ADMX do LAPS de uma build atual do Windows.</td></tr>
+<tr><td data-l="Problema"><code>Get-LapsADPassword</code> não mostra senha</td><td data-l="Solução">O PC ainda não fez o backup (verifique o log de eventos do LAPS nele), ou você não tem permissão de leitura, ou a criptografia está ativada e você não é um descriptografador autorizado.</td></tr>
+<tr><td data-l="Problema">O log do LAPS diz acesso negado ao gravar no AD</td><td data-l="Solução"><code>Set-LapsADComputerSelfPermission</code> não foi executado em uma OU acima do computador.</td></tr>
+<tr><td data-l="Problema">.\Administrator diz "account is disabled" (a conta está desabilitada)</td><td data-l="Solução">O LAPS gerencia a senha, não o estado de habilitação. Habilite a conta (seção 2) ou, em produção, via GPO.</td></tr>
+<tr><td data-l="Problema">O aplicativo foi instalado, mas o Alex não o vê</td><td data-l="Solução">Foi uma instalação por usuário no perfil do Administrator. Use o instalador para a máquina toda.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Autoavaliação</h2>
+<details class="q"><summary>Qual é a diferença entre .\Administrator e Administrator em um PC do domínio?</summary><div><code>.\Administrator</code> é a conta local no SAM do PC. Um <code>Administrator</code> sem prefixo normalmente é resolvido como a conta de domínio CONTOSO\Administrator.</div></details>
+<details class="q"><summary>Por que o instalador elevado não enxerga a unidade S:?</summary><div>Ele roda como outro usuário, em outra sessão de logon; a S: pertence à sessão do Alex.</div></details>
+<details class="q"><summary>O que faz o pass-the-hash se espalhar pelos PCs?</summary><div>Todos os PCs terem a mesma senha de administrador local, de modo que o mesmo hash funciona em todo lugar.</div></details>
+<details class="q"><summary>Onde o LAPS armazena a senha?</summary><div>Em atributos do próprio objeto de computador daquele PC no AD.</div></details>
+<details class="q"><summary>O que as ações pós-autenticação fazem?</summary><div>Depois que a conta gerenciada é usada, o LAPS espera o período de carência e então redefine a senha (e encerra a sessão da conta), para que uma senha vista deixe de funcionar.</div></details>
+<details class="q"><summary>Por que você poderia preferir CONTOSO\adm-ws-sam a .\Administrator?</summary><div>É pessoal e auditável, e pode ser removida quando o Sam sair, sem mexer em nenhum PC.</div></details>
+
+</article>
+<div class="complete"><p>Passou na verificação "Pronto quando"?</p><button class="btn" id="mark-done" data-n="7" type="button" aria-pressed="false">Marcar a etapa 7 como concluída</button></div>
+<p class="reportline">Algo errado, confuso ou desatualizado nesta página? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BPT%5D%20Stage%207%3A%20&amp;page=pt-br%2Fstage-7.html&amp;language=Portugu%C3%AAs%20%28Brasil%29">Relatar um problema</a></p>
+<nav class="pager" aria-label="Etapa anterior e próxima"><a href="stage-6.html"><small>Anterior · Etapa 6</small><b>← Clientes e Política de Grupo</b></a><a class="next" href="stage-8.html"><small>Próxima · Etapa 8</small><b>Proteja, faça backup, opere →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Nesta página"><h2>Nesta página</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>A Contoso University e todos os nomes, domínios, endereços IP e números de telefone deste curso são fictícios. Sem afiliação com a Microsoft nem endosso dela. Os comandos são voltados ao Windows Server 2025, Windows 11 e Microsoft Entra.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BPT%5D%20Stage%207%3A%20&amp;page=pt-br%2Fstage-7.html&amp;language=Portugu%C3%AAs%20%28Brasil%29">Relatar um problema</a> · Feito por <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

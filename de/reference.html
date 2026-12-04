@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Referenzkapitel · AD Hybrid Lab</title>
+<meta name="description" content="Die befehlsorientierte Referenz: Active Directory von Grund auf aufbauen, lokaler Admin mit Windows LAPS und AD mit Microsoft 365 verbinden.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Referenzkapitel · AD Hybrid Lab">
+<meta property="og:description" content="Die befehlsorientierte Referenz: Active Directory von Grund auf aufbauen, lokaler Admin mit Windows LAPS und AD mit Microsoft 365 verbinden.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/reference.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/reference.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/reference.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/reference.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/reference.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/reference.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/reference.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Hauptnavigation"><a href="index.html#path">Lernpfad</a><a href="reference.html" aria-current="page">Referenz</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>DE</span></summary><ul><li><a href="../reference.html" hreflang="en" lang="en">English</a></li><li><a href="../es/reference.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/reference.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/reference.html" hreflang="de" lang="de" aria-current="true">Deutsch</a></li><li><a href="../fr/reference.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/reference.html" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Zwischen hellem und dunklem Design wechseln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Referenzkapitel"><h2>Referenz</h2><ol class="stagelist"><li><a href="#build"><span class="n">1</span><span><span class="t">AD von Grund auf aufbauen</span><small>Teile 0–21</small></span></a></li><li><a href="#laps"><span class="n">2</span><span><span class="t">Lokaler Admin, UAC und LAPS</span><small>Rechteerhöhung und Windows LAPS</small></span></a></li><li><a href="#hybrid"><span class="n">3</span><span><span class="t">Von AD zu Microsoft 365</span><small>Hybride Identität</small></span></a></li></ol><div class="sidelinks"><a href="index.html#path">Lernpfad</a><a href="stage-1.html">Mit Etappe 1 starten</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Brotkrumennavigation"><a href="index.html">Start</a><span>/</span><span>Referenz</span></nav>
+<header class="stage-hero">
+<span class="stagenum">Referenz</span>
+<h1>Referenzkapitel</h1>
+<p class="lede">Die kompakte, befehlsorientierte Fassung des Kurses. Nutze sie als Spickzettel, wenn du die Etappen durchgearbeitet hast; der Lernpfad erklärt jeden Schritt ausführlich.</p>
+<h3 style="margin:26px 0 0;font-size:17px">Wie die Teile zusammenhängen</h3>
+<div class="flow" aria-label="Identitätsfluss vom lokalen AD zu Microsoft 365">
+      <div class="st">
+        <h5>Lokales AD · ad.contoso.edu</h5>
+        <div class="row"><b>OU=Staff</b><code>name@contoso.edu</code></div>
+        <div class="row"><b>OU=Students</b><code>studentno@students.contoso.edu</code></div>
+        <div class="row"><b>Gruppen</b>M365-Staff, M365-Students</div>
+      </div>
+      <div class="arr"><span>LDAP-Lesezugriff</span></div>
+      <div class="st mid">
+        <h5>Entra Connect Sync</h5>
+        <div class="row">Mitgliedsserver SYNC01</div>
+        <div class="row">Alle 30 Min., nur ausgehendes HTTPS</div>
+        <div class="row">Benutzer, Gruppen, Kennworthashes</div>
+      </div>
+      <div class="arr"><span>HTTPS</span></div>
+      <div class="st">
+        <h5>Microsoft 365-Mandant (Entra ID)</h5>
+        <div class="row"><b>Verifizierte Domänen</b>contoso.edu, students.contoso.edu</div>
+        <div class="row"><b>Gruppenlizenzierung</b>A1 / A3 / A5</div>
+        <div class="row"><b>Dienste</b>Exchange Online, OneDrive, Teams, Office-Apps</div>
+      </div>
+    </div>
+<p style="color:var(--mute);font-size:15px"><b>Aus Sicht der Benutzer:</b> Outlook oder Word öffnen → mit UPN + AD-Kennwort anmelden → Office wird über die Lizenz aktiviert. Hybrid eingebundene PCs bekommen stilles SSO.</p>
+</header>
+<article class="doc">
+<section id="build" class="chapter">
+<span class="chnum">Kapitel 1</span>
+<h2 id="build-title">Lokales AD von Grund auf aufbauen (Lab)</h2>
+<p>Ein realistisches Uni-AD auf deinem eigenen PC mit Hyper-V. Jeder Codeblock sagt, auf <b>welchem Computer</b> du ihn ausführst. Führ VM-Befehle niemals auf deinem eigenen Laptop aus.</p>
+
+<h3 id="build-part-0-concepts">Teil 0 · Konzepte</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Baustein</th><th>Was er tut</th></tr></thead>
+<tbody>
+<tr><td data-l="Baustein">Verzeichnis (LDAP)</td><td data-l="Funktion">Datenbank mit Benutzern, Gruppen, Computern, OUs</td></tr>
+<tr><td data-l="Baustein">Kerberos</td><td data-l="Funktion">Authentifizierung mit Tickets: einmal anmelden, Freigaben und Drucker ohne erneute Eingabe erreichen</td></tr>
+<tr><td data-l="Baustein">DNS</td><td data-l="Funktion">Clients finden DCs über SRV-Einträge. <b>Die meisten AD-Probleme sind DNS-Probleme.</b></td></tr>
+<tr><td data-l="Baustein">Gruppenrichtlinie</td><td data-l="Funktion">Verteilt Einstellungen an Computer und Benutzer</td></tr>
+<tr><td data-l="Baustein">Replikation</td><td data-l="Funktion">Jeder DC hält eine vollständige beschreibbare Kopie und synchronisiert Änderungen</td></tr>
+</tbody></table></div>
+<p>Hierarchie: <b>Gesamtstruktur</b> (Sicherheitsgrenze) → <b>Domäne</b> → <b>OUs</b> → <b>Objekte</b>. Fünf <b>FSMO-Rollen</b> laufen auf jeweils einem DC; die wichtigste ist der <b>PDC-Emulator</b> (Zeitquelle, Kennwortänderungen). Der erste DC bekommt alle fünf.</p>
+
+<h3 id="build-part-1-plan">Teil 1 · Planen</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Entscheidung</th><th>Wert im Lab</th><th>Warum</th></tr></thead>
+<tbody>
+<tr><td data-l="Entscheidung">AD-Domäne</td><td data-l="Wert"><code>ad.contoso.edu</code></td><td data-l="Warum">Subdomäne einer Domäne, die dir gehört. Vermeide <code>.local</code> (mDNS, keine Zertifikate) und das bloße <code>contoso.edu</code> (Split-Brain-DNS).</td></tr>
+<tr><td data-l="Entscheidung">NetBIOS</td><td data-l="Wert"><code>CONTOSO</code></td><td data-l="Warum">Kurzname <code>CONTOSO\alex</code>, max. 15 Zeichen</td></tr>
+<tr><td data-l="Entscheidung">UPN-Domänen</td><td data-l="Wert">contoso.edu, students.contoso.edu</td><td data-l="Warum">Werden später als UPN-Suffixe hinzugefügt</td></tr>
+<tr><td data-l="Entscheidung">Netzwerk</td><td data-l="Wert">10.10.10.0/24, Gateway .1</td><td data-l="Warum">Isoliertes Lab</td></tr>
+<tr><td data-l="Entscheidung">DC01 / DC02</td><td data-l="Wert">.10 / .11</td><td data-l="Warum">In der Produktion immer zwei DCs</td></tr>
+<tr><td data-l="Entscheidung">SYNC01</td><td data-l="Wert">.20</td><td data-l="Warum">Später Entra Connect</td></tr>
+<tr><td data-l="Entscheidung">CLIENT01</td><td data-l="Wert">DHCP</td><td data-l="Warum">Windows 11-Test-PC</td></tr>
+<tr><td data-l="Entscheidung">Funktionsebene</td><td data-l="Wert">2016 (<code>WinThreshold</code>)</td><td data-l="Warum">Am kompatibelsten</td></tr>
+</tbody></table></div>
+<div class="note">Halte <code>sAMAccountName</code>, UPN und E-Mail-Adresse in reinem ASCII (<code>jose.alvarez</code>, nicht <code>josé.álvarez</code>). Akzente und Umlaute gehören nur in <code>displayName</code>, <code>givenName</code>, <code>sn</code>.</div>
+
+<h3 id="build-part-2-build-the-lab-hyper-v">Teil 2 · Das Lab aufbauen (Hyper-V)</h3>
+<p>Braucht 16 GB+ RAM, ca. 150 GB Speicher und lokale Adminrechte. Ein verwalteter Firmenlaptop blockiert Hyper-V womöglich. Lade die Evaluierungs-ISOs von Windows Server 2025 und Windows 11 Enterprise aus dem Microsoft Evaluation Center herunter.</p>
+<div class="cb"><span class="on">HOST (Admin) · Hyper-V aktivieren, dann neu starten</span><pre>Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All</pre></div>
+<div class="cb"><span class="on">HOST (Admin) · privater Lab-Switch mit NAT</span><pre>New-VMSwitch -SwitchName "LabNAT" -SwitchType Internal
+New-NetIPAddress -IPAddress 10.10.10.1 -PrefixLength 24 -InterfaceAlias "vEthernet (LabNAT)"
+New-NetNat -Name "LabNAT" -InternalIPInterfaceAddressPrefix 10.10.10.0/24</pre></div>
+<div class="cb"><span class="on">HOST · DC01 erstellen (für DC02, SYNC01, CLIENT01 wiederholen)</span><pre>$iso = "C:\ISO\WindowsServer2025.iso"
+New-VM -Name DC01 -Generation 2 -MemoryStartupBytes 4GB -SwitchName LabNAT `
+       -NewVHDPath "C:\Hyper-V\DC01.vhdx" -NewVHDSizeBytes 60GB
+Set-VMProcessor -VMName DC01 -Count 2
+Add-VMDvdDrive  -VMName DC01 -Path $iso
+Set-VMFirmware  -VMName DC01 -FirstBootDevice (Get-VMDvdDrive -VMName DC01)
+Disable-VMIntegrationService -VMName DC01 -Name "Time Synchronization"
+Start-VM DC01</pre></div>
+<p>Für CLIENT01 zusätzlich <code>Set-VMKeyProtector -VMName CLIENT01 -NewLocalKeyProtector</code> und <code>Enable-VMTPM -VMName CLIENT01</code> ausführen. Installier Windows Server mit <b>Desktop Experience</b> (Desktopdarstellung). Erstelle nach jedem größeren Schritt einen Prüfpunkt (nur im Lab; produktive DCs niemals zurücksetzen).</p>
+
+<h3 id="build-part-3-prepare-dc01">Teil 3 · DC01 vorbereiten</h3>
+<p>Statische IP, endgültiger Name und richtige Zeit <b>vor</b> der Heraufstufung.</p>
+<div class="cb"><span class="on">DC01</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.10 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 1.1.1.1   # temporary
+Set-TimeZone -Id "UTC"   # or your own zone: Get-TimeZone -ListAvailable
+Rename-Computer -NewName DC01 -Restart</pre></div>
+<p>Dann Windows Update vollständig durchlaufen lassen und neu starten.</p>
+
+<h3 id="build-part-4-create-the-forest">Teil 4 · Die Gesamtstruktur erstellen</h3>
+<div class="cb"><span class="on">DC01 · Rolle installieren</span><pre>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools</pre></div>
+<div class="cb"><span class="on">DC01 · Gesamtstruktur ad.contoso.edu erstellen</span><pre>Install-ADDSForest `
+  -DomainName "ad.contoso.edu" `
+  -DomainNetbiosName "CONTOSO" `
+  -ForestMode "WinThreshold" -DomainMode "WinThreshold" `
+  -InstallDns `
+  -SafeModeAdministratorPassword (Read-Host -AsSecureString "DSRM password") `
+  -Force</pre></div>
+<p>Das legt <code>ntds.dit</code>, SYSVOL und Active Directory-integrierte DNS-Zonen an, richtet DNS auf sich selbst aus und startet neu. Bewahre das <b>DSRM-Kennwort</b> sicher auf. Melde dich als <code>CONTOSO\Administrator</code> an.</p>
+
+<h3 id="build-part-5-verify-health">Teil 5 · Zustand prüfen</h3>
+<div class="cb"><span class="on">DC01</span><pre>Get-ADDomain | Select-Object DNSRoot, NetBIOSName, PDCEmulator, DomainMode
+Get-ADForest | Select-Object Name, ForestMode, SchemaMaster
+netdom query fsmo
+dcdiag /q
+nslookup -type=SRV _ldap._tcp.dc._msdcs.ad.contoso.edu
+Get-Service NTDS, DNS, Netlogon, KDC | Format-Table Name, Status</pre></div>
+
+<h3 id="build-part-6-dns">Teil 6 · DNS</h3>
+<div class="cb"><span class="on">DC01 · Weiterleitungen, Reverse-Zone, Aufräumvorgang</span><pre>Set-DnsServerForwarder -IPAddress 1.1.1.1, 8.8.8.8
+Add-DnsServerPrimaryZone -NetworkId "10.10.10.0/24" -ReplicationScope Forest
+Set-DnsServerScavenging -ScavengingState $true -ScavengingInterval 7.00:00:00 -ApplyOnAllZones
+Set-DnsServerZoneAging -Name "ad.contoso.edu" -Aging $true</pre></div>
+<div class="note"><b>Goldene Regel:</b> Jedes Domänenmitglied verweist mit seinem DNS <b>nur auf die DCs</b>, niemals direkt auf 8.8.8.8.</div>
+
+<h3 id="build-part-7-time-sync">Teil 7 · Zeitsynchronisierung</h3>
+<p>Kerberos scheitert ab 5 Minuten Zeitabweichung. Nur der PDC-Emulator synchronisiert mit einer externen Quelle.</p>
+<div class="cb"><span class="on">DC01 (PDC-Emulator)</span><pre>w32tm /config /manualpeerlist:"0.pool.ntp.org 1.pool.ntp.org" /syncfromflags:manual /reliable:yes /update
+Restart-Service w32time
+w32tm /query /status</pre></div>
+
+<h3 id="build-part-8-dhcp-optional">Teil 8 · DHCP (optional)</h3>
+<div class="cb"><span class="on">DC01</span><pre>Install-WindowsFeature DHCP -IncludeManagementTools
+Add-DhcpServerInDC -DnsName "dc01.ad.contoso.edu" -IPAddress 10.10.10.10
+Add-DhcpServerv4Scope -Name "Lab" -StartRange 10.10.10.100 -EndRange 10.10.10.200 -SubnetMask 255.255.255.0
+Set-DhcpServerv4OptionValue -ScopeId 10.10.10.0 -Router 10.10.10.1 -DnsServer 10.10.10.10,10.10.10.11 -DnsDomain "ad.contoso.edu"</pre></div>
+
+<h3 id="build-part-9-second-dc">Teil 9 · Zweiter DC</h3>
+<p>Bereite DC02 wie in Teil 3 vor (IP .11, DNS → 10.10.10.10), dann:</p>
+<div class="cb"><span class="on">DC02</span><pre>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+Install-ADDSDomainController `
+  -DomainName "ad.contoso.edu" `
+  -InstallDns `
+  -Credential (Get-Credential "CONTOSO\Administrator") `
+  -SafeModeAdministratorPassword (Read-Host -AsSecureString "DSRM password") `
+  -Force</pre></div>
+<p>Nach dem Neustart verweist jeder DC zuerst auf seinen Partner und dann auf sich selbst:</p>
+<div class="cb"><span class="on">DC01</span><pre>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.11, 127.0.0.1</pre></div>
+<div class="cb"><span class="on">DC02</span><pre>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10, 127.0.0.1</pre></div>
+<div class="cb"><span class="on">DC01 · Zustand der Replikation</span><pre>repadmin /replsummary
+repadmin /showrepl</pre></div>
+
+<h3 id="build-part-10-sites">Teil 10 · Standorte</h3>
+<div class="cb"><span class="on">DC01</span><pre>Get-ADReplicationSite "Default-First-Site-Name" | Rename-ADObject -NewName "Main-Campus"
+New-ADReplicationSubnet -Name "10.10.10.0/24" -Site "Main-Campus"</pre></div>
+
+<h3 id="build-part-11-ou-structure">Teil 11 · OU-Struktur</h3>
+<div class="tree">ad.contoso.edu
+└── CONTOSO
+    ├── Users
+    │   ├── Staff          ← name@contoso.edu
+    │   ├── Students       ← studentno@students.contoso.edu
+    │   └── Disabled       ← Ausgeschiedene/Absolventen (nicht synchronisiert)
+    ├── Groups
+    ├── Computers
+    │   ├── Staff-PCs
+    │   └── Lab-PCs
+    ├── Servers
+    ├── ServiceAccounts
+    └── Admins             ← privilegierte Konten</div>
+<div class="cb"><span class="on">DC01 · OU-Baum anlegen</span><pre>$root = "DC=ad,DC=contoso,DC=edu"
+New-ADOrganizationalUnit -Name "CONTOSO" -Path $root
+$base = "OU=CONTOSO,$root"
+"Users","Groups","Computers","Servers","ServiceAccounts","Admins" | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path $base }
+"Staff","Students","Disabled" | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path "OU=Users,$base" }
+"Staff-PCs","Lab-PCs"         | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path "OU=Computers,$base" }
+redircmp "OU=Computers,$base"
+redirusr "OU=Users,$base"</pre></div>
+<p>Plane OUs danach, <b>wie du Richtlinien anwendest und Rechte delegierst</b>, nicht nach dem Organigramm.</p>
+
+<h3 id="build-part-12-upn-suffixes">Teil 12 · UPN-Suffixe</h3>
+<div class="cb"><span class="on">DC01</span><pre>Get-ADForest | Set-ADForest -UPNSuffixes @{Add="contoso.edu","students.contoso.edu"}
+(Get-ADForest).UPNSuffixes</pre></div>
+
+<h3 id="build-part-13-groups-agdlp">Teil 13 · Gruppen (AGDLP)</h3>
+<p><b>A</b>ccounts (Konten) → <b>G</b>lobal-Gruppen (Personen nach Rolle) → <b>D</b>omain-<b>L</b>ocal-Gruppen (Zugriff auf eine Ressource) → <b>P</b>ermissions (Berechtigungen).</p>
+<div class="cb"><span class="on">DC01</span><pre>$g = "OU=Groups,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+New-ADGroup -Name "GG-Staff"      -GroupScope Global -GroupCategory Security -Path $g
+New-ADGroup -Name "GG-Students"   -GroupScope Global -GroupCategory Security -Path $g
+New-ADGroup -Name "M365-Staff"    -GroupScope Global -GroupCategory Security -Path $g
+New-ADGroup -Name "M365-Students" -GroupScope Global -GroupCategory Security -Path $g
+New-ADGroup -Name "DL-Share-Exams-RW" -GroupScope DomainLocal -GroupCategory Security -Path $g
+Add-ADGroupMember "DL-Share-Exams-RW" -Members "GG-Staff"</pre></div>
+
+<h3 id="build-part-14-create-users">Teil 14 · Benutzer anlegen</h3>
+<div class="cb"><span class="on">DC01 · ein Mitarbeiter</span><pre>New-ADUser -Name "Alex Morgan" -GivenName "Alex" -Surname "Morgan" -DisplayName "Alex Morgan" `
+  -SamAccountName "alex.morgan" -UserPrincipalName "alex.morgan@contoso.edu" `
+  -EmailAddress "alex.morgan@contoso.edu" -Department "Computer Science" -Title "Assistant Professor" `
+  -Path "OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -AccountPassword (Read-Host -AsSecureString "Initial password") -ChangePasswordAtLogon $true -Enabled $true
+Set-ADUser "alex.morgan" -Add @{proxyAddresses = "SMTP:alex.morgan@contoso.edu"}
+Add-ADGroupMember "GG-Staff"   -Members "alex.morgan"
+Add-ADGroupMember "M365-Staff" -Members "alex.morgan"</pre></div>
+<div class="cb"><span class="on">DC01 · viele Studierende aus students.csv (StudentNo,FirstName,LastName)</span><pre>Add-Type -AssemblyName System.Web
+$ou = "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+$out = foreach ($s in Import-Csv C:\Import\students.csv) {
+    $upn = "$($s.StudentNo)@students.contoso.edu"
+    $pwd = [System.Web.Security.Membership]::GeneratePassword(14, 2)
+    New-ADUser -Name "$($s.FirstName) $($s.LastName) ($($s.StudentNo))" `
+      -GivenName $s.FirstName -Surname $s.LastName -DisplayName "$($s.FirstName) $($s.LastName)" `
+      -SamAccountName $s.StudentNo -UserPrincipalName $upn -EmailAddress $upn -EmployeeID $s.StudentNo `
+      -Path $ou -AccountPassword (ConvertTo-SecureString $pwd -AsPlainText -Force) `
+      -ChangePasswordAtLogon $true -Enabled $true
+    Set-ADUser $s.StudentNo -Add @{proxyAddresses = "SMTP:$upn"}
+    Add-ADGroupMember "GG-Students"   -Members $s.StudentNo
+    Add-ADGroupMember "M365-Students" -Members $s.StudentNo
+    [pscustomobject]@{StudentNo = $s.StudentNo; UPN = $upn; InitialPassword = $pwd}
+}
+$out | Export-Csv C:\Import\initial-passwords.csv -NoTypeInformation -Encoding UTF8</pre></div>
+<ul>
+<li><code>sAMAccountName</code> höchstens 20 Zeichen.</li>
+<li>Die CSV muss <b>UTF-8</b> sein, sonst gehen Akzente und Umlaute kaputt.</li>
+<li>Die ausgegebene Kennwortdatei ist sensibel: verteilen, dann löschen.</li>
+<li>In der Produktion wird das meist aus dem Studierendeninformationssystem oder dem Personalsystem automatisiert.</li>
+</ul>
+<div class="cb"><span class="on">DC01 · Benutzer prüfen</span><pre>Get-ADUser -Filter * -SearchBase "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Properties mail, proxyAddresses |
+  Select-Object SamAccountName, UserPrincipalName, mail, @{n='proxy';e={$_.proxyAddresses -join ';'}}</pre></div>
+<p>GUI: <code>dsa.msc</code> (für den Attribut-Editor View → Advanced Features bzw. Ansicht → Erweiterte Features aktivieren) oder <code>dsac.exe</code>.</p>
+
+<h3 id="build-part-15-password-policies">Teil 15 · Kennwortrichtlinien</h3>
+<div class="cb"><span class="on">DC01 · domänenweite Richtlinie</span><pre>Set-ADDefaultDomainPasswordPolicy -Identity "ad.contoso.edu" `
+  -MinPasswordLength 12 -ComplexityEnabled $true -PasswordHistoryCount 12 `
+  -LockoutThreshold 10 -LockoutDuration 00:15:00 -LockoutObservationWindow 00:15:00
+Get-ADDefaultDomainPasswordPolicy</pre></div>
+<div class="cb"><span class="on">DC01 · strengere differenzierte Richtlinie für Admins</span><pre>New-ADFineGrainedPasswordPolicy -Name "PSO-Admins" -Precedence 10 -MinPasswordLength 16 `
+  -ComplexityEnabled $true -LockoutThreshold 5 -LockoutDuration 00:30:00 -LockoutObservationWindow 00:30:00 `
+  -PasswordHistoryCount 24 -MaxPasswordAge 180.00:00:00 -MinPasswordAge 1.00:00:00 -ReversibleEncryptionEnabled $false
+Add-ADFineGrainedPasswordPolicySubject "PSO-Admins" -Subjects "Domain Admins"</pre></div>
+
+<h3 id="build-part-16-join-a-client-pc">Teil 16 · Einen Client-PC aufnehmen</h3>
+<div class="cb"><span class="on">CLIENT01 (Admin)</span><pre>Resolve-DnsName ad.contoso.edu
+Add-Computer -DomainName "ad.contoso.edu" -NewName "LAB-PC01" `
+  -OUPath "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -Credential (Get-Credential "CONTOSO\Administrator") -Restart</pre></div>
+<div class="cb"><span class="on">CLIENT01 · nach der Anmeldung als alex.morgan@contoso.edu</span><pre>whoami /upn
+whoami /groups
+nltest /dsgetdc:ad.contoso.edu
+klist</pre></div>
+
+<h3 id="build-part-17-group-policy">Teil 17 · Gruppenrichtlinie</h3>
+<p>Ein GPO ist ein Bündel von Einstellungen, das mit einer OU <b>verknüpft</b> ist. Computereinstellungen greifen beim Start, Benutzereinstellungen bei der Anmeldung. Rangfolge: Lokal → Standort → Domäne → OU (die nächstgelegene gewinnt).</p>
+<div class="cb"><span class="on">DC01 · Anmeldehinweis auf Rechnerraum-PCs</span><pre>$ou = "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+New-GPO -Name "Lab-PCs Baseline" | New-GPLink -Target $ou
+$key = "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System"
+Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key $key -ValueName "LegalNoticeCaption" -Type String -Value "Contoso University"
+Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key $key -ValueName "LegalNoticeText"    -Type String -Value "This computer is for authorized use only."</pre></div>
+<div class="cb"><span class="on">CLIENT01</span><pre>gpupdate /force
+gpresult /r</pre></div>
+
+<h3 id="build-part-18-secure-it-from-day-one">Teil 18 · Vom ersten Tag an absichern</h3>
+<ol>
+<li><b>Getrennte Admin-Konten:</b> Das Alltagskonto <code>alex.morgan</code> ist ein normaler Benutzer; <code>adm-alex.morgan</code> in <code>OU=Admins</code> ist der Domänen-Admin.</li>
+<li><b>Integrierter Administrator:</b> langes zufälliges Kennwort in einem Tresor, nur für Notfälle.</li>
+<li><b>AD-Papierkorb</b> (siehe unten).</li>
+<li><b>Windows LAPS</b> für eindeutige lokale Adminkennwörter (Kapitel 2).</li>
+<li>Gruppe <b>Protected Users</b> für Admins.</li>
+<li><b>Härtung:</b> kein SMBv1, keine Druckwarteschlange auf DCs, LDAP-Signatur, erweiterte Überwachungsrichtlinie, sonst nichts auf DCs installieren.</li>
+<li><b>Tiering:</b> DCs sind Tier 0; ihre Admins melden sich nie an normalen PCs an.</li>
+</ol>
+<div class="cb"><span class="on">DC01 · AD-Papierkorb aktivieren</span><pre>Enable-ADOptionalFeature "Recycle Bin Feature" -Scope ForestOrConfigurationSet -Target "ad.contoso.edu" -Confirm:$false</pre></div>
+
+<h3 id="build-part-19-backup">Teil 19 · Sicherung</h3>
+<div class="cb"><span class="on">DC01 · Systemstatus auf zweite Festplatte E:</span><pre>Install-WindowsFeature Windows-Server-Backup
+wbadmin start systemstatebackup -backupTarget:E: -quiet</pre></div>
+<p><b>Nicht autorisierende Wiederherstellung:</b> Ein ausgefallener DC kommt zurück und holt den Rest nach. <b>Autorisierende Wiederherstellung:</b> Die wiederhergestellte Kopie muss sich durchsetzen (z. B. bei einer gelöschten OU). Mit dem Papierkorb lassen sich die meisten Löschungen mit <code>Restore-ADObject</code> beheben.</p>
+
+<h3 id="build-part-20-daily-operations">Teil 20 · Täglicher Betrieb</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Aufgabe</th><th>Befehl</th></tr></thead>
+<tbody>
+<tr><td data-l="Aufgabe">Zustand der DCs</td><td data-l="Befehl"><code>dcdiag /e /q</code></td></tr>
+<tr><td data-l="Aufgabe">Replikation</td><td data-l="Befehl"><code>repadmin /replsummary</code></td></tr>
+<tr><td data-l="Aufgabe">Gesperrte Benutzer</td><td data-l="Befehl"><code>Search-ADAccount -LockedOut</code> → <code>Unlock-ADAccount</code></td></tr>
+<tr><td data-l="Aufgabe">Kennwort zurücksetzen</td><td data-l="Befehl"><code>Set-ADAccountPassword user -Reset</code></td></tr>
+<tr><td data-l="Aufgabe">Veraltete PCs (90 Tage)</td><td data-l="Befehl"><code>Search-ADAccount -ComputersOnly -AccountInactive -TimeSpan 90.00:00:00</code></td></tr>
+<tr><td data-l="Aufgabe">Ausscheidende / Absolventen</td><td data-l="Befehl"><code>Disable-ADAccount</code>, nach <code>OU=Disabled</code> verschieben</td></tr>
+<tr><td data-l="Aufgabe">Domain Admins</td><td data-l="Befehl"><code>Get-ADGroupMember "Domain Admins" -Recursive</code></td></tr>
+</tbody></table></div>
+
+<h3 id="build-part-21-ready-for-microsoft-365">Teil 21 · Bereit für Microsoft 365</h3>
+<ol>
+<li>Jeder synchronisierte Benutzer hat einen UPN auf einer verifizierten Domäne, dazu <code>mail</code> und <code>proxyAddresses</code>.</li>
+<li>Führ <b>IdFix</b> von Microsoft aus, um Duplikate und ungültige Zeichen zu finden.</li>
+<li>Bau SYNC01 auf (Mitgliedsserver, kein DC), installier Entra Connect Sync mit Kennworthashsynchronisierung und synchronisiere nur Staff, Students und Groups. <b>Nicht</b> Disabled oder Admins.</li>
+<li>Weise <code>M365-Staff</code> / <code>M365-Students</code> Lizenzen zu.</li>
+</ol>
+
+<h3 id="build-common-beginner-mistakes">Typische Anfängerfehler</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Symptom</th><th>Übliche Ursache</th></tr></thead>
+<tbody>
+<tr><td data-l="Symptom">„DC could not be contacted“ beim Beitritt</td><td data-l="Ursache">Der DNS des Clients zeigt auf den Router oder 8.8.8.8</td></tr>
+<tr><td data-l="Symptom">Kerberos- / Zeitfehler</td><td data-l="Ursache">Zeitabweichung über 5 Minuten</td></tr>
+<tr><td data-l="Symptom">GPO wird nicht angewendet</td><td data-l="Ursache">Mit der falschen OU verknüpft, oder das Objekt liegt im Standardcontainer Computers</td></tr>
+<tr><td data-l="Symptom">Replikationsfehler nach dem Neustart</td><td data-l="Ursache">Der DNS des DCs zeigt nur auf ihn selbst, oder der DC wurde aus einem Prüfpunkt zurückgesetzt</td></tr>
+<tr><td data-l="Symptom">Benutzer erscheinen als @onmicrosoft.com</td><td data-l="Ursache">UPN-Suffix im Mandanten nicht verifiziert</td></tr>
+</tbody></table></div>
+<p><b>Lernreihenfolge:</b> Teile 2–7 am ersten Tag; dann 9, 11, 14–17; dann 18–19. Danach alles aus dem Gedächtnis neu aufbauen.</p>
+</section>
+<section id="laps" class="chapter">
+<span class="chnum">Kapitel 2</span>
+<h2 id="laps-title">Installieren als <code>.\administrator</code>: UAC, lokale Konten und LAPS</h2>
+<p>Wenn ein Standardbenutzer etwas installiert, fragt UAC nach den Anmeldeinformationen von jemand anderem. <code>.\administrator</code> ist der <b>lokale</b> Administrator, den es nur auf diesem PC gibt. Die IT tippt das Kennwort „über die Schulter“ ein.</p>
+
+<h3 id="laps-local-vs-domain-accounts">Lokale vs. Domänenkonten</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Lokales Konto</th><th>Domänenkonto</th></tr></thead>
+<tbody>
+<tr><td data-l="">Gespeichert in</td><td data-l="Lokal">Der eigenen SAM des PCs</td><td data-l="Domäne">AD auf den DCs</td></tr>
+<tr><td data-l="">Existiert auf</td><td data-l="Lokal">Genau diesem einen Computer</td><td data-l="Domäne">Jedem Computer in der Domäne</td></tr>
+<tr><td data-l="">Geschrieben als</td><td data-l="Lokal"><code>.\administrator</code>, <code>LAB-PC01\administrator</code></td><td data-l="Domäne"><code>CONTOSO\alex.morgan</code></td></tr>
+<tr><td data-l="">Funktioniert offline</td><td data-l="Lokal">Ja</td><td data-l="Domäne">Nur mit zwischengespeicherten Anmeldeinformationen</td></tr>
+<tr><td data-l="">Verwaltet von</td><td data-l="Lokal">Jedem PC selbst (oder LAPS)</td><td data-l="Domäne">Zentral in AD</td></tr>
+</tbody></table></div>
+<p><b><code>.</code> bedeutet „dieser Computer“.</b> Ein bloßes <code>administrator</code> auf einem Domänen-PC meint meist <code>CONTOSO\administrator</code>, ein anderes Konto mit einem anderen Kennwort.</p>
+
+<h3 id="laps-who-is-an-admin-on-a-domain-pc">Wer ist Admin auf einem Domänen-PC?</h3>
+<div class="tree">LAB-PC01\Administrators
+  ├── LAB-PC01\Administrator     ← integriertes lokales Konto (SID endet auf -500)
+  ├── CONTOSO\Domain Admins      ← beim Domänenbeitritt hinzugefügt
+  └── (manchmal, wer den PC aufgenommen hat)</div>
+<div class="cb"><span class="on">CLIENT · lokale Admins anzeigen</span><pre>Get-LocalGroupMember -Group "Administrators"
+Get-LocalUser | Select-Object Name, Enabled, SID</pre></div>
+
+<h3 id="laps-what-happens-at-the-uac-prompt">Was an der UAC-Abfrage passiert</h3>
+<div class="tree">Benutzer (Standard) startet setup.exe
+  → Installationsprogramm verlangt Adminrechte
+  → UAC zeigt eine Abfrage der ANMELDEINFORMATIONEN (nicht Ja/Nein)
+  → du tippst  .\administrator + Kennwort
+  → LSA prüft die LOKALE SAM (kein DC nötig)
+  → neue Anmeldesitzung + Token für LAB-PC01\Administrator
+  → setup.exe läuft ALS Administrator auf Alex’ Desktop</div>
+<ul>
+<li><b>Installationsprogramme pro Benutzer landen im Profil des Administrators</b> (<code>AppData</code>, <code>HKCU</code>), sodass Alex die App nicht sieht. Nutze das computerweite bzw. MSI-Installationsprogramm.</li>
+<li><b>Zugeordnete Laufwerke (H:, S:) sind unsichtbar</b> für das Installationsprogramm mit erhöhten Rechten. Kopier lokal oder nutze einen UNC-Pfad.</li>
+<li>Der integrierte Administrator (RID 500) wird standardmäßig nicht durch den Administratorgenehmigungsmodus eingeschränkt, und Windows 10/11 deaktivieren ihn ab Werk.</li>
+</ul>
+
+<h3 id="laps-the-danger-the-same-password-everywhere">Die Gefahr: überall dasselbe Kennwort</h3>
+<ol>
+<li>Ein Angreifer erlangt Adminrechte auf <b>einem</b> PC.</li>
+<li>Er liest den lokalen Kennwort-<b>Hash</b> aus der SAM aus.</li>
+<li>Per <b>Pass-the-Hash</b> gelangt er auf jeden anderen PC mit demselben Hash, ganz ohne Knacken.</li>
+<li>Er findet einen PC, an dem ein Domänen-Admin angemeldet war, und stiehlt dessen Anmeldeinformationen: <span class="slab">ganze Domäne verloren.</span></li>
+</ol>
+
+<h3 id="laps-the-fix-windows-laps">Die Lösung: Windows LAPS</h3>
+<p>Integriert in Windows 10/11 und Server 2019+. Jeder PC bekommt ein <b>eindeutiges, zufälliges lokales Adminkennwort</b>, das automatisch gewechselt, in AD gespeichert und nur von berechtigten Mitarbeitenden gelesen werden kann.</p>
+<div class="cb"><span class="on">DC01 · Schritt 1: AD vorbereiten</span><pre>Update-LapsADSchema -Confirm:$false
+Set-LapsADComputerSelfPermission -Identity "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<div class="cb"><span class="on">DC01 · Schritt 2: der Helpdesk darf Kennwörter lesen</span><pre>New-ADGroup -Name "GG-Helpdesk" -GroupScope Global -GroupCategory Security -Path "OU=Groups,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+Set-LapsADReadPasswordPermission -Identity "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -AllowedPrincipals "CONTOSO\GG-Helpdesk"</pre></div>
+<h4>Schritt 3: GPO „LAPS Policy“, verknüpft mit OU=Computers</h4>
+<p>Computer Configuration → Policies → Administrative Templates → System → LAPS (Computerkonfiguration → Richtlinien → Administrative Vorlagen → System → LAPS):</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Einstellung</th><th>Wert</th></tr></thead>
+<tbody>
+<tr><td data-l="Einstellung">Password backup directory (Kennwortsicherungsverzeichnis)</td><td data-l="Wert">Enabled (Aktiviert) → Active Directory</td></tr>
+<tr><td data-l="Einstellung">Password Settings (Kennworteinstellungen)</td><td data-l="Wert">Alle Zeichentypen, Länge 20, Alter 30 Tage</td></tr>
+<tr><td data-l="Einstellung">Post-authentication actions (Aktionen nach der Authentifizierung)</td><td data-l="Wert"><b>Kennwort zurücksetzen und abmelden</b>, Karenzzeit 8 Stunden</td></tr>
+<tr><td data-l="Einstellung">Account to manage (Zu verwaltendes Konto)</td><td data-l="Wert">Leer = integrierter Administrator, oder ein eigener Name</td></tr>
+</tbody></table></div>
+<p>Die Aktionen nach der Authentifizierung sind der Schlüssel: Sobald der Helpdesk das Kennwort benutzt hat, verwirft LAPS es nach der Karenzzeit. Ein Benutzer, der beim Eintippen zugesehen hat, kann es also nicht wiederverwenden.</p>
+<div class="cb"><span class="on">CLIENT (Admin) · Schritt 4: anwenden und prüfen</span><pre>gpupdate /force
+Invoke-LapsPolicyProcessing
+Get-WinEvent -LogName "Microsoft-Windows-LAPS/Operational" -MaxEvents 10 | Format-Table TimeCreated, Id, Message -Wrap</pre></div>
+<div class="cb"><span class="on">DC01 · ein Kennwort auslesen (GG-Helpdesk oder Domänen-Admin)</span><pre>Get-LapsADPassword -Identity "LAB-PC01" -AsPlainText</pre></div>
+<div class="cb"><span class="on">DC01 · Wechsel erzwingen</span><pre>Set-LapsADPasswordExpirationTime -Identity "LAB-PC01"</pre></div>
+<p>ADUC (Active Directory-Benutzer und -Computer) zeigt am Computerobjekt außerdem eine <b>Registerkarte LAPS</b> mit dem Kennwort und <i>Expire now</i> (Jetzt ablaufen lassen).</p>
+
+<h3 id="laps-alternative-a-domain-group-for-workstation-admins">Alternative: eine Domänengruppe für Arbeitsstations-Admins</h3>
+<p>GPO → Computer Configuration → Preferences → Control Panel Settings → Local Users and Groups (Computerkonfiguration → Einstellungen → Systemsteuerungseinstellungen → Lokale Benutzer und Gruppen) → <b>Administrators (built-in)</b>, Aktion Update, <code>CONTOSO\GG-Workstation-Admins</code> hinzufügen. Der Helpdesk tippt dann sein eigenes <code>CONTOSO\adm-ws-sam</code> ein, was nachvollziehbar ist.</p>
+<div class="note warn"><b>Tipp niemals das Kennwort eines Domänen-Admins an einem normalen PC ein.</b> Nutze eigene <code>adm-ws-</code>-Konten, die nur für Arbeitsstationen gelten.</div>
+
+<h3 id="laps-better-long-term-users-don-t-install-at-all">Langfristig besser: Benutzer installieren gar nicht selbst</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Methode</th><th>So funktioniert es</th></tr></thead>
+<tbody>
+<tr><td data-l="Methode">Softwareinstallation per GPO</td><td data-l="Funktion">Einer OU ein MSI zuweisen; wird beim Start installiert</td></tr>
+<tr><td data-l="Methode">Intune + Unternehmensportal</td><td data-l="Funktion">Freigegebene Apps zur Selbstbedienung, Installation als SYSTEM, kein Kennwort</td></tr>
+<tr><td data-l="Methode">Configuration Manager</td><td data-l="Funktion">Lokale Unternehmenslösung mit dem Softwarecenter</td></tr>
+<tr><td data-l="Methode">Endpoint Privilege Mgmt</td><td data-l="Funktion">Eine freigegebene App ohne Adminkennwort mit erhöhten Rechten ausführen</td></tr>
+<tr><td data-l="Methode">UAC-Richtlinie</td><td data-l="Funktion">„Behavior of the elevation prompt for standard users“ (Verhalten der Benutzeraufforderung mit erhöhten Rechten für Standardbenutzer) = Automatically deny (Anforderungen für erhöhte Rechte automatisch ablehnen), auf Rechnerraum-PCs für Studierende</td></tr>
+</tbody></table></div>
+
+<h3 id="laps-related-commands">Verwandte Befehle</h3>
+<div class="cb"><span class="on">CLIENT · PowerShell-Fenster mit Adminrechten (fragt nach Anmeldeinformationen)</span><pre>Start-Process powershell -Verb RunAs</pre></div>
+<div class="cb"><span class="on">CLIENT · als anderer Benutzer ausführen (für sich genommen keine UAC-Rechteerhöhung)</span><pre>runas /user:.\Administrator "cmd.exe"</pre></div>
+<p><b>Shift + Rechtsklick → Run as different user</b> (Als anderer Benutzer ausführen) wechselt das Konto; <b>Run as administrator</b> (Als Administrator ausführen) erhöht die Rechte. <code>whoami</code> im Fenster mit erhöhten Rechten zeigt <code>lab-pc01\administrator</code>.</p>
+</section>
+<section id="hybrid" class="chapter">
+<span class="chnum">Kapitel 3</span>
+<h2 id="hybrid-title">Lokales AD mit Microsoft 365 verbinden</h2>
+<p>Beide E-Mail-Domänen liegen in <b>einem Mandanten</b>. Die Einrichtung umfasst sieben Schritte; bei Schritt 2 machen die meisten Fehler.</p>
+
+<h3 id="hybrid-1-verify-both-domains-in-the-tenant">1. Beide Domänen im Mandanten verifizieren</h3>
+<p>Microsoft 365 Admin Center → <b>Settings → Domains</b> (Einstellungen → Domänen) → <code>contoso.edu</code> und <code>students.contoso.edu</code> hinzufügen. Den Besitz weist du nach, indem du den TXT-Eintrag, den du für jede Domäne bekommst, im DNS veröffentlichst.</p>
+
+<h3 id="hybrid-2-make-the-upn-match-the-email-address">2. Den UPN an die E-Mail-Adresse angleichen</h3>
+<p>Wenn die AD-Domäne nicht wörtlich <code>contoso.edu</code> heißt (zum Beispiel <code>ad.contoso.edu</code> oder <code>contoso.local</code>):</p>
+<ul>
+<li>Füg beide Domänen als <b>alternative UPN-Suffixe</b> hinzu (AD Domains and Trusts → Properties, Active Directory-Domänen und -Vertrauensstellungen → Eigenschaften).</li>
+<li>UPN der Mitarbeitenden <code>name@contoso.edu</code>, der Studierenden <code>studentno@students.contoso.edu</code>.</li>
+<li>Setz <code>mail</code> auf dieselbe Adresse und <code>proxyAddresses</code> auf <code>SMTP:name@contoso.edu</code> (großgeschriebenes <code>SMTP:</code> = primäre Adresse).</li>
+</ul>
+<div class="note warn">Nutzt ein UPN ein Suffix, das im Mandanten nicht verifiziert ist, erscheint der Benutzer in der Cloud als <code>xxx@yourtenant.onmicrosoft.com</code>. Das ist der häufigste Fehler.</div>
+
+<h3 id="hybrid-3-organise-ad-into-ous-and-groups">3. AD in OUs und Gruppen gliedern</h3>
+<ul>
+<li><code>OU=Staff</code> und <code>OU=Students</code>; Dienstkonten haben darin nichts zu suchen.</li>
+<li>Sicherheitsgruppen <code>M365-Staff</code> und <code>M365-Students</code> für die Lizenzierung in Schritt 5.</li>
+</ul>
+
+<h3 id="hybrid-4-install-entra-connect-sync">4. Entra Connect Sync installieren</h3>
+<ul>
+<li>Mitgliedsserver in der Domäne, Windows Server 2016 oder neuer (2022/2025 bevorzugt). Es kann auch auf einem DC laufen, ein Mitgliedsserver ist aber besser.</li>
+<li>Für die Einrichtung brauchst du einen <b>lokalen Unternehmens-Admin</b> (Enterprise Admin) und einen <b>Hybrididentitätsadministrator oder globalen Administrator in der Cloud</b>. Nur ausgehendes HTTPS, keine eingehenden Ports.</li>
+</ul>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Einstellung im Assistenten</th><th>Empfehlung</th></tr></thead>
+<tbody>
+<tr><td data-l="Einstellung">Anmeldemethode</td><td data-l="Auswahl"><b>Kennworthashsynchronisierung</b> + <b>nahtloses SSO</b>. Einfach, und die Anmeldung funktioniert weiter, wenn die lokale Umgebung ausfällt. PTA und AD FS bringen zusätzliche Infrastruktur mit.</td></tr>
+<tr><td data-l="Einstellung">OU-Filterung</td><td data-l="Auswahl">Nur Staff, Students und die Lizenzgruppen</td></tr>
+<tr><td data-l="Einstellung">Quellanker</td><td data-l="Auswahl"><code>ms-DS-ConsistencyGuid</code> (Standard)</td></tr>
+<tr><td data-l="Einstellung">Optionale Features</td><td data-l="Auswahl"><b>Kennwortrückschreiben</b>, damit die Self-Service-Zurücksetzung in der Cloud AD aktualisiert (braucht Entra ID P1, in A3/A5 enthalten)</td></tr>
+</tbody></table></div>
+<p>Danach wird alle 30 Minuten synchronisiert. Synchronisierte Benutzer werden <b>in AD verwaltet</b>: Namen und Kennwörter änderst du lokal, nicht im Portal.</p>
+
+<h3 id="hybrid-5-assign-licences">5. Lizenzen zuweisen</h3>
+<ul>
+<li>Gruppenbasierte Lizenzierung: <code>M365-Staff</code> → Office 365 A1/A3 für Lehrende; <code>M365-Students</code> → A1 für Studierende (oder A3, oder der kostenlose Vorteil „Microsoft 365 Apps for students“).</li>
+<li><span class="slab">Reines A1 = Office nur im Web und mobil.</span> Office-Desktop-Apps brauchen A3 oder A5.</li>
+<li>Jeder Benutzer braucht einen <b>Nutzungsstandort</b> (einen zweistelligen Ländercode): Setz den Standard des Mandanten oder synchronisiere ihn.</li>
+</ul>
+<p>Eine Lizenz mit Exchange legt das Postfach in Exchange Online an. OneDrive und Teams folgen auf dieselbe Weise.</p>
+
+<h3 id="hybrid-6-mail-dns-for-each-domain">6. DNS für E-Mail pro Domäne</h3>
+<p>Für <b>beide</b> Domänen: MX → <code>&lt;domain&gt;.mail.protection.outlook.com</code>, CNAME <code>autodiscover</code>, SPF <code>include:spf.protection.outlook.com</code>, DKIM (zwei CNAMEs) und DMARC. Betreibst du noch ein lokales Exchange, ist das ein eigenes Exchange-Hybrid-Projekt.</p>
+
+<h3 id="hybrid-7-what-users-experience">7. Was die Benutzer erleben</h3>
+<p>Anmeldung mit <code>name@contoso.edu</code> und dem AD-Kennwort; Office wird über die Lizenz aktiviert. Richte die <b>Microsoft Entra-Hybrideinbindung</b> ein (Entra Connect kann das), damit Domänen-PCs stilles SSO bekommen.</p>
+
+<h3 id="hybrid-things-to-watch-in-a-university">Worauf du an einer Uni achten solltest</h3>
+<ul>
+<li><b>Mitarbeitende, die auch studieren</b> (wissenschaftliche Hilfskräfte), bekommen zwei Konten und zwei Lizenzen. Entscheide, ob das akzeptabel ist.</li>
+<li><b>Absolventen:</b> Deaktivieren oder Verschieben aus synchronisierten OUs entzieht die Lizenz und irgendwann das Postfach. Leg fest, wie lange sie Zugriff behalten.</li>
+<li><b>Cloudkonten, die vor der ersten Synchronisierung angelegt wurden</b> und denselben UPN/dieselbe SMTP-Adresse haben, werden per Soft Match mit dem AD-Konto verknüpft. Prüf das vor der Synchronisierung.</li>
+<li><b>Telefonnummern für MFA werden nicht synchronisiert.</b> Das AD-Attribut <code>mobile</code> wird nie zu einer MFA-Methode; schreib die Nummern über Graph (<code>/users/{id}/authentication/phoneMethods</code>), zum Beispiel aus dem Studierendeninformationssystem.</li>
+<li><b>Entra Cloud Sync</b> ist die schlankere, agentbasierte Alternative und die strategische Richtung von Microsoft. Für eine einzelne Gesamtstruktur gut geeignet; prüf vorher die Funktionsgrenzen.</li>
+</ul>
+</section>
+</article>
+<nav class="pager" aria-label="Mehr"><a href="index.html#path"><small>Schritt für Schritt lernen</small><b>← Lernpfad</b></a><a class="next" href="stage-1.html"><small>Ganz vorn beginnen</small><b>Etappe 1: Grundlagen →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Auf dieser Seite"><h2>Auf dieser Seite</h2><ol id="toc" data-levels="h2,h3"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University sowie alle Namen, Domänen, IP-Adressen und Telefonnummern in diesem Kurs sind frei erfunden. Nicht mit Microsoft verbunden und nicht von Microsoft unterstützt. Die Befehle beziehen sich auf Windows Server 2025, Windows 11 und Microsoft Entra.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BDE%5D%20Reference%3A%20&amp;page=de%2Freference.html&amp;language=Deutsch">Problem melden</a> · Erstellt von <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

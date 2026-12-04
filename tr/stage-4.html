@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aşama 4: Yedeklilik · AD Hybrid Lab</title>
+<meta name="description" content="Tek bir etki alanı denetleyicisi tek hata noktasıdır: çökerse kimse oturum açamaz. Bu aşamada DHCP'yi, ilk DC'den her şeyi çoğaltan ikinci bir DC'yi ve bilgisayarlara en yakın DC'nin hangisi olduğunu söyleyen siteleri eklersiniz.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aşama 4: Yedeklilik · AD Hybrid Lab">
+<meta property="og:description" content="Tek bir etki alanı denetleyicisi tek hata noktasıdır: çökerse kimse oturum açamaz. Bu aşamada DHCP'yi, ilk DC'den her şeyi çoğaltan ikinci bir DC'yi ve bilgisayarlara en yakın DC'nin hangisi olduğunu söyleyen siteleri eklersiniz.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-4.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-4.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-4.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-4.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-4.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-4.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-4.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Ana menü"><a href="index.html#path" aria-current="page">Öğrenme yolu</a><a href="reference.html">Referans</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>TR</span></summary><ul><li><a href="../stage-4.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-4.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-4.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-4.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-4.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-4.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Açık ve koyu tema arasında geçiş yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Öğrenme yolu"><h2>Öğrenme yolu</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4" aria-current="page"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Kurs ana sayfası</a><a href="reference.html">Referans bölümleri</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="İçerik haritası"><a href="index.html">Ana sayfa</a><span>/</span><a href="index.html#path">Öğrenme yolu</a><span>/</span><span>Aşama 4</span></nav>
+<details class="mobile-stages"><summary>10 aşamanın tümü</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4" aria-current="page"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Aşama 4 / 10</span>
+<h1>Yedeklilik</h1>
+<p class="lede">Tek bir etki alanı denetleyicisi tek hata noktasıdır: çökerse kimse oturum açamaz. Bu aşamada DHCP'yi, ilk DC'den her şeyi çoğaltan ikinci bir DC'yi ve bilgisayarlara en yakın DC'nin hangisi olduğunu söyleyen siteleri eklersiniz.</p>
+<div class="facts">
+<div><b>Süre</b>2–3 gün</div>
+<div><b>Kılavuz kısımları</b>1. Bölüm · Kısım 8–10</div>
+<div><b>Başlangıç noktası</b>3. aşamadaki sağlıklı DC01, Windows Server yüklü DC02</div>
+</div>
+<div class="ready"><b>Hazır olma ölçütü:</b> <code>repadmin /replsummary</code> 0 hata gösteriyor, DC01'de oluşturulan bir kullanıcı bir dakika içinde DC02'de görünüyor, her iki DC de DNS sorgularını yanıtlıyor ve DHCP kapsamı etkin.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-dhcp-on-dc01">1. DC01'de DHCP</h2>
+<p>Sunucular statik adres alır, ancak laboratuvar bilgisayarları (ve bir kampüsteki her öğrenci laboratuvarı bilgisayarı) adreslerini DHCP'den alır. Bir etki alanında, DHCP sunucusunun herhangi bir şey dağıtmadan önce AD'de <b>yetkilendirilmesi</b> gerekir. Bu, birinin sahte bir Windows DHCP sunucusu bağlamasını önler.</p>
+<div class="cb"><span class="on">DC01 · yükleyin, yükleme sonrası adımları tamamlayın, yetkilendirin</span><pre>Install-WindowsFeature DHCP -IncludeManagementTools
+netsh dhcp add securitygroups
+Restart-Service dhcpserver
+Add-DhcpServerInDC -DnsName "dc01.ad.contoso.edu" -IPAddress 10.10.10.10
+# tell Server Manager the post-install configuration is done (removes the yellow flag)
+Set-ItemProperty -Path HKLM:\SOFTWARE\Microsoft\ServerManager\Roles\12 -Name ConfigurationState -Value 2</pre></div>
+<div class="why"><p><code>netsh dhcp add securitygroups</code>, DHCP yönetimini devretmeye yarayan <b>DHCP Administrators</b> ve <b>DHCP Users</b> yerel gruplarını oluşturur. Normalde Server Manager (Sunucu Yöneticisi) sihirbazı hem bunu hem de yetkilendirmeyi sizin için yapar; koddaki son satır da Server Manager'daki sarı uyarı bayrağını kaldırır.</p></div>
+
+<h3>Kapsamı ve seçeneklerini oluşturun</h3>
+<div class="cb"><span class="on">DC01 · ağ geçidi, DNS ve etki alanı içeren 10.10.10.100–200 kapsamı</span><pre>Add-DhcpServerv4Scope -Name "Lab" -StartRange 10.10.10.100 -EndRange 10.10.10.200 -SubnetMask 255.255.255.0 -LeaseDuration 8.00:00:00
+Set-DhcpServerv4OptionValue -ScopeId 10.10.10.0 -Router 10.10.10.1 -DnsServer 10.10.10.10,10.10.10.11 -DnsDomain "ad.contoso.edu"
+Set-DhcpServerv4DnsSetting -ScopeId 10.10.10.0 -DynamicUpdates Always -DeleteDnsRROnLeaseExpiry $true</pre></div>
+<p>DNS seçeneği, henüz DC olmamasına rağmen DC02'yi (<code>.11</code>) zaten listeler. Bu aşamanın sonunda DC olacak.</p>
+<div class="check"><ul>
+<li><code>Get-DhcpServerInDC</code> dc01.ad.contoso.edu'yu listeler.</li>
+<li><code>Get-DhcpServerv4Scope</code> kapsamı <b>State Active</b> (durum: etkin) olarak gösterir.</li>
+<li><code>Get-DhcpServerv4OptionValue -ScopeId 10.10.10.0</code> 3, 6 ve 15 numaralı seçenekleri listeler.</li>
+</ul></div>
+<p>Gerçek bir kirayı 6. aşamada CLIENT01 açıldığında göreceksiniz: <code>Get-DhcpServerv4Lease -ScopeId 10.10.10.0</code>.</p>
+
+<h2 id="2-prepare-dc02">2. DC02'yi hazırlayın</h2>
+<p>2. aşamada yapmadıysanız DC02'ye Windows Server 2025 (Desktop Experience) yükleyin, ardından:</p>
+<div class="cb"><span class="on">DC02 · statik IP, DC01'i gösteren DNS, saat dilimi, ad</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.11 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10
+Set-TimeZone -Id "UTC"   # or your own zone: Get-TimeZone -ListAvailable
+Rename-Computer -NewName DC02 -Restart</pre></div>
+<div class="why"><p>DC02'nin DNS'i DC01'i göstermek <b>zorundadır</b>. Etki alanını bulabilmesinin tek yolu budur; tıpkı 1. aşamadaki SRV sorgusu gibi.</p></div>
+<div class="cb"><span class="on">DC02 · etki alanını görebiliyor mu?</span><pre>Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.contoso.edu
+Test-NetConnection dc01.ad.contoso.edu -Port 389</pre></div>
+<p>Devam etmeden önce ikisi de başarılı olmalıdır. Güncellemeleri de şimdi yükleyin.</p>
+
+<h3>DC02'yi etki alanına katın</h3>
+<div class="cb"><span class="on">DC02 · önce üye sunucu olarak katın</span><pre>Add-Computer -DomainName "ad.contoso.edu" -Credential (Get-Credential "CONTOSO\Administrator") -Restart</pre></div>
+<p>Yeniden başlatmadan sonra <code>CONTOSO\Administrator</code> olarak oturum açın. DC01'de <code>Get-ADComputer DC02</code> artık onu <b>Computers</b> kapsayıcısında bulur.</p>
+
+<h2 id="3-promote-dc02">3. DC02'yi yükseltin</h2>
+<div class="cb"><span class="on">DC02 · rolü yükleyin, deneme çalıştırması yapın, yükseltin</span><pre>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+$dsrm = Read-Host -AsSecureString "DSRM password for DC02"
+Test-ADDSDomainControllerInstallation -DomainName "ad.contoso.edu" -InstallDns -SafeModeAdministratorPassword $dsrm
+Install-ADDSDomainController `
+  -DomainName "ad.contoso.edu" `
+  -InstallDns `
+  -ReplicationSourceDC "DC01.ad.contoso.edu" `
+  -SafeModeAdministratorPassword $dsrm `
+  -Force</pre></div>
+<p>Domain Admin olarak oturum açtığınız için <code>-Credential</code> gerekmez. Yükseltme sırasında DC02, veritabanının tamamını (laboratuvarda saniyeler, büyük bir üniversitede saatler sürer), DNS bölgelerini ve SYSVOL'u DC01'den kopyalar. Bilgisayar nesnesi <b>Domain Controllers</b> OU'suna taşınır. Ardından yeniden başlar.</p>
+
+<h3>Her iki DC'de DNS istemci ayarlarını düzeltin</h3>
+<p>İki veya daha fazla DC olduğunda en iyi uygulama: her biri <b>önce ortağına</b>, <b>sonra kendisine</b> sorar. Bir DC yalnızca kendisine sorarsa ve açılışta DNS hizmeti henüz başlıyorsa etki alanını bulamaz ve çoğaltma adaları oluşur.</p>
+<div class="cb"><span class="on">DC01</span><pre>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.11, 127.0.0.1</pre></div>
+<div class="cb"><span class="on">DC02</span><pre>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10, 127.0.0.1</pre></div>
+<p>İleticileri de DC02'ye kopyalayın: DC02'de <code>Set-DnsServerForwarder -IPAddress 1.1.1.1, 8.8.8.8</code> çalıştırın.</p>
+
+<h2 id="4-verify-replication">4. Çoğaltmayı doğrulayın</h2>
+<h3>Çoğaltma nasıl çalışır?</h3>
+<ul>
+<li>Her değişiklik, gerçekleştiği DC'de bir numara (<b>USN</b>) alır. Ortaklar "USN X'ten bu yana ne değişti?" diye sorar ve yalnızca onu çeker.</li>
+<li><b>KCC</b> (Knowledge Consistency Checker / Bilgi Tutarlılığı Denetleyicisi) çoğaltma bağlantılarını otomatik olarak oluşturur. Bunları <code>dssite.msc</code> içinde her sunucunun <i>NTDS Settings</i> (NTDS Ayarları) öğesi altında görebilirsiniz.</li>
+<li>Tek bir site içinde bir DC, değişiklikten yaklaşık 15 saniye sonra ortaklarını bilgilendirir. Siteler arasında bir zamanlamaya uyar (aşağıdaki 5. bölüm).</li>
+<li>AD birkaç <b>adlandırma bağlamı</b> (bölüm) saklar: etki alanı, Configuration, Schema, DomainDnsZones ve ForestDnsZones. Her biri çoğaltılır.</li>
+</ul>
+<div class="cb"><span class="on">DC01 · her iki DC ve rolleri</span><pre>Get-ADDomainController -Filter * | Format-Table Name, IPv4Address, Site, IsGlobalCatalog, OperationMasterRoles -AutoSize</pre></div>
+<div class="cb"><span class="on">DC01 · çoğaltma özeti ve ayrıntısı</span><pre>repadmin /replsummary
+repadmin /showrepl DC02</pre></div>
+<div class="out"><span class="on">Beklenen özet</span><pre>Source DSA          largest delta    fails/total %%   error
+ DC01                     03m:41s    0 /   5    0
+ DC02                     02m:58s    0 /   5    0
+
+Destination DSA     largest delta    fails/total %%   error
+ DC01                     02m:58s    0 /   5    0
+ DC02                     03m:41s    0 /   5    0</pre></div>
+<p><code>/showrepl</code> çıktısında her adlandırma bağlamı <i>"Last attempt @ … was successful."</i> ile bitmelidir.</p>
+
+<h3>Bir test nesnesiyle kanıtlayın</h3>
+<div class="cb"><span class="on">DC01 · bir test kullanıcısı oluşturun, DC02'den okuyun, temizleyin</span><pre>New-ADUser -Name "repltest" -Enabled $false
+repadmin /syncall /AdeP
+Get-ADUser repltest -Server DC02 | Select-Object Name, DistinguishedName
+Remove-ADUser repltest -Confirm:$false</pre></div>
+<p><code>/syncall /AdeP</code>, tüm bölümlerin çoğaltılmasını siteler arasında da bu DC'den iterek zorlar. Günlük işlerde nadiren gerekir, ama beklemek istemediğinizde kullanışlıdır.</p>
+
+<h3>SYSVOL çoğaltması</h3>
+<div class="cb"><span class="on">DC02 · paylaşımlar var ve DFSR kullanılıyor</span><pre>Get-SmbShare -Name SYSVOL, NETLOGON
+dfsrmig /getglobalstate</pre></div>
+<p>Yeni bir 2016+ etki alanı baştan DFSR kullanır; bu yüzden <code>dfsrmig</code> <b>'Eliminated'</b> bildirir (eski FRS'nin kaldırıldığı anlamına gelir). İstediğiniz de budur.</p>
+
+<h3>Her ikisinde de DNS</h3>
+<div class="cb"><span class="on">DC01 · bölgeler DC02'de de var</span><pre>Get-DnsServerZone -ComputerName DC02 | Where-Object IsAutoCreated -eq $false | Select-Object ZoneName, IsDsIntegrated, ReplicationScope
+Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.contoso.edu -Server 10.10.10.11</pre></div>
+<p>SRV yanıtı artık DC'lerin <b>ikisini de</b> listeler.</p>
+
+<h3>İsteğe bağlı: DHCP yük devretme</h3>
+<p>Yalnızca DC01'deki DHCP hâlâ tek hata noktasıdır. Yük devretme, kapsamı iki sunucu arasında paylaştırır.</p>
+<div class="cb"><span class="on">DC02 · DHCP'yi yükleyin ve yetkilendirin</span><pre>Install-WindowsFeature DHCP -IncludeManagementTools
+netsh dhcp add securitygroups
+Restart-Service dhcpserver
+Add-DhcpServerInDC -DnsName "dc02.ad.contoso.edu" -IPAddress 10.10.10.11
+Set-ItemProperty -Path HKLM:\SOFTWARE\Microsoft\ServerManager\Roles\12 -Name ConfigurationState -Value 2</pre></div>
+<div class="cb"><span class="on">DC01 · kapsamı DC02 ile 50/50 yük dengeleyin</span><pre>Add-DhcpServerv4Failover -ComputerName DC01 -PartnerServer DC02 -Name "DC01-DC02" `
+  -ScopeId 10.10.10.0 -LoadBalancePercent 50 -SharedSecret (Read-Host "Failover shared secret")
+Get-DhcpServerv4Failover</pre></div>
+
+<h2 id="5-sites-and-services">5. Siteler ve Hizmetler</h2>
+<p><b>Site</b>, iyi bağlantılı alt ağlardan oluşan bir gruptur; genellikle bir kampüs veya bina. Sitelerin iki görevi vardır:</p>
+<ol>
+<li><b>En yakın DC'yi bulmak:</b> bir bilgisayar IP'sini bir alt ağla, alt ağı bir siteyle eşleştirir ve DNS'ten <i>o sitedeki</i> DC'leri ister.</li>
+<li><b>Çoğaltma trafiğini denetlemek:</b> bir site içinde çoğaltma hemen gerçekleşir. Siteler arasında ise maliyeti olan <b>site bağlantıları</b> üzerinden bir zamanlamayla çalışır.</li>
+</ol>
+<div class="cb"><span class="on">DC01 · varsayılan siteyi yeniden adlandırın ve laboratuvar alt ağını ekleyin</span><pre>Get-ADReplicationSite "Default-First-Site-Name" | Rename-ADObject -NewName "Main-Campus"
+New-ADReplicationSubnet -Name "10.10.10.0/24" -Site "Main-Campus"
+Restart-Service Netlogon
+Invoke-Command -ComputerName DC02 -ScriptBlock { Restart-Service Netlogon }</pre></div>
+<div class="why"><p>Netlogon'u yeniden başlatmak, her iki DC'nin siteye özgü SRV kayıtlarını yeni site adı altında yeniden kaydetmesini sağlar.</p></div>
+<div class="cb"><span class="on">DC01 · kontrol edin</span><pre>nltest /dsgetsite
+Get-ADReplicationSubnet -Filter * | Select-Object Name, Site
+Resolve-DnsName -Type SRV _ldap._tcp.Main-Campus._sites.dc._msdcs.ad.contoso.edu</pre></div>
+
+<h3>Alıştırma: ikinci bir kampüs</h3>
+<p><code>10.10.20.0/24</code> alt ağına sahip ikinci bir kampüs düşünün. Orada sanal makineye gerek yok; bu yalnızca nasıl çalıştığını görmeniz için nesneleri oluşturur.</p>
+<div class="cb"><span class="on">DC01 · ikinci site, alt ağ, site bağlantısı</span><pre>New-ADReplicationSite -Name "Campus-B"
+New-ADReplicationSubnet -Name "10.10.20.0/24" -Site "Campus-B"
+New-ADReplicationSiteLink -Name "Main-CampusB" -SitesIncluded "Main-Campus","Campus-B" `
+  -Cost 100 -ReplicationFrequencyInMinutes 15 -InterSiteTransportProtocol IP
+Get-ADReplicationSite -Filter * | Select-Object Name
+Get-ADReplicationSiteLink -Filter * | Select-Object Name, Cost, ReplicationFrequencyInMinutes, SitesIncluded</pre></div>
+<p><code>dssite.msc</code>'yi açın ve az önce oluşturduğunuz her şeyi bulun. Gerçek hayatta Campus-B'ye ve alt ağına bir DC koyardınız; oradaki bilgisayarlar, Main-Campus bağlantısı yavaş olsa bile o DC üzerinden oturum açardı.</p>
+
+<h2 id="6-checkpoint">6. Denetim noktası</h2>
+<div class="cb"><span class="on">HOST · her iki DC için aynı anda denetim noktası alın</span><pre>Checkpoint-VM -Name DC01, DC02 -SnapshotName "Two DCs replicating"</pre></div>
+<div class="note warn"><p>Laboratuvarda denetim noktalarını geri yüklerseniz <b>her iki DC'yi de aynı denetim noktasına</b> geri yükleyin. Yalnızca birini geri almak USN rollback sorununu yeniden yaratır.</p></div>
+
+<h2 id="troubleshooting">Sorun giderme</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Sorun</th><th>Çözüm</th></tr></thead>
+<tbody>
+<tr><td data-l="Sorun">DC02 katılamıyor: "domain controller could not be contacted"</td><td data-l="Çözüm">DC02'nin DNS'i 10.10.10.10 değil veya DC01 kapalı. SRV sorgusuyla kontrol edin.</td></tr>
+<tr><td data-l="Sorun">Çoğaltma hatası 1722 "RPC server unavailable"</td><td data-l="Çözüm">Ad çözümleme veya güvenlik duvarı. DC02'den <code>Resolve-DnsName dc01</code> ve tersi. <code>Test-NetConnection dc01 -Port 135</code>.</td></tr>
+<tr><td data-l="Sorun">"Target principal name is incorrect" veya erişim reddedildi</td><td data-l="Çözüm">Genellikle saat. Her ikisinde <code>w32tm /query /status</code> çıktısını karşılaştırın. DC02, kaynağı olarak DC01'i göstermelidir.</td></tr>
+<tr><td data-l="Sorun">DC02'de SYSVOL paylaşımı yok</td><td data-l="Çözüm">15 dakika bekleyin, ardından DC02'deki <b>DFS Replication</b> (DFS Çoğaltma) olay günlüğünde hata olup olmadığına bakın.</td></tr>
+<tr><td data-l="Sorun">DHCP adres vermiyor</td><td data-l="Çözüm">Yetkilendirilmemiş, kapsam etkin değil veya istemci başka bir anahtarda. <code>Get-DhcpServerInDC</code>, <code>Get-DhcpServerv4Scope</code>.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Kendinizi test edin</h2>
+<details class="q"><summary>DC02'nin DNS'i katılmadan önce neden DC01'i göstermelidir?</summary><div>Etki alanını, o anda yalnızca DC01'in DNS'inde bulunan SRV kayıtları üzerinden bulur.</div></details>
+<details class="q"><summary>Her DC neden önce ortağını, sonra kendisini listeler?</summary><div>Açılışta bir DC'nin kendi DNS hizmeti henüz hazır olmayabilir. Önce ortağa sormak, etki alanını her zaman bulmasını sağlar.</div></details>
+<details class="q"><summary>KCC ne yapar?</summary><div>DC'ler arasındaki çoğaltma bağlantılarını otomatik olarak hesaplar ve oluşturur.</div></details>
+<details class="q"><summary>Bir DHCP sunucusu neden AD'de yetkilendirilir?</summary><div>Etki alanındaki Windows DHCP sunucuları yetkilendirilene kadar hizmet vermeyi reddeder; bu da sahte sunucuları engeller.</div></details>
+<details class="q"><summary>Bir bilgisayar hangi sitede olduğuna nasıl karar verir?</summary><div>IP adresini Sites and Services'te (Siteler ve Hizmetler) tanımlı alt ağlarla eşleştirir.</div></details>
+<details class="q"><summary>Tek bir site içinde çoğaltma ne kadar hızlı gerçekleşir? Siteler arasında?</summary><div>Site içinde: değişiklikten yaklaşık 15 saniye sonra (değişiklik bildirimi). Siteler arasında: site bağlantısının zamanlamasına göre, varsayılan olarak her 180 dakikada bir; alıştırma bağlantısında 15 olarak ayarladınız.</div></details>
+
+</article>
+<div class="complete"><p>"Hazır olma ölçütü" kontrolünü geçtiniz mi?</p><button class="btn" id="mark-done" data-n="4" type="button" aria-pressed="false">4. aşamayı tamamlandı olarak işaretle</button></div>
+<p class="reportline">Bu sayfada yanlış, anlaşılmayan veya güncelliğini yitirmiş bir şey mi var? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%204%3A%20&amp;page=tr%2Fstage-4.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a></p>
+<nav class="pager" aria-label="Önceki ve sonraki aşama"><a href="stage-3.html"><small>Önceki · Aşama 3</small><b>← İlk etki alanı denetleyiciniz</b></a><a class="next" href="stage-5.html"><small>Sonraki · Aşama 5</small><b>Dizin nesneleri →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Bu sayfada"><h2>Bu sayfada</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University ve bu kurstaki tüm adlar, etki alanları, IP adresleri ve telefon numaraları kurgusaldır. Microsoft ile bağlantılı değildir ve Microsoft tarafından onaylanmamıştır. Komutlar Windows Server 2025, Windows 11 ve Microsoft Entra'yı hedefler.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%204%3A%20&amp;page=tr%2Fstage-4.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a> · Hazırlayan: <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

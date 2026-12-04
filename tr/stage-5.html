@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aşama 5: Dizin nesneleri · AD Hybrid Lab</title>
+<meta name="description" content="Şimdi dizini doldurursunuz: üniversitenin yönetim biçimine göre tasarlanmış bir OU yapısı, e-posta etki alanlarıyla eşleşen UPN sonekleri, AGDLP modelini izleyen gruplar ve tek tek ya da toplu olarak oluşturulan personel ve öğrenci hesapları.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aşama 5: Dizin nesneleri · AD Hybrid Lab">
+<meta property="og:description" content="Şimdi dizini doldurursunuz: üniversitenin yönetim biçimine göre tasarlanmış bir OU yapısı, e-posta etki alanlarıyla eşleşen UPN sonekleri, AGDLP modelini izleyen gruplar ve tek tek ya da toplu olarak oluşturulan personel ve öğrenci hesapları.">
+<meta name="theme-color" content="#0f1419">
+<link rel="alternate" hreflang="en" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-5.html">
+<link rel="alternate" hreflang="es" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/es/stage-5.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/pt-br/stage-5.html">
+<link rel="alternate" hreflang="de" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/de/stage-5.html">
+<link rel="alternate" hreflang="fr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/fr/stage-5.html">
+<link rel="alternate" hreflang="tr" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/tr/stage-5.html">
+<link rel="alternate" hreflang="x-default" href="https://aarifnepz.github.io/ad-hybrid-lab-tutorial/stage-5.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Ana menü"><a href="index.html#path" aria-current="page">Öğrenme yolu</a><a href="reference.html">Referans</a><a class="gh" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial">GitHub</a></nav>
+<details class="langs"><summary aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>TR</span></summary><ul><li><a href="../stage-5.html" hreflang="en" lang="en">English</a></li><li><a href="../es/stage-5.html" hreflang="es" lang="es">Español</a></li><li><a href="../pt-br/stage-5.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../de/stage-5.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/stage-5.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../tr/stage-5.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li></ul></details>
+<button class="themebtn" type="button" aria-label="Açık ve koyu tema arasında geçiş yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Öğrenme yolu"><h2>Öğrenme yolu</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5" aria-current="page"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Kurs ana sayfası</a><a href="reference.html">Referans bölümleri</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="İçerik haritası"><a href="index.html">Ana sayfa</a><span>/</span><a href="index.html#path">Öğrenme yolu</a><span>/</span><span>Aşama 5</span></nav>
+<details class="mobile-stages"><summary>10 aşamanın tümü</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Temeller</span><small>Yaklaşık 1 hafta</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Laboratuvarı kurma</span><small>Yaklaşık 1 gün</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">İlk etki alanı denetleyiciniz</span><small>2–3 gün</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Yedeklilik</span><small>2–3 gün</small></span></a></li><li><a href="stage-5.html" data-stage-link="5" aria-current="page"><span class="n">5</span><span><span class="t">Dizin nesneleri</span><small>3–4 gün</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">İstemciler ve Grup İlkesi</span><small>3–4 gün</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Yerel yönetici, UAC ve LAPS</span><small>Yaklaşık 2 gün</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Güvenlik, yedekleme ve işletim</span><small>2–3 gün</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 ile hibrit</span><small>1–2 hafta</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">Sonraki adımlar</span><small>2–4 hafta</small></span></a></li></ol></details>
+<header class="stage-hero">
+<span class="stagenum">Aşama 5 / 10</span>
+<h1>Dizin nesneleri</h1>
+<p class="lede">Şimdi dizini doldurursunuz: üniversitenin yönetim biçimine göre tasarlanmış bir OU yapısı, e-posta etki alanlarıyla eşleşen UPN sonekleri, AGDLP modelini izleyen gruplar ve tek tek ya da toplu olarak oluşturulan personel ve öğrenci hesapları.</p>
+<div class="facts">
+<div><b>Süre</b>3–4 gün</div>
+<div><b>Kılavuz kısımları</b>1. Bölüm · Kısım 11–14</div>
+<div><b>Çalıştırılacağı yer</b>Aksi belirtilmedikçe DC01, CONTOSO\Administrator olarak</div>
+</div>
+<div class="ready"><b>Hazır olma ölçütü:</b> personel <code>OU=Staff</code> içinde <code>name@contoso.edu</code> ile, öğrenciler <code>OU=Students</code> içinde <code>studentno@students.contoso.edu</code> ile duruyor; her ikisinde de eşleşen <code>mail</code> ve <code>proxyAddresses</code> değerleri var ve yardım masası grubu öğrenci parolalarını sıfırlayabiliyor.</div>
+</header>
+<article class="doc">
+
+<h2 id="1-reading-distinguished-names">1. Ayırt edici adları okuma</h2>
+<p>AD'deki her nesnenin bir <b>ayırt edici adı (DN)</b> vardır: nesneden etki alanına doğru yukarı yazılan tam yolu.</p>
+<div class="out"><span class="on">Anatomi</span><pre>CN=Alex Morgan,OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu
+│             │        │        │          └──────────── the domain ad.contoso.edu
+│             │        │        └ top-level OU
+│             │        └ parent OU
+│             └ the OU the user is in
+└ the object's own name (CN = common name)</pre></div>
+<p>(Şemadaki notlar: the domain = etki alanı; top-level OU = en üst düzey OU; parent OU = üst OU; the OU the user is in = kullanıcının bulunduğu OU; the object's own name = nesnenin kendi adı, CN = ortak ad.) Ağaçta aşağı inmek için sağdan sola okuyun. Çoğu cmdlet <code>-Path</code> veya <code>-SearchBase</code> parametresinde bir DN alır, bu yüzden bunları sürekli yazacaksınız. Bir yazım hatası "Directory object not found" hatası verir.</p>
+
+<h2 id="2-design-and-create-the-ous">2. OU'ları tasarlayın ve oluşturun</h2>
+<div class="why"><p>OU'ları <b>iki soru</b> etrafında kurun: burada hangi Grup İlkesi uygulanmalı ve bu nesneleri kimler yönetebilmeli? Organizasyon şemasına göre değil. Fakültelerin adları değişir; "öğrenci laboratuvarı bilgisayarları bu ilkeyi alır, öğrencileri yardım masası yönetir" yıllarca geçerli kalır.</p></div>
+<div class="tree">ad.contoso.edu
+└── CONTOSO
+    ├── Users
+    │   ├── Staff            ← akademik + idari personel
+    │   ├── Students
+    │   └── Disabled         ← ayrılanlar ve mezunlar, M365'e eşitlenmez
+    ├── Groups
+    ├── Computers
+    │   ├── Staff-PCs
+    │   └── Lab-PCs          ← sıkı ilke (6–7. aşama)
+    ├── Servers
+    ├── ServiceAccounts
+    └── Admins               ← ayrıcalıklı hesaplar (8. aşama)</div>
+<div class="cb"><span class="on">DC01 · ağacı oluşturun</span><pre>$root = "DC=ad,DC=contoso,DC=edu"
+New-ADOrganizationalUnit -Name "CONTOSO" -Path $root
+$base = "OU=CONTOSO,$root"
+"Users","Groups","Computers","Servers","ServiceAccounts","Admins" | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path $base }
+"Staff","Students","Disabled" | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path "OU=Users,$base" }
+"Staff-PCs","Lab-PCs"         | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path "OU=Computers,$base" }
+Get-ADOrganizationalUnit -Filter * -SearchBase $base | Select-Object DistinguishedName</pre></div>
+
+<h3>Varsayılan kapsayıcıları yeniden yönlendirin</h3>
+<p>Hedef belirtilmeden katılan yeni bilgisayarlar ve <code>-Path</code> olmadan oluşturulan kullanıcılar yerleşik <b>Computers</b> ve <b>Users</b> kapsayıcılarına düşer. Bunlar OU değildir: onlara GPO bağlayamazsınız. Onları yeniden yönlendirin:</p>
+<div class="cb"><span class="on">DC01 · yeni nesneler için varsayılan konumlar</span><pre>redircmp "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+redirusr "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p>Her ikisi de <i>"Redirection was successful."</i> yazdırmalıdır.</p>
+
+<h3>Yanlışlıkla silinmeye karşı koruma</h3>
+<p>Yeni OU'lar korumalıdır. Korumayı kapatana kadar bir OU'yu silmek "access denied" (erişim reddedildi) hatasıyla başarısız olur; amaç da budur. Laboratuvarda hata yaptıysanız ve bir OU'yu silmeniz gerekiyorsa:</p>
+<div class="cb"><span class="on">DC01 · yalnızca bir OU'yu gerçekten silmek istiyorsanız</span><pre>$dn = "OU=Typo,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+Set-ADOrganizationalUnit -Identity $dn -ProtectedFromAccidentalDeletion $false
+Remove-ADOrganizationalUnit -Identity $dn -Recursive -Confirm:$false</pre></div>
+
+<h2 id="3-upn-suffixes">3. UPN sonekleri</h2>
+<p>Bir kullanıcı hesabının birkaç "adı" vardır. Hangisinin ne olduğunu bilmek 9. aşamada çok önemlidir.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Öznitelik</th><th>Örnek</th><th>Kullanım amacı</th></tr></thead>
+<tbody>
+<tr><td data-l="Öznitelik"><code>sAMAccountName</code></td><td data-l="Örnek">alex.morgan</td><td data-l="Kullanım amacı">Eski tarz oturum açma: <code>CONTOSO\alex.morgan</code>. En fazla 20 karakter.</td></tr>
+<tr><td data-l="Öznitelik"><code>userPrincipalName</code></td><td data-l="Örnek">alex.morgan@contoso.edu</td><td data-l="Kullanım amacı">Modern oturum açma; <b>Microsoft 365 oturum açma adı</b> olur</td></tr>
+<tr><td data-l="Öznitelik"><code>mail</code></td><td data-l="Örnek">alex.morgan@contoso.edu</td><td data-l="Kullanım amacı">Adres defterinde gösterilen e-posta adresi</td></tr>
+<tr><td data-l="Öznitelik"><code>proxyAddresses</code></td><td data-l="Örnek">SMTP:alex.morgan@contoso.edu</td><td data-l="Kullanım amacı">Tüm e-posta adresleri. Büyük harfli <code>SMTP:</code> = birincil, küçük harfli <code>smtp:</code> = diğer adlar.</td></tr>
+<tr><td data-l="Öznitelik"><code>displayName</code></td><td data-l="Örnek">Alex Morgan</td><td data-l="Kullanım amacı">İnsanların gördüğü ad; aksanlı harfler buraya aittir</td></tr>
+<tr><td data-l="Öznitelik"><code>cn</code> / Name</td><td data-l="Örnek">Alex Morgan</td><td data-l="Kullanım amacı">Nesnenin OU'sundaki adı (o OU'da benzersiz olmalıdır)</td></tr>
+<tr><td data-l="Öznitelik"><code>employeeID</code></td><td data-l="Örnek">2021001001</td><td data-l="Kullanım amacı">Öğrenci sistemi veya İK kayıtlarıyla bağlantı</td></tr>
+</tbody></table></div>
+<p>Varsayılan olarak bir UPN yalnızca <code>@ad.contoso.edu</code> ile bitebilir. E-posta etki alanlarını kullanmak için onları orman için <b>alternatif UPN sonekleri</b> olarak ekleyin:</p>
+<div class="cb"><span class="on">DC01 · iki e-posta etki alanını ekleyin</span><pre>Get-ADForest | Set-ADForest -UPNSuffixes @{Add="contoso.edu","students.contoso.edu"}
+(Get-ADForest).UPNSuffixes</pre></div>
+<p><code>dsa.msc</code> içinde bir kullanıcının <i>Account</i> (Hesap) sekmesi artık açılır listede iki soneki de sunar. Grafik arabirim alternatifi: <code>domain.msc</code> → köke sağ tıklayın → Properties (Özellikler).</p>
+
+<h2 id="4-groups">4. Gruplar</h2>
+<h3>Türler ve kapsamlar</h3>
+<p><b>Security</b> (güvenlik) gruplarına izin verilebilir. <b>Distribution</b> (dağıtım) grupları yalnızca e-posta listeleri içindir. Kapsam, kimlerin üye olabileceğini ve grubun nerede kullanılabileceğini belirler:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Kapsam</th><th>İçerebilir</th><th>İzinler için kullanılabileceği yer</th><th>Kullanım amacı</th></tr></thead>
+<tbody>
+<tr><td data-l="Kapsam"><b>Global</b> (genel)</td><td data-l="İçerir">Kendi etki alanındaki kullanıcılar ve global gruplar</td><td data-l="Kullanım yeri">Ormandaki herhangi bir etki alanı</td><td data-l="Amaç">Role göre kişiler: GG-Staff, GG-Students</td></tr>
+<tr><td data-l="Kapsam"><b>Domain local</b> (etki alanında yerel)</td><td data-l="İçerir">Ormanın herhangi bir yerindeki kullanıcılar ve gruplar</td><td data-l="Kullanım yeri">Yalnızca kendi etki alanı</td><td data-l="Amaç">Tek bir kaynağa erişim: DL-Share-Exams-RW</td></tr>
+<tr><td data-l="Kapsam"><b>Universal</b> (evrensel)</td><td data-l="İçerir">Ormanın herhangi bir yerindeki kullanıcılar ve gruplar</td><td data-l="Kullanım yeri">Ormandaki herhangi bir etki alanı</td><td data-l="Amaç">Çok etki alanlı ormanlar; Exchange grupları</td></tr>
+</tbody></table></div>
+
+<h3>AGDLP</h3>
+<p><b>A</b>ccounts (hesaplar) <b>G</b>lobal gruplara, Global gruplar <b>D</b>omain <b>L</b>ocal gruplara girer ve yalnızca Domain Local gruplar <b>P</b>ermissions (izinler) alır. María öğrencilikten araştırma görevliliğine geçtiğinde onun global grup üyeliğini değiştirirsiniz ve tüm izinler onu izler. Bir kişi için klasör izinlerini asla düzenlemezsiniz.</p>
+<div class="tree">alex.morgan ─► GG-Staff ─► DL-Share-Exams-RW ─► \\DC02\Exams üzerinde Modify (Değiştirme)
+2021001001 ─► GG-Students   (DL-Share-Exams-RW içinde değil → erişim yok)</div>
+<div class="cb"><span class="on">DC01 · bu kılavuzda kullanılan grupları oluşturun</span><pre>$g = "OU=Groups,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+"GG-Staff","GG-Students","GG-Helpdesk","M365-Staff","M365-Students" | ForEach-Object {
+  New-ADGroup -Name $_ -GroupScope Global -GroupCategory Security -Path $g
+}
+New-ADGroup -Name "DL-Share-Exams-RW" -GroupScope DomainLocal -GroupCategory Security -Path $g -Description "Modify on \\DC02\Exams"
+Add-ADGroupMember "DL-Share-Exams-RW" -Members "GG-Staff"
+Get-ADGroup -Filter * -SearchBase $g | Select-Object Name, GroupScope</pre></div>
+
+<h3>Test için paylaşılan bir klasör</h3>
+<p>Üretim ortamında paylaşımlar DC'lerde değil, her zaman bir dosya sunucusunda bulunur. Laboratuvarda DC02 yeterlidir.</p>
+<div class="cb"><span class="on">DC02 · DL grubu için klasör, paylaşım ve NTFS izni</span><pre>New-Item -ItemType Directory -Path C:\Shares\Exams -Force | Out-Null
+New-SmbShare -Name "Exams" -Path "C:\Shares\Exams" -FullAccess "CONTOSO\Domain Admins" -ChangeAccess "CONTOSO\DL-Share-Exams-RW"
+icacls C:\Shares\Exams /grant "CONTOSO\DL-Share-Exams-RW:(OI)(CI)M"
+Get-SmbShareAccess -Name Exams</pre></div>
+<div class="why"><p>Bir paylaşımın iki izin katmanı vardır: <b>paylaşım izinleri</b> ve <b>NTFS izinleri</b>. Ağ üzerinden ikisinden <b>daha kısıtlayıcı olanı</b> geçerli olur. Burada paylaşım katmanından yalnızca Domain Admins ve DL-Share-Exams-RW geçebilir, bu yüzden öğrenciler engellenir. <code>(OI)(CI)M</code>, dosyalar (object inherit) ve alt klasörler (container inherit) tarafından devralınan Modify (Değiştirme) izni demektir. Bunu 6. aşamada bir bilgisayardan test edeceksiniz.</p></div>
+
+<h3>Yetki devri: yardım masası öğrenci parolalarını sıfırlar</h3>
+<p>Yardım masası çalışanları yalnızca parola sıfırlamak için Domain Admins üyesi olmamalıdır. <b>Yetki devri</b>, bir gruba tek bir OU üzerinde tam olarak tek bir hak verir.</p>
+<ol>
+<li><code>dsa.msc</code>'yi açın, <b>CONTOSO → Users → Students</b> öğesine sağ tıklayın → <b>Delegate Control…</b> (Denetim Temsilcisi Ata…)</li>
+<li><b>GG-Helpdesk</b> grubunu ekleyin → Next (İleri).</li>
+<li><b>Reset user passwords and force password change at next logon</b> (Kullanıcı parolalarını sıfırla ve sonraki oturum açışta parola değişikliğini zorla) seçeneğini işaretleyin → Next → Finish (Son).</li>
+</ol>
+<p>Aynı işlem komut satırından (belgelemek için iyidir):</p>
+<div class="cb"><span class="on">DC01 · dsacls ile eşdeğer yetki devri</span><pre>$ou = "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+dsacls $ou /I:S /G "CONTOSO\GG-Helpdesk:CA;Reset Password;user"
+dsacls $ou /I:S /G "CONTOSO\GG-Helpdesk:RPWP;pwdLastSet;user"
+dsacls $ou /I:S /G "CONTOSO\GG-Helpdesk:RPWP;lockoutTime;user"</pre></div>
+<p><code>lockoutTime</code> hesapların kilidini açmalarını da sağlar. Bir OU üzerinde kimin hakları olduğunu görmek için: <i>Properties → Security → Advanced</i> (Özellikler → Güvenlik → Gelişmiş) (önce <i>View → Advanced Features</i> (Görünüm → Gelişmiş Özellikler) seçeneğini açın).</p>
+
+<h2 id="5-create-users">5. Kullanıcı oluşturun</h2>
+<h3>Tek bir personel</h3>
+<div class="cb"><span class="on">DC01 · tek personel kullanıcısı</span><pre>New-ADUser -Name "Alex Morgan" -GivenName "Alex" -Surname "Morgan" -DisplayName "Alex Morgan" `
+  -SamAccountName "alex.morgan" -UserPrincipalName "alex.morgan@contoso.edu" `
+  -EmailAddress "alex.morgan@contoso.edu" -Department "Computer Science" -Title "Assistant Professor" `
+  -Path "OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -AccountPassword (Read-Host -AsSecureString "Initial password") -ChangePasswordAtLogon $true -Enabled $true
+Set-ADUser "alex.morgan" -Add @{proxyAddresses = "SMTP:alex.morgan@contoso.edu"}
+Add-ADGroupMember "GG-Staff"   -Members "alex.morgan"
+Add-ADGroupMember "M365-Staff" -Members "alex.morgan"</pre></div>
+<div class="note"><p>Konsola aksanlı karakterler yazmak sorunsuz çalışır. Komutları bir <code>.ps1</code> dosyasına kaydederseniz dosyayı <b>UTF-8 with BOM</b> (BOM'lu UTF-8) olarak kaydedin, yoksa Windows PowerShell 5.1 <code>é</code> karakterini anlamsız karakterlere dönüştürür.</p></div>
+
+<h3>CSV'den toplu öğrenci</h3>
+<div class="cb"><span class="on">DC01 · örnek bir CSV oluşturun</span><pre>New-Item -ItemType Directory -Path C:\Import -Force | Out-Null
+@"
+StudentNo,FirstName,LastName
+2021001001,María,García
+2021001002,Lukas,Müller
+2021001003,Aisha,Khan
+2022002001,Wei,Chen
+2022002002,Zoë,Dubois
+"@ | Set-Content -Path C:\Import\students.csv -Encoding UTF8</pre></div>
+<div class="cb"><span class="on">DC01 · her satır için bir hesap, rastgele ilk parolalar</span><pre>Add-Type -AssemblyName System.Web
+$ou = "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+$out = foreach ($s in Import-Csv C:\Import\students.csv) {
+    $upn = "$($s.StudentNo)@students.contoso.edu"
+    $pwd = [System.Web.Security.Membership]::GeneratePassword(14, 2)
+    New-ADUser -Name "$($s.FirstName) $($s.LastName) ($($s.StudentNo))" `
+      -GivenName $s.FirstName -Surname $s.LastName -DisplayName "$($s.FirstName) $($s.LastName)" `
+      -SamAccountName $s.StudentNo -UserPrincipalName $upn -EmailAddress $upn -EmployeeID $s.StudentNo `
+      -Path $ou -AccountPassword (ConvertTo-SecureString $pwd -AsPlainText -Force) `
+      -ChangePasswordAtLogon $true -Enabled $true
+    Set-ADUser $s.StudentNo -Add @{proxyAddresses = "SMTP:$upn"}
+    Add-ADGroupMember "GG-Students"   -Members $s.StudentNo
+    Add-ADGroupMember "M365-Students" -Members $s.StudentNo
+    [pscustomobject]@{ StudentNo = $s.StudentNo; UPN = $upn; InitialPassword = $pwd }
+}
+$out | Export-Csv C:\Import\initial-passwords.csv -NoTypeInformation -Encoding UTF8
+$out | Format-Table</pre></div>
+<div class="why">
+<p>Öğrenci numarası CN'ye (<code>María García (2021001001)</code>) eklenir, çünkü iki öğrencinin adı aynı olabilir ve bir CN kendi OU'sunda benzersiz olmalıdır.</p>
+<p><code>Add-ADGroupMember</code> aynı anda yalnızca bir grup alır; iki grup için iki satır olmasının nedeni budur.</p>
+<p>Parola dosyası hassastır. Parolaları dağıtın, ardından dosyayı silin.</p>
+</div>
+
+<h3>Aksanlı adlara sahip toplu personel</h3>
+<p>Personel kullanıcı adları gerçek adlardan türetilir; bu yüzden aksanlı harfleri düz ASCII'ye çevirmeniz ve aynı ada sahip iki kişiyi ele almanız gerekir.</p>
+<div class="cb"><span class="on">DC01 · örnek personel CSV'si (iki Zoë Martin'e dikkat edin)</span><pre>@"
+FirstName,LastName,Department,Title
+José,Álvarez,Business,Professor
+Zoë,Martin,Law,Assistant Professor
+Søren,Nielsen,Computer Science,Research Assistant
+Zoë,Martin,Economics,Lecturer
+"@ | Set-Content -Path C:\Import\staff.csv -Encoding UTF8</pre></div>
+<div class="cb"><span class="on">DC01 · personel hesaplarını oluşturun</span><pre>function ConvertTo-Ascii([string]$s) {
+  # letters that don't split into base letter + accent are mapped by hand first
+  $pairs = @(('ø','o'),('Ø','O'),('ł','l'),('Ł','L'),('ß','ss'),('æ','ae'),('Æ','AE'),('đ','d'),('Đ','D'),('ı','i'))
+  foreach ($p in $pairs) { $s = $s -creplace $p[0], $p[1] }
+  # é -> e + accent mark; then drop the accent marks
+  $d = $s.Normalize([Text.NormalizationForm]::FormD)
+  -join ($d.ToCharArray() | Where-Object { [Globalization.CharUnicodeInfo]::GetUnicodeCategory($_) -ne 'NonSpacingMark' })
+}
+Add-Type -AssemblyName System.Web
+$ou = "OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+$out = foreach ($p in Import-Csv C:\Import\staff.csv) {
+    $base = (ConvertTo-Ascii "$($p.FirstName).$($p.LastName)").ToLowerInvariant() -replace '[^a-z0-9.]', ''
+    if ($base.Length -gt 18) { $base = $base.Substring(0, 18) }
+    $sam = $base; $i = 2
+    while (Get-ADUser -Filter "SamAccountName -eq '$sam'") { $sam = "$base$i"; $i++ }
+    $upn = "$sam@contoso.edu"
+    $cn  = "$($p.FirstName) $($p.LastName)"
+    if (Get-ADUser -Filter "Name -eq '$cn'" -SearchBase $ou) { $cn = "$cn ($sam)" }
+    $pwd = [System.Web.Security.Membership]::GeneratePassword(14, 2)
+    New-ADUser -Name $cn -GivenName $p.FirstName -Surname $p.LastName -DisplayName "$($p.FirstName) $($p.LastName)" `
+      -SamAccountName $sam -UserPrincipalName $upn -EmailAddress $upn `
+      -Department $p.Department -Title $p.Title -Path $ou `
+      -AccountPassword (ConvertTo-SecureString $pwd -AsPlainText -Force) -ChangePasswordAtLogon $true -Enabled $true
+    Set-ADUser $sam -Add @{proxyAddresses = "SMTP:$upn"}
+    Add-ADGroupMember "GG-Staff"   -Members $sam
+    Add-ADGroupMember "M365-Staff" -Members $sam
+    [pscustomobject]@{ Name = "$($p.FirstName) $($p.LastName)"; Sam = $sam; UPN = $upn; InitialPassword = $pwd }
+}
+$out | Export-Csv C:\Import\staff-initial-passwords.csv -NoTypeInformation -Encoding UTF8
+$out | Format-Table</pre></div>
+<div class="out"><span class="on">Beklenen kullanıcı adları</span><pre>Name           Sam             UPN
+----           ---             ---
+José Álvarez   jose.alvarez    jose.alvarez@contoso.edu
+Zoë Martin     zoe.martin      zoe.martin@contoso.edu
+Søren Nielsen  soren.nielsen   soren.nielsen@contoso.edu
+Zoë Martin     zoe.martin2     zoe.martin2@contoso.edu</pre></div>
+<div class="why"><p>Unicode normalleştirme biçimi D, <code>é</code> gibi bir harfi <code>e</code> ve ayrı bir aksan işaretine böler; filtre de bu işaretleri atar. Birkaç harf (<code>ø</code>, <code>ł</code>, <code>ß</code>, noktasız <code>ı</code>) bu şekilde bölünmez, bu yüzden önce elle eşlenir. <code>-creplace</code> büyük/küçük harfe duyarlıdır; bu yüzden <code>ø</code> ve <code>Ø</code> ayrı ayrı eşlenir.</p></div>
+
+<h2 id="6-explore-what-you-built">6. Kurduklarınızı keşfedin</h2>
+<div class="cb"><span class="on">DC01 · herkes ve adlandırma öznitelikleri</span><pre>Get-ADUser -Filter * -SearchBase "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Properties mail, proxyAddresses |
+  Select-Object SamAccountName, UserPrincipalName, mail, @{n='proxy';e={$_.proxyAddresses -join ';'}} | Format-Table -AutoSize</pre></div>
+<div class="cb"><span class="on">DC01 · faydalı sorgular</span><pre>(Get-ADGroupMember GG-Students).Count
+Get-ADUser -Filter "UserPrincipalName -like '*@students.contoso.edu'" | Measure-Object
+Get-ADUser -Filter "Department -eq 'Law'" -Properties Department, Title | Select-Object Name, Title
+Get-ADUser -Filter * -Properties mail | Where-Object { $_.mail -ne $_.UserPrincipalName } | Select-Object SamAccountName, UserPrincipalName, mail</pre></div>
+<p>Son sorgu hiçbir şey döndürmemelidir: <code>mail</code> ile UPN arasındaki bir uyuşmazlık ileride Microsoft 365'te karışıklığa neden olur.</p>
+<p><code>dsa.msc</code> içinde <b>View → Advanced Features</b> (Görünüm → Gelişmiş Özellikler) seçeneğini açın, bir kullanıcıyı açın ve <b>Attribute Editor</b> (Öznitelik Düzenleyicisi) sekmesine bakın. <code>proxyAddresses</code>, <code>userPrincipalName</code> ve <code>employeeID</code> özniteliklerini bulun. Bu sekme, normal sekmelerin gizlediği tüm öznitelikleri gösterir.</p>
+
+<h3>Alıştırma: bir öğrenci mezun oluyor</h3>
+<div class="cb"><span class="on">DC01 · devre dışı bırakın ve Disabled'a taşıyın</span><pre>Disable-ADAccount -Identity 2021001001
+Get-ADUser 2021001001 | Move-ADObject -TargetPath "OU=Disabled,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+Search-ADAccount -AccountDisabled -UsersOnly | Select-Object Name, DistinguishedName</pre></div>
+<p>9. aşamada bu OU eşitlemenin dışında tutulur; bu yüzden birini buraya taşımak Microsoft 365 hesabını kaldırır. Öğrenciyi sonraki testlerde kullanmak istiyorsanız geri taşıyın ve etkinleştirin.</p>
+
+<h2 id="7-checkpoint">7. Denetim noktası</h2>
+<div class="cb"><span class="on">HOST</span><pre>Checkpoint-VM -Name DC01, DC02 -SnapshotName "OUs, groups and users"</pre></div>
+
+<h2 id="troubleshooting">Sorun giderme</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Hata</th><th>Neden ve çözüm</th></tr></thead>
+<tbody>
+<tr><td data-l="Hata">"The password does not meet the length, complexity, or history requirement"</td><td data-l="Çözüm">Kullanıcı <b>parolasız ve devre dışı olarak oluşturulmuş</b> olabilir. Silin (<code>Remove-ADUser</code>) ve daha güçlü bir parolayla yeniden deneyin.</td></tr>
+<tr><td data-l="Hata">"The specified account already exists"</td><td data-l="Çözüm">sAMAccountName veya UPN zaten kullanılıyor. Şununla arayın: <code>Get-ADUser -Filter "UserPrincipalName -eq '…'"</code>.</td></tr>
+<tr><td data-l="Hata">"An attempt was made to add an object… name that is already in use"</td><td data-l="Çözüm">CN o OU'da zaten var. Name değerini benzersiz yapın.</td></tr>
+<tr><td data-l="Hata">"Directory object not found"</td><td data-l="Çözüm">OU yolunda yazım hatası. DN'yi <code>Get-ADOrganizationalUnit</code> çıktısından kopyalayın.</td></tr>
+<tr><td data-l="Hata">Adlar "JosÃ©" olarak görünüyor</td><td data-l="Çözüm">CSV, UTF-8 olarak okunmadı. UTF-8 (BOM'lu) olarak kaydedin veya <code>Import-Csv -Encoding UTF8</code> kullanın.</td></tr>
+<tr><td data-l="Hata">sAMAccountName reddediliyor</td><td data-l="Çözüm">20 karakterden uzun veya şu karakterlerden birini içeriyor: <code>" / \ [ ] : ; | = , + * ? &lt; &gt;</code>.</td></tr>
+</tbody></table></div>
+
+<h2 id="self-check">Kendinizi test edin</h2>
+<details class="q"><summary>Yerleşik Users kapsayıcısına neden GPO bağlayamazsınız?</summary><div>O bir OU değil, bir kapsayıcıdır (CN=Users). GPO'lar yalnızca sitelere, etki alanlarına ve OU'lara bağlanır.</div></details>
+<details class="q"><summary>Hangi öznitelik Microsoft 365 oturum açma adı olur?</summary><div><code>userPrincipalName</code>.</div></details>
+<details class="q"><summary>proxyAddresses içindeki büyük harfli "SMTP:" ne anlama gelir?</summary><div>O adres birincil (yanıt) adrestir. Küçük harfli <code>smtp:</code> girdileri diğer adlardır.</div></details>
+<details class="q"><summary>AGDLP'de klasör iznini hangi grup alır?</summary><div>Etki alanında yerel grup (DL-…). Kullanıcılar global gruplara, global gruplar da DL grubuna girer.</div></details>
+<details class="q"><summary>Bir öğrenci yalnızca GG-Students grubunda. \\DC02\Exams'i açabilir mi?</summary><div>Hayır. Paylaşım izinleri yalnızca Domain Admins ve DL-Share-Exams-RW'ye izin verir; paylaşım ve NTFS izinlerinden en kısıtlayıcı olanı geçerlidir.</div></details>
+<details class="q"><summary>Yardım masasını Domain Admins yapmak yerine neden yetki devri?</summary><div>En az ayrıcalık: tam olarak "Students üzerinde parola sıfırlama" hakkını alırlar; etki alanına zarar verebilecek hiçbir şeyi değil.</div></details>
+
+</article>
+<div class="complete"><p>"Hazır olma ölçütü" kontrolünü geçtiniz mi?</p><button class="btn" id="mark-done" data-n="5" type="button" aria-pressed="false">5. aşamayı tamamlandı olarak işaretle</button></div>
+<p class="reportline">Bu sayfada yanlış, anlaşılmayan veya güncelliğini yitirmiş bir şey mi var? <a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%205%3A%20&amp;page=tr%2Fstage-5.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a></p>
+<nav class="pager" aria-label="Önceki ve sonraki aşama"><a href="stage-4.html"><small>Önceki · Aşama 4</small><b>← Yedeklilik</b></a><a class="next" href="stage-6.html"><small>Sonraki · Aşama 6</small><b>İstemciler ve Grup İlkesi →</b></a></nav>
+</main>
+<aside class="toc" aria-label="Bu sayfada"><h2>Bu sayfada</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University ve bu kurstaki tüm adlar, etki alanları, IP adresleri ve telefon numaraları kurgusaldır. Microsoft ile bağlantılı değildir ve Microsoft tarafından onaylanmamıştır. Komutlar Windows Server 2025, Windows 11 ve Microsoft Entra'yı hedefler.</p>
+<p><a class="report" href="https://github.com/aarifnepz/ad-hybrid-lab-tutorial/issues/new?template=problem.yml&amp;title=%5BTR%5D%20Stage%205%3A%20&amp;page=tr%2Fstage-5.html&amp;language=T%C3%BCrk%C3%A7e">Sorun bildir</a> · Hazırlayan: <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

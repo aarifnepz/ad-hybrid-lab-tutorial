@@ -12,7 +12,7 @@
 
   /* anonymous visit counting with GoatCounter (no cookies, no personal data).
      Set GOATCOUNTER to 'https://<your-code>.goatcounter.com/count'; leave it empty to turn counting off. */
-  var GOATCOUNTER = 'https://aarifnepz.goatcounter.com/count';
+  var GOATCOUNTER = 'https://adhybridlab.goatcounter.com/count';
   if (GOATCOUNTER && /^https?:$/.test(location.protocol)) {
     window.goatcounter = { endpoint: GOATCOUNTER };
     var gc = document.createElement('script');

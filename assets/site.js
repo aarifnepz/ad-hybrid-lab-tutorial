@@ -10,6 +10,29 @@
   }
   function saveDone(list) { store.set(KEY, JSON.stringify(list)); }
 
+  /* anonymous visit counting with GoatCounter (no cookies, no personal data).
+     Set GOATCOUNTER to 'https://<your-code>.goatcounter.com/count'; leave it empty to turn counting off. */
+  var GOATCOUNTER = 'https://aarifnepz.goatcounter.com/count';
+  if (GOATCOUNTER && /^https?:$/.test(location.protocol)) {
+    window.goatcounter = { endpoint: GOATCOUNTER };
+    var gc = document.createElement('script');
+    gc.async = true;
+    gc.src = 'https://gc.zgo.at/count.js';
+    document.head.appendChild(gc);
+  }
+  /* send a named event, e.g. track('complete/stage-3', 'Stage 3 marked complete') */
+  function track(path, title) {
+    if (!GOATCOUNTER) return;
+    var send = function () {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: path, title: title, event: true });
+        return true;
+      }
+      return false;
+    };
+    if (!send()) setTimeout(send, 1500);
+  }
+
   /* interface strings for each site language */
   var STR = {
     en: { copy: 'Copy', copied: 'Copied', manual: 'Select & copy', copyLabel: 'Copy commands',
@@ -142,6 +165,11 @@
       var i = list.indexOf(s);
       if (i === -1) list.push(s); else list.splice(i, 1);
       saveDone(list);
+      if (i === -1) {
+        track('complete/stage-' + s, 'Stage ' + s + ' marked complete');
+        var all = list.filter(function (n) { return n >= 1 && n <= 10; }).length === 10;
+        if (all) track('complete/all-stages', 'All 10 stages marked complete');
+      }
       paint();
     });
   }

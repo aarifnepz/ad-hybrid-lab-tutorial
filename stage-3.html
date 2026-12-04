@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stage 3 First Domain Controller</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tut.css">
+</head>
+<body>
+<nav class="band crumb"><div class="wrap"><a href="stage-2.html">← Stage 2</a><a href="index.html#path">Learning path</a><a href="stage-4.html">Stage 4 →</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+<span class="stagenum">Stage 3 of 10</span>
+<h1>Your first domain controller</h1>
+<p class="lede">DC01 becomes the first domain controller of a brand-new forest, <code>ad.contoso.edu</code>. Then you check it's healthy, set up DNS properly and make it the time source for the whole domain.</p>
+<div class="facts">
+<div><b>Time</b>2–3 days</div>
+<div><b>Guide parts</b>Chapter 1 · Parts 4–7</div>
+<div><b>Starts from</b>DC01 prepared in stage 2, with a checkpoint</div>
+</div>
+<div class="ready"><b>Ready when</b> <code>dcdiag /q</code> prints nothing, the <code>_ldap._tcp.dc._msdcs.ad.contoso.edu</code> SRV lookup returns DC01, reverse lookup of 10.10.10.10 returns its name, and <code>w32tm /query /status</code> shows an internet time source.</div>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<h2>1. What "promotion" actually does</h2>
+<p>Promoting a server to a DC is a big change. When you run the command in step 3, Windows:</p>
+<ul>
+<li>Creates the AD database <code>C:\Windows\NTDS\ntds.dit</code> and its transaction logs.</li>
+<li>Creates <b>SYSVOL</b> (<code>C:\Windows\SYSVOL</code>), shared as <code>\\ad.contoso.edu\SYSVOL</code>. Group Policy files and logon scripts live here and replicate between DCs.</li>
+<li>Creates the built-in groups: <b>Domain Admins</b>, <b>Enterprise Admins</b>, <b>Schema Admins</b>, <b>Domain Users</b>, <b>Domain Computers</b> and more.</li>
+<li>Turns the local <b>Administrator</b> into the <b>domain</b> Administrator, with the same password. A DC has no usable local accounts after this.</li>
+<li>Installs DNS and creates the zones <code>ad.contoso.edu</code> and <code>_msdcs.ad.contoso.edu</code>, stored <b>inside AD</b> (AD-integrated) so they replicate to other DCs automatically.</li>
+<li>Registers the SRV records you met in stage 1, so clients can find this DC.</li>
+<li>Gives DC01 all five FSMO roles and makes it a Global Catalog.</li>
+</ul>
+
+<h2>2. Install the AD DS role</h2>
+<p>This only copies the binaries. Nothing is configured yet.</p>
+<div class="cb"><span class="on">DC01 (admin PowerShell) · install role and tools</span><pre>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools</pre></div>
+<div class="out"><span class="on">Expected</span><pre>Success Restart Needed Exit Code      Feature Result
+------- -------------- ---------      --------------
+True    No             Success        {Active Directory Domain Services, Group P...</pre></div>
+
+<h2>3. Create the forest</h2>
+<h3>First, a dry run</h3>
+<p><code>Test-ADDSForestInstallation</code> takes the same parameters and checks everything without changing anything. Professionals always run it first.</p>
+<div class="cb"><span class="on">DC01 · test promotion</span><pre>$dsrm = Read-Host -AsSecureString "DSRM password"
+Test-ADDSForestInstallation `
+  -DomainName "ad.contoso.edu" `
+  -DomainNetbiosName "CONTOSO" `
+  -ForestMode "WinThreshold" -DomainMode "WinThreshold" `
+  -InstallDns `
+  -SafeModeAdministratorPassword $dsrm</pre></div>
+<p>Look for <code>Status : Success</code>. Warnings are normal (see below). Any <b>Error</b> must be fixed first.</p>
+
+<h3>Now for real</h3>
+<div class="cb"><span class="on">DC01 · create forest ad.contoso.edu (reuses $dsrm from above)</span><pre>Install-ADDSForest `
+  -DomainName "ad.contoso.edu" `
+  -DomainNetbiosName "CONTOSO" `
+  -ForestMode "WinThreshold" -DomainMode "WinThreshold" `
+  -InstallDns `
+  -SafeModeAdministratorPassword $dsrm `
+  -Force</pre></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Parameter</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td data-l="Parameter"><code>-DomainName</code></td><td data-l="Meaning">The DNS name of the new domain (and forest root)</td></tr>
+<tr><td data-l="Parameter"><code>-DomainNetbiosName</code></td><td data-l="Meaning">The short pre-Windows 2000 name, as in <code>CONTOSO\alex</code></td></tr>
+<tr><td data-l="Parameter"><code>-ForestMode / -DomainMode</code></td><td data-l="Meaning">Functional level. <code>WinThreshold</code> = Windows Server 2016, the highest level most features need. Server 2025 has its own level (<code>Win2025</code>), but then every DC must be 2025.</td></tr>
+<tr><td data-l="Parameter"><code>-InstallDns</code></td><td data-l="Meaning">Install DNS on this DC and create the zones</td></tr>
+<tr><td data-l="Parameter"><code>-SafeModeAdministratorPassword</code></td><td data-l="Meaning">The <b>DSRM</b> password: a break-glass local password for booting the DC into repair mode when AD itself is broken</td></tr>
+<tr><td data-l="Parameter"><code>-Force</code></td><td data-l="Meaning">Don't ask "are you sure?"</td></tr>
+</tbody></table></div>
+<p>Expect two yellow warnings. Both are normal for a lab:</p>
+<ul>
+<li>About <b>"Allow cryptography algorithms compatible with Windows NT 4.0"</b>: a secure default, nothing to do.</li>
+<li><b>"A delegation for this DNS server cannot be created…"</b>: the internet's <code>contoso.edu</code> servers don't point to your lab DNS. That's expected and correct.</li>
+</ul>
+<p>The server reboots on its own. The first boot takes longer ("Applying computer settings").</p>
+<div class="note"><p>Store the DSRM password in a password manager. You'll use it in stage 8 if you practise a restore.</p></div>
+
+<h3>Sign in for the first time</h3>
+<p>At the sign-in screen, choose <i>Other user</i> and type <code>CONTOSO\Administrator</code> with the same password the local Administrator had.</p>
+
+<h2>4. Check that the DC is healthy</h2>
+<p>Wait about 5 minutes after the first sign-in so all services settle. Then:</p>
+<div class="cb"><span class="on">DC01 · domain and forest facts</span><pre>Get-ADDomain | Select-Object DNSRoot, NetBIOSName, PDCEmulator, DomainMode
+Get-ADForest | Select-Object Name, ForestMode, SchemaMaster, GlobalCatalogs
+netdom query fsmo</pre></div>
+<div class="out"><span class="on">Expected</span><pre>DNSRoot           NetBIOSName PDCEmulator              DomainMode
+-------           ----------- -----------              ----------
+ad.contoso.edu CONTOSO     DC01.ad.contoso.edu   Windows2016Domain
+
+Schema master               DC01.ad.contoso.edu
+Domain naming master        DC01.ad.contoso.edu
+PDC                         DC01.ad.contoso.edu
+RID pool manager            DC01.ad.contoso.edu
+Infrastructure master       DC01.ad.contoso.edu</pre></div>
+
+<div class="cb"><span class="on">DC01 · dcdiag (quiet mode prints only problems)</span><pre>dcdiag /q</pre></div>
+<p><b>No output at all is the goal.</b> To see everything it tests, run <code>dcdiag</code> without <code>/q</code>: each test (Connectivity, Advertising, FsmoCheck, KccEvent, NetLogons, Services, SysVolCheck…) should say <i>passed test</i>.</p>
+<div class="note"><p>In the first 10–15 minutes after promotion, <code>dcdiag</code> often complains about <b>DFSREvent</b>, <b>SystemLog</b> or <b>SysVolCheck</b> while SYSVOL finishes its first setup. Wait and run it again before troubleshooting.</p></div>
+
+<div class="cb"><span class="on">DC01 · the SRV records clients use to find you</span><pre>Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.contoso.edu
+Resolve-DnsName -Type SRV _kerberos._tcp.ad.contoso.edu
+Get-DnsServerResourceRecord -ZoneName "_msdcs.ad.contoso.edu" -RRType Srv | Select-Object -First 10 HostName, @{n='Target';e={$_.RecordData.DomainName}}</pre></div>
+<div class="cb"><span class="on">DC01 · the services that make a DC</span><pre>Get-Service NTDS, DNS, Netlogon, KDC, DFSR, W32Time | Format-Table Name, Status, StartType</pre></div>
+<p>All should be <code>Running</code>. <b>NTDS</b> is the directory, <b>KDC</b> is Kerberos, <b>Netlogon</b> registers SRV records and handles logons, <b>DFSR</b> replicates SYSVOL.</p>
+
+<h3>Take a tour of the consoles</h3>
+<ul>
+<li><code>dsa.msc</code> (Active Directory Users and Computers): open the domain. You'll see containers <b>Builtin</b>, <b>Computers</b>, <b>Domain Controllers</b>, <b>Users</b> and others. In <b>Users</b>, find <b>Administrator</b>, <b>Guest</b> (disabled) and <b>krbtgt</b> (disabled; it holds the key that signs every Kerberos ticket, never delete it).</li>
+<li><code>dnsmgmt.msc</code> (DNS Manager): open <i>Forward Lookup Zones → _msdcs.ad.contoso.edu → dc → _tcp</i> and find the <code>_ldap</code> record you just queried.</li>
+<li><code>gpmc.msc</code> (Group Policy Management): two GPOs exist already, <b>Default Domain Policy</b> and <b>Default Domain Controllers Policy</b>.</li>
+<li><code>dssite.msc</code> (Sites and Services): one site called <i>Default-First-Site-Name</i> with DC01 in it. You rename it in stage 4.</li>
+</ul>
+
+<h2>5. Configure DNS properly</h2>
+<h3>Forwarders</h3>
+<p>Your DC answers for <code>ad.contoso.edu</code> itself. For everything else (microsoft.com, windowsupdate…) it should ask a reliable upstream resolver. Those are <b>forwarders</b>. Without them, it uses the slower <b>root hints</b>.</p>
+<div class="cb"><span class="on">DC01 · forwarders</span><pre>Set-DnsServerForwarder -IPAddress 1.1.1.1, 8.8.8.8
+Get-DnsServerForwarder
+Resolve-DnsName www.microsoft.com</pre></div>
+<p>At the university you'd use the campus or ISP resolvers instead of public ones.</p>
+
+<h3>Reverse lookup zone</h3>
+<p>Turns an IP back into a name (PTR records). Many tools and logs depend on it, and <code>nslookup</code> complains without it.</p>
+<div class="cb"><span class="on">DC01 · reverse zone for 10.10.10.0/24, then register DC01's PTR</span><pre>Add-DnsServerPrimaryZone -NetworkId "10.10.10.0/24" -ReplicationScope Forest
+ipconfig /registerdns
+Start-Sleep -Seconds 20
+Resolve-DnsName 10.10.10.10</pre></div>
+<div class="out"><span class="on">Expected</span><pre>Name                       Type   TTL   Section    NameHost
+----                       ----   ---   -------    --------
+10.10.10.10.in-addr.arpa   PTR    1200  Answer     DC01.ad.contoso.edu</pre></div>
+
+<h3>Aging and scavenging</h3>
+<p>PCs register their own A records. When a PC is renamed or retired, its old record stays forever unless <b>scavenging</b> removes it. Records get a timestamp; anything not refreshed for 14 days (7-day no-refresh + 7-day refresh, by default) becomes stale and is deleted.</p>
+<div class="cb"><span class="on">DC01 · enable aging and scavenging</span><pre>Set-DnsServerScavenging -ScavengingState $true -ScavengingInterval 7.00:00:00 -ApplyOnAllZones
+Set-DnsServerZoneAging -Name "ad.contoso.edu" -Aging $true
+Set-DnsServerZoneAging -Name "10.10.10.in-addr.arpa" -Aging $true
+Get-DnsServerScavenging</pre></div>
+<div class="note warn"><p>Static records you create by hand have no timestamp and are never scavenged. But in production, turn scavenging on carefully: if intervals are shorter than DHCP lease times, live records can vanish.</p></div>
+
+<h3>DC01's own DNS settings</h3>
+<div class="cb"><span class="on">DC01 · check</span><pre>Get-DnsClientServerAddress -InterfaceAlias "Ethernet" -AddressFamily IPv4</pre></div>
+<p>Promotion set this to <code>127.0.0.1</code> (itself). That's correct for a single DC. In stage 4, with two DCs, each will point to its partner first.</p>
+
+<h2>6. Time sync</h2>
+<p>Kerberos tickets carry timestamps. If a PC's clock is more than <b>5 minutes</b> away from the DC's, logon fails. AD solves this with a hierarchy:</p>
+<div class="tree">Internet NTP (pool.ntp.org)
+   └── PDC Emulator (DC01)          ← the only one you configure
+         ├── other DCs (DC02)
+         └── member servers and PCs  ← follow automatically</div>
+<div class="cb"><span class="on">DC01 (PDC Emulator) · external time source</span><pre>w32tm /config /manualpeerlist:"0.pool.ntp.org 1.pool.ntp.org" /syncfromflags:manual /reliable:yes /update
+Restart-Service w32time
+w32tm /resync
+w32tm /query /status
+w32tm /query /source</pre></div>
+<div class="out"><span class="on">Expected (values vary)</span><pre>Leap Indicator: 0(no warning)
+Stratum: 3 (secondary reference - syncd by (S)NTP)
+Source: 0.pool.ntp.org
+...
+0.pool.ntp.org</pre></div>
+<p>If <code>Source</code> says <code>Local CMOS Clock</code> or <code>VM IC Time Synchronization Provider</code>, the configuration didn't apply; check the command and that UDP 123 isn't blocked. You can see the offset live with:</p>
+<div class="cb"><span class="on">DC01 · compare with the internet clock</span><pre>w32tm /stripchart /computer:0.pool.ntp.org /samples:3 /dataonly</pre></div>
+<div class="why"><p>If the PDC Emulator role ever moves to another DC, that DC must get this configuration too, and the old one must be set back to <code>/syncfromflags:domhier</code>.</p></div>
+
+<h2>7. Checkpoint</h2>
+<div class="cb"><span class="on">HOST · save this healthy state</span><pre>Checkpoint-VM -Name DC01 -SnapshotName "Forest created, DNS and time configured"</pre></div>
+
+<h2>Troubleshooting</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td data-l="Problem">Promotion fails: local Administrator password doesn't meet requirements</td><td data-l="Fix">Set a strong one: <code>net user Administrator *</code>, then try again.</td></tr>
+<tr><td data-l="Problem">Promotion fails: name already in use / NetBIOS conflict</td><td data-l="Fix">You're on a network with another domain. The lab must use the isolated LabNAT switch.</td></tr>
+<tr><td data-l="Problem">Can't sign in after reboot</td><td data-l="Fix">Use <code>CONTOSO\Administrator</code>, not just <code>Administrator</code>. The password is the old local one.</td></tr>
+<tr><td data-l="Problem">SRV lookup fails</td><td data-l="Fix">Check DC01's DNS client points to 127.0.0.1. Run <code>Restart-Service Netlogon</code> to re-register records, then <code>dcdiag /test:dns</code>.</td></tr>
+<tr><td data-l="Problem">Internet names don't resolve</td><td data-l="Fix"><code>Get-DnsServerForwarder</code>; check the VM has internet (<code>Test-NetConnection 1.1.1.1 -Port 53</code>).</td></tr>
+<tr><td data-l="Problem">Time stays on Local CMOS Clock</td><td data-l="Fix">Re-run the <code>w32tm /config</code> line exactly, restart w32time, <code>w32tm /resync /rediscover</code>.</td></tr>
+</tbody></table></div>
+
+<h2>Self-check</h2>
+<details class="q"><summary>What happens to DC01's local Administrator during promotion?</summary><div>It becomes the domain Administrator (CONTOSO\Administrator) with the same password. DCs have no usable local SAM accounts.</div></details>
+<details class="q"><summary>What is the DSRM password for?</summary><div>Booting the DC into Directory Services Restore Mode, where AD is offline, to repair or restore it.</div></details>
+<details class="q"><summary>Why are the DNS zones "AD-integrated"?</summary><div>They're stored in the AD database and replicate with it, so every DC running DNS has the same records without separate zone transfers.</div></details>
+<details class="q"><summary>Which DC should sync with the internet for time, and why only that one?</summary><div>The PDC Emulator. Everyone else follows the domain hierarchy, so there is exactly one source of truth.</div></details>
+<details class="q"><summary>What does "no output" from <code>dcdiag /q</code> mean?</summary><div>All tests passed. Quiet mode only prints failures.</div></details>
+<details class="q"><summary>What is krbtgt?</summary><div>The account whose key signs all Kerberos tickets in the domain. It's disabled for logon by design and must never be deleted.</div></details>
+
+</div></main>
+
+<nav class="band"><div class="wrap pager"><a href="stage-2.html"><small>Previous · Stage 2</small><b>← Build the lab</b></a><a class="next" href="stage-4.html"><small>Next · Stage 4</small><b>Redundancy →</b></a></div></nav>
+<script src="tut.js"></script>
+</body>
+</html>

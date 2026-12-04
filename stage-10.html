@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stage 10 What Comes Next</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tut.css">
+</head>
+<body>
+<nav class="band crumb"><div class="wrap"><a href="stage-9.html">← Stage 9</a><a href="index.html#path">Learning path</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+<span class="stagenum">Stage 10 of 10</span>
+<h1>What comes next</h1>
+<p class="lede">With identities in the cloud, the work moves to protecting how people sign in and which devices they use: MFA, Conditional Access, hybrid-joined devices and Intune.</p>
+<div class="facts">
+<div><b>Time</b>2–4 weeks, at your own pace</div>
+<div><b>Starts from</b>The working hybrid lab from stage 9</div>
+<div><b>Licences</b>Entra ID P1 and Intune (both in the Business Premium trial)</div>
+</div>
+<div class="ready"><b>Ready when</b> Alex signs in with Authenticator, a Conditional Access policy requires MFA, a phone number written through Microsoft Graph shows in Alex's methods, LAB-PC01 shows <b>AzureAdJoined: YES</b>, and it appears in Intune.</div>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<h2>1. MFA: the methods</h2>
+<p>A password alone is not enough: phishing and password reuse defeat it every day. Multifactor authentication adds "something you have" or "something you are".</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Method</th><th>Strength</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td data-l="Method">Passkeys / FIDO2 security keys</td><td data-l="Strength">Strongest, phishing-resistant</td><td data-l="Notes">Can live in Microsoft Authenticator or on a hardware key</td></tr>
+<tr><td data-l="Method">Windows Hello for Business</td><td data-l="Strength">Phishing-resistant</td><td data-l="Notes">PIN or face/fingerprint tied to the device's TPM</td></tr>
+<tr><td data-l="Method">Microsoft Authenticator (push with number matching)</td><td data-l="Strength">Strong</td><td data-l="Notes">The usual default for staff and students</td></tr>
+<tr><td data-l="Method">SMS / voice call</td><td data-l="Strength">Weakest</td><td data-l="Notes">SIM swapping and interception; still useful as a fallback and for reset</td></tr>
+<tr><td data-l="Method">Temporary Access Pass</td><td data-l="Strength">Time-limited</td><td data-l="Notes">A one-time code from helpdesk to set up other methods</td></tr>
+</tbody></table></div>
+<p>Two ways to require MFA:</p>
+<ul>
+<li><b>Security defaults:</b> free, on by default, all-or-nothing. That's what asked Alex to set up Authenticator in stage 9.</li>
+<li><b>Conditional Access:</b> needs Entra ID P1. Rules like "MFA for everyone, except…", "block old protocols", "only from managed devices". You'll switch to this in section 3.</li>
+</ul>
+<p>Which methods are allowed is set in <b>Entra admin center → Protection → Authentication methods → Policies</b>. Open it and look at what's enabled.</p>
+<div class="check"><p>As Alex, open <code>aka.ms/mysecurityinfo</code>: you see the Authenticator method from stage 9. As admin, open Alex in the Entra admin center → <b>Authentication methods</b>: the same list from the other side.</p></div>
+
+<h2>2. Pre-registering phone numbers with Microsoft Graph</h2>
+<p>Picture 30,000 students signing in for the first time. Each must register an MFA or password-reset method before they can do anything, and helpdesk drowns. But the student information system (SIS) already holds every student's mobile number.</p>
+<p>So you <b>pre-register</b> the number as an authentication method through Microsoft Graph. When the student signs in, SMS verification is already set up, and self-service password reset works from day one. AD's <code>mobile</code> attribute does <b>not</b> do this: Entra Connect never turns it into an authentication method.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Graph call</th><th>When</th></tr></thead>
+<tbody>
+<tr><td data-l="Call"><code>GET /users/{id}/authentication/phoneMethods</code></td><td data-l="When">Read what the user has now</td></tr>
+<tr><td data-l="Call"><code>POST /users/{id}/authentication/phoneMethods</code></td><td data-l="When">No mobile method yet: create one</td></tr>
+<tr><td data-l="Call"><code>PATCH …/phoneMethods/3179e48a-750b-4051-897c-87b9720928f7</code></td><td data-l="When">A mobile number exists but differs: update it. That fixed ID always means the <b>mobile</b> phone method.</td></tr>
+</tbody></table></div>
+<p>A sync tool runs that GET → POST or PATCH logic for every student, with numbers taken from the SIS. Try it by hand in the lab:</p>
+<div class="cb"><span class="on">YOUR PC · Graph PowerShell against your lab tenant (sample number, no SMS will arrive)</span><pre>Install-Module Microsoft.Graph.Identity.SignIns -Scope CurrentUser
+Connect-MgGraph -Scopes "UserAuthenticationMethod.ReadWrite.All"
+$u = "alex.morgan@yourlab.com"
+Get-MgUserAuthenticationPhoneMethod -UserId $u
+New-MgUserAuthenticationPhoneMethod -UserId $u -BodyParameter @{ phoneNumber = "+1 5555550100"; phoneType = "mobile" }
+Get-MgUserAuthenticationPhoneMethod -UserId $u | Select-Object Id, PhoneNumber, PhoneType</pre></div>
+<div class="cb"><span class="on">YOUR PC · update the number (the PATCH case)</span><pre>Update-MgUserAuthenticationPhoneMethod -UserId $u -PhoneAuthenticationMethodId "3179e48a-750b-4051-897c-87b9720928f7" `
+  -BodyParameter @{ phoneNumber = "+1 5555550101"; phoneType = "mobile" }</pre></div>
+<div class="why">
+<p>The number format is <code>+&lt;country code&gt; &lt;number&gt;</code>. Interactive sign-in needs the <b>Authentication Administrator</b> role (or higher) on top of the permission. A background sync service instead uses an <b>app registration</b> with the <i>application</i> permission <code>UserAuthenticationMethod.ReadWrite.All</code>, granted by an admin.</p>
+<p>For students to actually use SMS, the SMS method must be enabled in the Authentication methods policy.</p>
+</div>
+
+<h2>3. Conditional Access</h2>
+<p>Conditional Access is an if-then engine evaluated at every sign-in: <b>if</b> these users, these apps, these conditions (location, device, risk, client type) <b>then</b> block, or grant with requirements (MFA, compliant device…).</p>
+<h3>Step 1: switch off Security defaults</h3>
+<p>They can't coexist with Conditional Access. Entra admin center → <b>Overview → Properties → Manage security defaults → Disabled</b> (choose "My organization is planning to use Conditional Access"). Create the policies below <b>right away</b> so you're not left without MFA.</p>
+<h3>Step 2: three baseline policies</h3>
+<p><b>Protection → Conditional Access → Create new policy</b>. Create each in <b>Report-only</b> first.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Policy</th><th>Users</th><th>Target resources</th><th>Conditions</th><th>Grant</th></tr></thead>
+<tbody>
+<tr><td data-l="Policy"><b>CA001 Require MFA for all users</b></td><td data-l="Users">All users; <b>exclude</b> the break-glass admin</td><td data-l="Resources">All resources</td><td data-l="Conditions">None</td><td data-l="Grant">Require multifactor authentication</td></tr>
+<tr><td data-l="Policy"><b>CA002 Block legacy authentication</b></td><td data-l="Users">All users; exclude break-glass</td><td data-l="Resources">All resources</td><td data-l="Conditions">Client apps: Exchange ActiveSync clients, Other clients</td><td data-l="Grant">Block access</td></tr>
+<tr><td data-l="Policy"><b>CA003 Require MFA for admins</b></td><td data-l="Users">Directory roles: Global Administrator, Authentication Administrator, and other admin roles; exclude break-glass</td><td data-l="Resources">All resources</td><td data-l="Conditions">None</td><td data-l="Grant">Require MFA</td></tr>
+</tbody></table></div>
+<div class="why">
+<p><b>Legacy authentication</b> (old POP, IMAP, SMTP basic auth clients) can't do MFA at all, so attackers use it to spray passwords. Blocking it is one of the highest-value policies there is.</p>
+<p><b>The break-glass account</b> is excluded so a broken policy can never lock everyone out. Protect it with a very long password stored offline, and in production alert on every use of it.</p>
+</div>
+<h3>Step 3: test before enforcing</h3>
+<ul>
+<li><b>What If</b> (on the Conditional Access page): pick Alex, an app and conditions; see which policies would apply.</li>
+<li>Sign in as Alex, then open <b>Monitoring → Sign-in logs</b> → his sign-in → <b>Report-only</b> tab: what each policy <i>would</i> have done.</li>
+<li>When the results look right, switch each policy from Report-only to <b>On</b>.</li>
+</ul>
+<p>Optional next steps: <b>Named locations</b> for campus IP ranges, and a policy that requires a compliant or hybrid-joined device for staff (after sections 4 and 5).</p>
+
+<h2>4. Hybrid-joined devices</h2>
+<p>Right now LAB-PC01 exists only in AD. <b>Microsoft Entra hybrid join</b> gives it an identity in Entra too. That unlocks a <b>Primary Refresh Token</b> (silent SSO to Microsoft 365 for whoever signs in), device-based Conditional Access, and Intune enrollment.</p>
+<h3>Step 1: sync the computers</h3>
+<p>On SYNC01, run <b>Microsoft Entra Connect</b> → <i>Customize synchronization options</i> → Next to <b>Domain and OU filtering</b> → also tick <b>Computers</b> (Lab-PCs and Staff-PCs) → finish.</p>
+<h3>Step 2: configure device options</h3>
+<p>Run the wizard again → <b>Configure device options</b> → <b>Configure Hybrid Microsoft Entra ID join</b> → tick <b>Windows 10 or later domain-joined devices</b> → for forest <code>ad.contoso.edu</code> choose <b>Microsoft Entra ID</b> as the authentication service and enter Enterprise Admin credentials → Configure.</p>
+<div class="why"><p>This writes a <b>Service Connection Point</b> into AD's configuration partition telling domain PCs which tenant to join. A scheduled task on each PC (<i>Automatic-Device-Join</i>) then registers it once its computer object has synced.</p></div>
+<h3>Step 3: check on the PC</h3>
+<div class="cb"><span class="on">SYNC01 · push the computer objects now</span><pre>Start-ADSyncSyncCycle -PolicyType Delta</pre></div>
+<p>Restart LAB-PC01, sign in as Alex (repeat once more if needed; it can take up to 30 minutes), then:</p>
+<div class="cb"><span class="on">LAB-PC01 (as Alex) · device state</span><pre>dsregcmd /status</pre></div>
+<div class="out"><span class="on">What you're looking for</span><pre>+----------------------------------------------------------------------+
+| Device State                                                         |
++----------------------------------------------------------------------+
+             AzureAdJoined : YES
+          EnterpriseJoined : NO
+              DomainJoined : YES
+                DomainName : CONTOSO
+...
+             AzureAdPrt : YES</pre></div>
+<p>In the Entra admin center → <b>Devices → All devices</b>, LAB-PC01 shows join type <b>Microsoft Entra hybrid joined</b>.</p>
+
+<h2>5. Intune</h2>
+<p>Intune manages devices from the cloud: settings, apps, compliance, updates. On hybrid-joined PCs it works next to Group Policy.</p>
+<h3>Step 1: allow automatic enrollment</h3>
+<p>Intune admin center (intune.microsoft.com) → <b>Devices → Enrollment → Windows → Automatic Enrollment</b>: MDM user scope = <b>Some</b> → group <b>M365-Staff</b> (or All in the lab).</p>
+<h3>Step 2: tell domain PCs to enroll, by GPO</h3>
+<div class="cb"><span class="on">DC01 · GPO linked to Computers</span><pre>New-GPO -Name "Intune Auto-Enrollment" | New-GPLink -Target "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p>Edit it: <i>Computer Configuration → Policies → Administrative Templates → Windows Components → MDM → Enable automatic MDM enrollment using default Microsoft Entra credentials</i> → Enabled, credential type <b>User Credential</b>.</p>
+<div class="cb"><span class="on">LAB-PC01 (admin) · apply, then sign out and in as Alex</span><pre>gpupdate /force</pre></div>
+<p>Within 15–60 minutes, LAB-PC01 appears in <b>Intune → Devices → Windows</b>. On the PC, <i>Settings → Accounts → Access work or school</i> shows the connection; the event log <i>Applications and Services → Microsoft → Windows → DeviceManagement-Enterprise-Diagnostics-Provider → Admin</i> shows progress.</p>
+<h3>Step 3: deploy an app with no admin password</h3>
+<p>This closes the loop from stage 7, where users needed <code>.\administrator</code> to install software.</p>
+<ol>
+<li>Intune → <b>Apps → Windows → Add → Microsoft 365 Apps (Windows 10 and later)</b>.</li>
+<li>Choose the apps (Word, Excel, Outlook, Teams…), assign <b>Required</b> to <b>M365-Staff</b>.</li>
+<li>The apps install on LAB-PC01 as SYSTEM. Alex never sees a UAC prompt.</li>
+</ol>
+<h3>More to try</h3>
+<ul>
+<li><b>Compliance policy:</b> require firewall, Defender and BitLocker; then a Conditional Access policy requiring a compliant device for staff.</li>
+<li><b>Windows LAPS via Intune:</b> <i>Endpoint security → Account protection</i>, the cloud way to manage what you did with GPO in stage 7.</li>
+<li><b>Company Portal:</b> make apps <i>Available</i> instead of Required so users self-serve.</li>
+</ul>
+<div class="note"><p>Don't manage the same setting from both Group Policy and Intune on the same PC. Decide per setting which one owns it, or you'll chase conflicts.</p></div>
+
+<h2>6. Where to go after this</h2>
+<h3>Projects that build real skill</h3>
+<ul>
+<li><b>Rebuild a DC on Server Core</b>, managed only with PowerShell and remote tools.</li>
+<li><b>Automate account provisioning</b> from a CSV export the way a student information system export would work, including leavers.</li>
+<li><b>AD Certificate Services (PKI)</b>, then <b>NPS/RADIUS</b> for 802.1X Wi-Fi. Universities running <b>eduroam</b> depend on exactly this.</li>
+<li><b>DFS Namespaces</b> and a proper file server instead of shares on DCs.</li>
+<li><b>Microsoft Defender for Identity</b> to detect attacks against AD (with a trial).</li>
+<li><b>Entra Cloud Sync</b> next to Connect Sync, to compare the two.</li>
+</ul>
+<h3>Certifications that match this path</h3>
+<p>All have free learning paths on Microsoft Learn. Exam names change, so check the current list there.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Exam</th><th>Covers</th></tr></thead>
+<tbody>
+<tr><td data-l="Exam">SC-900</td><td data-l="Covers">Security, compliance and identity fundamentals: a gentle start</td></tr>
+<tr><td data-l="Exam">AZ-800 / AZ-801</td><td data-l="Covers">Windows Server Hybrid Administrator: stages 2–8 and hybrid</td></tr>
+<tr><td data-l="Exam">SC-300</td><td data-l="Covers">Identity and Access Administrator: stages 9–10, Conditional Access</td></tr>
+<tr><td data-l="Exam">MD-102</td><td data-l="Covers">Endpoint Administrator: Intune and device management</td></tr>
+<tr><td data-l="Exam">MS-102</td><td data-l="Covers">Microsoft 365 Administrator: the tenant as a whole</td></tr>
+</tbody></table></div>
+
+<h2>Self-check</h2>
+<details class="q"><summary>Why doesn't syncing the AD mobile attribute give users an MFA method?</summary><div>Entra Connect syncs it as a profile attribute only. Authentication methods are a separate object set through Graph (phoneMethods) or by the user.</div></details>
+<details class="q"><summary>What's special about ID 3179e48a-750b-4051-897c-87b9720928f7?</summary><div>It's the fixed ID of the mobile phone authentication method, used to PATCH (update) it.</div></details>
+<details class="q"><summary>Why exclude the break-glass account from Conditional Access?</summary><div>So a misconfigured policy or MFA outage can't lock out every administrator.</div></details>
+<details class="q"><summary>Why block legacy authentication?</summary><div>Those protocols can't do MFA, so they're the favourite path for password spraying.</div></details>
+<details class="q"><summary>What does dsregcmd /status need to show for a working hybrid join?</summary><div><code>AzureAdJoined : YES</code>, <code>DomainJoined : YES</code> and, for SSO, <code>AzureAdPrt : YES</code>.</div></details>
+<details class="q"><summary>How does Intune solve the stage 7 problem of users needing admin to install software?</summary><div>Apps are deployed by Intune and installed as SYSTEM, so no one has to elevate.</div></details>
+
+</div></main>
+
+<nav class="band"><div class="wrap pager"><a href="stage-9.html"><small>Previous · Stage 9</small><b>← Microsoft 365 hybrid</b></a><a class="next" href="index.html#path"><small>Done</small><b>Back to the learning path →</b></a></div></nav>
+<script src="tut.js"></script>
+</body>
+</html>

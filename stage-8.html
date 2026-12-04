@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stage 8 Secure and Operate</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tut.css">
+</head>
+<body>
+<nav class="band crumb"><div class="wrap"><a href="stage-7.html">← Stage 7</a><a href="index.html#path">Learning path</a><a href="stage-9.html">Stage 9 →</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+<span class="stagenum">Stage 8 of 10</span>
+<h1>Secure, back up, operate</h1>
+<p class="lede">A working domain isn't finished until it's protected, recoverable and watched. You separate admin accounts, keep Domain Admins off workstations, turn on the Recycle Bin and auditing, harden the DCs, take real backups and build a weekly health check.</p>
+<div class="facts">
+<div><b>Time</b>2–3 days</div>
+<div><b>Guide parts</b>Chapter 1 · Parts 18–20</div>
+<div><b>Machines</b>DC01, DC02, LAB-PC01</div>
+</div>
+<div class="ready"><b>Ready when</b> you can delete a user and get it back with all its groups using <code>Restore-ADObject</code>, a scheduled system state backup exists on DC01, Domain Admins can't sign in to LAB-PC01, and you can find who was added to Domain Admins in the Security log.</div>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<h2>1. How domains really get compromised</h2>
+<p>When you sign in to a machine (at the keyboard or by Remote Desktop), Windows keeps material in memory that proves who you are, so you aren't asked again. Anyone who gets admin on that machine can take it. So the question is always: <b>which machines have I typed powerful credentials into?</b></p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tier</th><th>Contains</th><th>Admins of this tier…</th></tr></thead>
+<tbody>
+<tr><td data-l="Tier"><b>Tier 0</b></td><td data-l="Contains">DCs, AD itself, the Entra Connect server (stage 9), backup of DCs</td><td data-l="Rule">sign in only to Tier 0 machines and a dedicated admin PC</td></tr>
+<tr><td data-l="Tier"><b>Tier 1</b></td><td data-l="Contains">Member servers: file, web, database</td><td data-l="Rule">never sign in to workstations</td></tr>
+<tr><td data-l="Tier"><b>Tier 2</b></td><td data-l="Contains">Workstations and lab PCs</td><td data-l="Rule">use LAPS or adm-ws- accounts (stage 7)</td></tr>
+</tbody></table></div>
+<p>A lab PC used by thousands of students is the least trusted machine you own. A Domain Admin signing in there is how a student exploit becomes a university-wide incident.</p>
+
+<h2>2. Separate admin accounts</h2>
+<div class="cb"><span class="on">DC01 · Alex's admin identity, separate from his daily account</span><pre>New-ADUser -Name "adm-alex.morgan" -SamAccountName "adm-alex.morgan" -UserPrincipalName "adm-alex.morgan@ad.contoso.edu" `
+  -Path "OU=Admins,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Description "Tier 0 admin account for Alex Morgan" `
+  -AccountPassword (Read-Host -AsSecureString "Long password") -Enabled $true
+Add-ADGroupMember "Domain Admins" -Members "adm-alex.morgan"
+Set-ADAccountControl "adm-alex.morgan" -AccountNotDelegated $true
+Get-ADGroupMember "Domain Admins" | Select-Object Name</pre></div>
+<div class="why">
+<p>The admin account deliberately uses the <b>internal</b> suffix <code>@ad.contoso.edu</code>. It's not an email domain, so this account won't be synced or licensed in Microsoft 365. Admin accounts don't need mailboxes.</p>
+<p><b>AccountNotDelegated</b> ("Account is sensitive and cannot be delegated") stops services from impersonating this account elsewhere.</p>
+<p>Daily work (email, browsing, documents) stays on <code>alex.morgan</code>. Sign in to DC01 as <code>CONTOSO\adm-alex.morgan</code> only to administer.</p>
+</div>
+
+<h3>Protected Users</h3>
+<p>Members of the <b>Protected Users</b> group can't use NTLM or weak Kerberos encryption, their credentials aren't cached, and their Kerberos tickets last only 4 hours.</p>
+<div class="cb"><span class="on">DC01</span><pre>Add-ADGroupMember "Protected Users" -Members "adm-alex.morgan"</pre></div>
+<div class="note warn"><p>Never put service accounts or computer accounts in Protected Users, and test with one admin before adding all of them. Keep the built-in Administrator <b>out</b> of it as an emergency fallback.</p></div>
+
+<h3>Keep Domain Admins off workstations</h3>
+<p>Make it technically impossible, not just a rule:</p>
+<ol>
+<li>In <code>gpmc.msc</code>, create a GPO <b>Deny Tier 0 on Workstations</b> linked to <b>OU=Computers</b>.</li>
+<li>Edit: <i>Computer Configuration → Policies → Windows Settings → Security Settings → Local Policies → User Rights Assignment</i>.</li>
+<li><b>Deny log on locally</b>: add <code>CONTOSO\Domain Admins</code> and <code>CONTOSO\Enterprise Admins</code>.</li>
+<li><b>Deny log on through Remote Desktop Services</b>: the same two groups.</li>
+</ol>
+<p>Restart LAB-PC01 and try signing in as <code>CONTOSO\adm-alex.morgan</code>: Windows refuses with "The sign-in method you're trying to use isn't allowed". You still manage the PC remotely (Group Policy, PowerShell remoting) and locally through LAPS.</p>
+
+<h3>The built-in Administrator</h3>
+<ul>
+<li>Give it a very long random password, store it in a vault, and use it only in emergencies.</li>
+<li>Don't delete it; you can't anyway. Don't put it in Protected Users.</li>
+<li>Its use should be rare enough that every sign-in is worth investigating (you'll be able to see that after section 4).</li>
+</ul>
+
+<h2>3. The AD Recycle Bin</h2>
+<p>Without the Recycle Bin, a deleted object becomes a <b>tombstone</b> that has lost most of its attributes, including group memberships. With it, a deleted object keeps everything for 180 days and comes back whole.</p>
+<div class="cb"><span class="on">DC01 · enable (one-way, safe)</span><pre>Enable-ADOptionalFeature "Recycle Bin Feature" -Scope ForestOrConfigurationSet -Target "ad.contoso.edu" -Confirm:$false
+Get-ADOptionalFeature "Recycle Bin Feature" | Select-Object Name, EnabledScopes</pre></div>
+<h3>Practice: delete and restore</h3>
+<div class="cb"><span class="on">DC01 · make a test student with a group, then delete it</span><pre>New-ADUser -Name "Delete Test" -SamAccountName "del.test" -Path "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Enabled $false
+Add-ADGroupMember "GG-Students" -Members "del.test"
+Remove-ADUser "del.test" -Confirm:$false
+Get-ADUser "del.test"</pre></div>
+<p>The last line fails: the user is gone. Find it among deleted objects and bring it back:</p>
+<div class="cb"><span class="on">DC01 · find and restore</span><pre>Get-ADObject -Filter 'SamAccountName -eq "del.test"' -IncludeDeletedObjects -Properties LastKnownParent, isDeleted |
+  Select-Object Name, isDeleted, LastKnownParent
+Get-ADObject -Filter 'SamAccountName -eq "del.test"' -IncludeDeletedObjects | Restore-ADObject
+Get-ADUser "del.test" -Properties MemberOf | Select-Object Name, DistinguishedName, MemberOf</pre></div>
+<p>It's back in OU=Students, still in GG-Students. GUI way: <code>dsac.exe</code> → the domain → <b>Deleted Objects</b> → right-click → <i>Restore</i>.</p>
+<div class="note"><p>If a whole OU was deleted, restore the <b>OU first</b>, then the objects inside it (filter on <code>LastKnownParent</code>). Clean up: <code>Remove-ADUser del.test -Confirm:$false</code>.</p></div>
+
+<h2>4. Auditing: know who changed what</h2>
+<p>By default DCs log little. Turn on the categories that matter, in the <b>Default Domain Controllers Policy</b>:</p>
+<p><i>Computer Configuration → Policies → Windows Settings → Security Settings → Advanced Audit Policy Configuration → Audit Policies</i></p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Category → Subcategory</th><th>Setting</th><th>Catches</th></tr></thead>
+<tbody>
+<tr><td data-l="Subcategory">Account Logon → Credential Validation</td><td data-l="Setting">Success, Failure</td><td data-l="Catches">Password checks, guessing</td></tr>
+<tr><td data-l="Subcategory">Account Logon → Kerberos Authentication Service</td><td data-l="Setting">Success, Failure</td><td data-l="Catches">Ticket requests</td></tr>
+<tr><td data-l="Subcategory">Account Management → User Account Management</td><td data-l="Setting">Success, Failure</td><td data-l="Catches">Users created, reset, locked out (4740)</td></tr>
+<tr><td data-l="Subcategory">Account Management → Security Group Management</td><td data-l="Setting">Success</td><td data-l="Catches">Group membership changes (4728, 4732, 4756)</td></tr>
+<tr><td data-l="Subcategory">DS Access → Directory Service Changes</td><td data-l="Setting">Success</td><td data-l="Catches">Attribute changes with old and new values</td></tr>
+<tr><td data-l="Subcategory">Logon/Logoff → Logon</td><td data-l="Setting">Success, Failure</td><td data-l="Catches">Who signed in where (4624, 4625)</td></tr>
+<tr><td data-l="Subcategory">Policy Change → Audit Policy Change</td><td data-l="Setting">Success</td><td data-l="Catches">Someone turning auditing off</td></tr>
+</tbody></table></div>
+<div class="cb"><span class="on">DC01 · apply and confirm</span><pre>gpupdate /force
+auditpol /get /category:"Account Management"</pre></div>
+<h3>Practice: catch a Domain Admins change</h3>
+<div class="cb"><span class="on">DC01 · add, look for the event, remove</span><pre>Add-ADGroupMember "Domain Admins" -Members "helpdesk.sam"
+Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4728 } -MaxEvents 3 |
+  Select-Object TimeCreated, @{n='Details';e={ ($_.Message -split "`n")[0..12] -join ' ' }}
+Remove-ADGroupMember "Domain Admins" -Members "helpdesk.sam" -Confirm:$false</pre></div>
+<p>Event <b>4728</b> = member added to a security-enabled <i>global</i> group. The message shows who did it and who was added. In real life you'd forward these to a SIEM or Microsoft Defender for Identity.</p>
+<h3>Where did that lockout come from?</h3>
+<p>A classic helpdesk question. Lockout events are logged on the <b>PDC Emulator</b>:</p>
+<div class="cb"><span class="on">DC01 · recent lockouts and the computer that caused them</span><pre>Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4740 } -MaxEvents 10 -ErrorAction SilentlyContinue |
+  Select-Object TimeCreated, @{n='User';e={$_.Properties[0].Value}}, @{n='CallerComputer';e={$_.Properties[1].Value}}</pre></div>
+<p>To produce one, sign in to LAB-PC01 with a student account and a wrong password 10 times. Unlock with <code>Unlock-ADAccount 2021001002</code>.</p>
+
+<h2>5. Harden the domain controllers</h2>
+<div class="cb"><span class="on">DC01 · print spooler off on both DCs (they never print)</span><pre>Invoke-Command -ComputerName DC01, DC02 -ScriptBlock {
+  Stop-Service Spooler -Force
+  Set-Service Spooler -StartupType Disabled
+  Get-Service Spooler | Select-Object MachineName, Status, StartType
+}</pre></div>
+<div class="cb"><span class="on">DC01 · SMBv1 must be off</span><pre>Invoke-Command -ComputerName DC01, DC02 -ScriptBlock { Get-SmbServerConfiguration | Select-Object PSComputerName, EnableSMB1Protocol }</pre></div>
+<p>Then in the <b>Default Domain Controllers Policy</b>, <i>Security Options</i>:</p>
+<ul>
+<li><b>Domain controller: LDAP server signing requirements</b> = <i>Require signing</i>. New Server 2025 deployments may already default to this; set it explicitly so it's documented.</li>
+<li><b>Domain controller: LDAP server channel binding token requirements</b> = <i>Always</i> (test applications first in production).</li>
+<li><b>Network security: Do not store LAN Manager hash value on next password change</b> = <i>Enabled</i> (the default; check it).</li>
+</ul>
+<p>And the habits:</p>
+<ul>
+<li>Install nothing on DCs that isn't AD, DNS or DHCP. No browsers for daily use, no file shares in production.</li>
+<li>Keep Windows Firewall on. Patch DCs monthly, one at a time.</li>
+<li>The <b>krbtgt</b> password should be changed periodically (twice, hours apart) and after any suspected compromise. Microsoft publishes a script for it; read about it before you ever do it in production.</li>
+</ul>
+
+<h2>6. Backups that actually restore</h2>
+<h3>Give DC01 a backup disk</h3>
+<div class="cb"><span class="on">HOST · add a 40 GB disk to DC01</span><pre>New-VHD -Path C:\Hyper-V\DC01-Backup.vhdx -SizeBytes 40GB -Dynamic | Out-Null
+Add-VMHardDiskDrive -VMName DC01 -Path C:\Hyper-V\DC01-Backup.vhdx</pre></div>
+<div class="cb"><span class="on">DC01 · bring it online as E:</span><pre>Get-Disk | Where-Object PartitionStyle -eq 'RAW' |
+  Initialize-Disk -PartitionStyle GPT -PassThru |
+  New-Partition -DriveLetter E -UseMaximumSize |
+  Format-Volume -FileSystem NTFS -NewFileSystemLabel "Backup" -Confirm:$false</pre></div>
+<h3>System state backup</h3>
+<p>The <b>system state</b> of a DC contains the AD database, SYSVOL, the registry and boot files: everything needed to restore AD.</p>
+<div class="cb"><span class="on">DC01 · install the tool and back up now (10–20 minutes)</span><pre>Install-WindowsFeature Windows-Server-Backup
+wbadmin start systemstatebackup -backupTarget:E: -quiet
+wbadmin get versions</pre></div>
+<div class="cb"><span class="on">DC01 · run it every night at 21:00</span><pre>$action  = New-ScheduledTaskAction -Execute "wbadmin.exe" -Argument "start systemstatebackup -backupTarget:E: -quiet"
+$trigger = New-ScheduledTaskTrigger -Daily -At 21:00
+Register-ScheduledTask -TaskName "AD System State Backup" -Action $action -Trigger $trigger -User "SYSTEM" -RunLevel Highest
+Get-ScheduledTask "AD System State Backup" | Select-Object TaskName, State</pre></div>
+<div class="why">
+<p>A backup older than the <b>tombstone lifetime</b> (180 days) can't be restored safely, because deletions it doesn't know about have already been purged elsewhere.</p>
+<p>A backup on the same machine doesn't survive that machine. In production, copy it off the DC and keep an offline copy; ransomware targets backups first.</p>
+</div>
+
+<h3>The two kinds of restore</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Type</th><th>When</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td data-l="Type"><b>Non-authoritative</b></td><td data-l="When">A DC's database is damaged; other DCs are fine</td><td data-l="What">Restore the backup, reboot; the DC then <b>catches up</b> from its partners. Often easier: demote it, rebuild and re-promote.</td></tr>
+<tr><td data-l="Type"><b>Authoritative</b></td><td data-l="When">Objects were deleted and the deletion has replicated everywhere, with no Recycle Bin</td><td data-l="What">Restore, then mark chosen objects as authoritative with <code>ntdsutil</code> so the restored copy <b>wins</b> over the other DCs.</td></tr>
+</tbody></table></div>
+<p>Both happen in <b>Directory Services Restore Mode (DSRM)</b>, where AD is offline and you sign in with the DSRM password from stage 3. With the Recycle Bin on, you'll rarely need an authoritative restore.</p>
+
+<h3>Optional advanced lab: a non-authoritative restore</h3>
+<p>Take a checkpoint of <b>both</b> DCs first. Then on DC02 (so DC01 stays as the healthy partner), after giving DC02 its own backup disk and backup:</p>
+<div class="cb"><span class="on">DC02 · boot into DSRM</span><pre>bcdedit /set safeboot dsrepair
+Restart-Computer</pre></div>
+<p>Sign in as <code>.\Administrator</code> with DC02's DSRM password.</p>
+<div class="cb"><span class="on">DC02 (in DSRM) · restore, then boot normally</span><pre>wbadmin get versions
+wbadmin start systemstaterecovery -version:&lt;version from the list&gt; -quiet
+bcdedit /deletevalue safeboot
+Restart-Computer</pre></div>
+<p>After it boots, <code>repadmin /showrepl</code> shows DC02 pulling everything it missed from DC01.</p>
+
+<h2>7. Operating AD week to week</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Task</th><th>Command</th></tr></thead>
+<tbody>
+<tr><td data-l="Task">DC health</td><td data-l="Cmd"><code>dcdiag /e /q</code></td></tr>
+<tr><td data-l="Task">Replication</td><td data-l="Cmd"><code>repadmin /replsummary</code></td></tr>
+<tr><td data-l="Task">Locked-out users</td><td data-l="Cmd"><code>Search-ADAccount -LockedOut -UsersOnly</code> → <code>Unlock-ADAccount</code></td></tr>
+<tr><td data-l="Task">Reset a password</td><td data-l="Cmd"><code>Set-ADAccountPassword user -Reset</code> then <code>Set-ADUser user -ChangePasswordAtLogon $true</code></td></tr>
+<tr><td data-l="Task">Stale computers</td><td data-l="Cmd"><code>Search-ADAccount -ComputersOnly -AccountInactive -TimeSpan 90.00:00:00</code></td></tr>
+<tr><td data-l="Task">Graduate / leaver</td><td data-l="Cmd"><code>Disable-ADAccount</code>, move to <code>OU=Disabled</code></td></tr>
+<tr><td data-l="Task">Who's a Domain Admin</td><td data-l="Cmd"><code>Get-ADGroupMember "Domain Admins" -Recursive</code></td></tr>
+</tbody></table></div>
+
+<h3>A weekly health check script</h3>
+<div class="cb"><span class="on">DC01 · save as C:\Scripts\Weekly-ADCheck.ps1 (UTF-8 with BOM)</span><pre>"=== dcdiag (empty = healthy) ==="
+dcdiag /e /q
+"=== Replication ==="
+repadmin /replsummary
+"=== FSMO roles ==="
+netdom query fsmo
+"=== Locked-out users ==="
+Search-ADAccount -LockedOut -UsersOnly | Select-Object Name, SamAccountName | Format-Table -AutoSize | Out-String
+"=== Computers inactive 90+ days ==="
+Search-ADAccount -ComputersOnly -AccountInactive -TimeSpan 90.00:00:00 | Select-Object Name, LastLogonDate | Format-Table -AutoSize | Out-String
+"=== Enabled users inactive 180+ days ==="
+Search-ADAccount -UsersOnly -AccountInactive -TimeSpan 180.00:00:00 | Where-Object Enabled | Select-Object Name, LastLogonDate | Format-Table -AutoSize | Out-String
+"=== Domain Admins ==="
+Get-ADGroupMember "Domain Admins" -Recursive | Select-Object Name, SamAccountName | Format-Table -AutoSize | Out-String
+"=== Recent backups ==="
+wbadmin get versions | Select-Object -Last 8</pre></div>
+<div class="cb"><span class="on">DC01 · run it and keep a dated report</span><pre>New-Item -ItemType Directory C:\Scripts\Reports -Force | Out-Null
+& C:\Scripts\Weekly-ADCheck.ps1 | Tee-Object -FilePath "C:\Scripts\Reports\ad-check-$(Get-Date -Format yyyyMMdd).txt"</pre></div>
+<p><code>LastLogonDate</code> can lag up to 14 days behind reality by design, so use it for "inactive for months", not "was here yesterday".</p>
+
+<h2>8. Checkpoint</h2>
+<div class="cb"><span class="on">HOST · the VM is still called CLIENT01 in Hyper-V, even though Windows calls itself LAB-PC01</span><pre>Checkpoint-VM -Name DC01, DC02, CLIENT01 -SnapshotName "Secured and backed up"</pre></div>
+
+<h2>Troubleshooting</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td data-l="Problem">You locked yourself out of LAB-PC01 with the deny GPO</td><td data-l="Fix">That's intended for Domain Admins. Use <code>.\localadmin</code>, LAPS, or a standard domain user.</td></tr>
+<tr><td data-l="Problem">An admin in Protected Users can't reach an old app</td><td data-l="Fix">The app needs NTLM or weak Kerberos. Remove that account from the group or fix the app.</td></tr>
+<tr><td data-l="Problem"><code>Restore-ADObject</code>: "object not found"</td><td data-l="Fix">You forgot <code>-IncludeDeletedObjects</code>, or the Recycle Bin wasn't enabled before the deletion.</td></tr>
+<tr><td data-l="Problem">wbadmin: "the backup storage location is invalid"</td><td data-l="Fix">The target must be a separate volume, not C:. Check E: exists.</td></tr>
+<tr><td data-l="Problem">No 4728 events</td><td data-l="Fix">The audit GPO hasn't applied: <code>gpupdate /force</code> on the DC, then <code>auditpol /get /category:*</code>.</td></tr>
+</tbody></table></div>
+
+<h2>Self-check</h2>
+<details class="q"><summary>Why does Alex have two accounts?</summary><div>His daily account is exposed to email, the web and many PCs. His admin account is used only on Tier 0 machines, so stealing the daily one doesn't give domain control.</div></details>
+<details class="q"><summary>What does the Recycle Bin keep that a plain tombstone loses?</summary><div>All attributes, including group memberships, for the deleted-object lifetime (180 days by default).</div></details>
+<details class="q"><summary>Which event ID shows someone was added to Domain Admins?</summary><div>4728 (member added to a security-enabled global group) on the DC that made the change.</div></details>
+<details class="q"><summary>Where do you look for the source of an account lockout?</summary><div>Event 4740 on the PDC Emulator; its "caller computer" field names the machine.</div></details>
+<details class="q"><summary>Why is a 200-day-old DC backup dangerous?</summary><div>It's older than the tombstone lifetime and could reintroduce objects other DCs have already purged.</div></details>
+<details class="q"><summary>Non-authoritative vs authoritative restore?</summary><div>Non-authoritative: the restored DC catches up from partners. Authoritative: marked objects from the backup overwrite the other DCs' copies.</div></details>
+
+</div></main>
+
+<nav class="band"><div class="wrap pager"><a href="stage-7.html"><small>Previous · Stage 7</small><b>← Local admin, UAC and LAPS</b></a><a class="next" href="stage-9.html"><small>Next · Stage 9</small><b>Microsoft 365 hybrid →</b></a></div></nav>
+<script src="tut.js"></script>
+</body>
+</html>

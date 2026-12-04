@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stage 1 Foundations</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tut.css">
+</head>
+<body>
+<nav class="band crumb"><div class="wrap"><a href="index.html#path">← Learning path</a><a href="stage-2.html">Next: Build the lab →</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+<span class="stagenum">Stage 1 of 10</span>
+<h1>Foundations</h1>
+<p class="lede">Active Directory sits on top of networking, DNS and PowerShell. If these are shaky, every later stage feels like magic and every error feels random. This week you learn them on your own PC, using commands that only <b>read</b> information and change nothing.</p>
+<div class="facts">
+<div><b>Time</b>About 1 week, an hour or two a day</div>
+<div><b>Where</b>Your own Windows PC, normal PowerShell (no admin needed unless noted)</div>
+<div><b>You need</b>Nothing installed. Hyper-V comes in stage 2.</div>
+</div>
+<div class="ready"><b>Ready when</b> you can explain what an SRV record is for, read the output of <code>ipconfig /all</code> line by line, and run simple cmdlets with the pipeline comfortably.</div>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<h2>1. IP addressing</h2>
+<p>Every device on a network has an <b>IPv4 address</b>: 32 bits written as four numbers from 0 to 255, like <code>10.10.10.10</code>. The <b>subnet mask</b> says which part of the address is the network and which part is the device.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Notation</th><th>Mask</th><th>Usable addresses</th><th>Example range</th></tr></thead>
+<tbody>
+<tr><td data-l="Notation"><code>/24</code></td><td data-l="Mask">255.255.255.0</td><td data-l="Usable">254</td><td data-l="Range">10.10.10.1 – 10.10.10.254</td></tr>
+<tr><td data-l="Notation"><code>/23</code></td><td data-l="Mask">255.255.254.0</td><td data-l="Usable">510</td><td data-l="Range">10.10.10.1 – 10.10.11.254</td></tr>
+<tr><td data-l="Notation"><code>/25</code></td><td data-l="Mask">255.255.255.128</td><td data-l="Usable">126</td><td data-l="Range">10.10.10.1 – 10.10.10.126</td></tr>
+<tr><td data-l="Notation"><code>/16</code></td><td data-l="Mask">255.255.0.0</td><td data-l="Usable">65,534</td><td data-l="Range">10.10.0.1 – 10.10.255.254</td></tr>
+</tbody></table></div>
+<p>In a <code>/24</code>, the first address (<code>.0</code>) is the <b>network address</b> and the last (<code>.255</code>) is the <b>broadcast address</b>. Neither can be given to a device, which is why 256 − 2 = 254 are usable.</p>
+<ul>
+<li><b>Default gateway:</b> the router your device sends traffic to when the destination is <i>outside</i> its own subnet. In the lab this will be <code>10.10.10.1</code>.</li>
+<li><b>Private ranges</b> (not routed on the internet): <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>. A router doing <b>NAT</b> translates them to a public address.</li>
+<li><b>169.254.x.x</b> means the device asked for an address and nobody answered (no DHCP). Seeing it is always a sign of trouble.</li>
+</ul>
+
+<h3>Try it</h3>
+<div class="cb"><span class="on">YOUR PC · see your network configuration</span><pre>Get-NetIPConfiguration
+ipconfig /all</pre></div>
+<p>In <code>ipconfig /all</code>, find these lines for your active adapter and say out loud what each one means:</p>
+<div class="out"><span class="on">What to look for</span><pre>IPv4 Address. . . . . . . . . . . : 192.168.1.34(Preferred)
+Subnet Mask . . . . . . . . . . . : 255.255.255.0
+Default Gateway . . . . . . . . . : 192.168.1.1
+DHCP Enabled. . . . . . . . . . . : Yes
+DHCP Server . . . . . . . . . . . : 192.168.1.1
+DNS Servers . . . . . . . . . . . : 192.168.1.1
+Connection-specific DNS Suffix  . : corp.example.com</pre></div>
+<div class="why"><p>Every DC gets a <b>static</b> address in stage 2, and every domain problem starts with "does this machine have the right IP, gateway and DNS server?" You'll be reading this output hundreds of times.</p></div>
+
+<h2>2. DNS: the most important part</h2>
+<p>DNS turns names into addresses. When you type <code>www.contoso.edu</code>, your PC asks its <b>DNS server</b> (a "resolver"). If the resolver doesn't know, it walks the hierarchy: root servers → <code>edu</code> servers → the servers that are <b>authoritative</b> for <code>contoso.edu</code>. The answer is then <b>cached</b> for as long as its <b>TTL</b> (time to live) says.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Record</th><th>Means</th><th>Where you'll meet it</th></tr></thead>
+<tbody>
+<tr><td data-l="Record"><b>A</b></td><td data-l="Means">Name → IPv4 address</td><td data-l="Where"><code>dc01.ad.contoso.edu → 10.10.10.10</code></td></tr>
+<tr><td data-l="Record"><b>AAAA</b></td><td data-l="Means">Name → IPv6 address</td><td data-l="Where">Same, for IPv6</td></tr>
+<tr><td data-l="Record"><b>CNAME</b></td><td data-l="Means">Alias: this name is really that name</td><td data-l="Where"><code>autodiscover</code> for Exchange Online (stage 9)</td></tr>
+<tr><td data-l="Record"><b>MX</b></td><td data-l="Means">Which server receives email for a domain</td><td data-l="Where">Mail to Microsoft 365 (stage 9)</td></tr>
+<tr><td data-l="Record"><b>TXT</b></td><td data-l="Means">Free text</td><td data-l="Where">Domain verification, SPF, DMARC (stage 9)</td></tr>
+<tr><td data-l="Record"><b>SRV</b></td><td data-l="Means">Which server offers a <i>service</i>, on which port</td><td data-l="Where">How PCs find domain controllers (stage 3)</td></tr>
+<tr><td data-l="Record"><b>PTR</b></td><td data-l="Means">Reverse: IP → name</td><td data-l="Where">Reverse lookup zone (stage 3)</td></tr>
+<tr><td data-l="Record"><b>NS / SOA</b></td><td data-l="Means">Who is authoritative for a zone</td><td data-l="Where">Created automatically with every zone</td></tr>
+</tbody></table></div>
+
+<h3>SRV records: why AD can't live without them</h3>
+<p>A PC doesn't know the names of your domain controllers. It only knows the domain name. So it asks DNS: "who offers the <b>LDAP</b> service over <b>TCP</b> for the DCs of <code>ad.contoso.edu</code>?"</p>
+<div class="out"><span class="on">Anatomy of an SRV record</span><pre>_ldap._tcp.dc._msdcs.ad.contoso.edu   600  IN  SRV  0  100  389  dc01.ad.contoso.edu
+ │      │    │                            │            │  │    │    └ target host
+ │      │    │                            │            │  │    └ port (389 = LDAP)
+ │      │    │                            │            │  └ weight (share between equal servers)
+ │      │    │                            │            └ priority (lower = preferred)
+ │      │    └ "domain controllers" of this domain
+ │      └ protocol
+ └ service                                └ TTL in seconds</pre></div>
+<p>DCs register these records automatically. If a PC's DNS server is <code>8.8.8.8</code>, Google has never heard of your internal domain, the lookup fails, and the PC says "domain controller could not be contacted". That one fact explains most beginner AD problems.</p>
+
+<h3>Try it</h3>
+<div class="cb"><span class="on">YOUR PC · public DNS lookups</span><pre>Resolve-DnsName microsoft.com
+Resolve-DnsName microsoft.com -Type MX
+Resolve-DnsName microsoft.com -Type TXT
+Resolve-DnsName microsoft.com -Type NS
+Resolve-DnsName github.com -Type MX</pre></div>
+<p>Look at the MX answers. If a domain uses Microsoft 365 for mail, its MX ends in <code>mail.protection.outlook.com</code>. In the TXT answers, look for <code>v=spf1</code> (which servers may send mail for the domain) and <code>MS=ms…</code> (a Microsoft 365 domain verification record).</p>
+<div class="cb"><span class="on">YOUR PC · if your work PC is in a domain, find its DCs the same way Windows does</span><pre>$env:USERDNSDOMAIN
+Resolve-DnsName -Type SRV "_ldap._tcp.dc._msdcs.$env:USERDNSDOMAIN"
+nltest /dsgetdc:$env:USERDNSDOMAIN</pre></div>
+<p>If <code>$env:USERDNSDOMAIN</code> is empty, your PC isn't domain-joined; skip this one. Otherwise you'll see your organisation's real DCs with priority, weight and port 389.</p>
+<div class="cb"><span class="on">YOUR PC · the local DNS cache</span><pre>ipconfig /displaydns | Select-Object -First 30
+Get-DnsClientCache | Select-Object -First 10 Entry, Type, TimeToLive, Data</pre></div>
+<div class="why"><p>In stage 3 your DC becomes a DNS server. You'll create a reverse zone, set forwarders and check SRV records. Knowing what each record does turns those steps from typing into understanding.</p></div>
+
+<h2>3. DHCP</h2>
+<p>DHCP hands out IP settings automatically. A new PC does a four-step exchange called <b>DORA</b>:</p>
+<ol>
+<li><b>Discover:</b> the PC broadcasts "is there a DHCP server?"</li>
+<li><b>Offer:</b> a server offers an address from its <b>scope</b> (range).</li>
+<li><b>Request:</b> the PC asks for that address.</li>
+<li><b>Acknowledge:</b> the server confirms, with a <b>lease</b> time.</li>
+</ol>
+<p>Along with the address, the server sends <b>options</b>: <code>003</code> router (gateway), <code>006</code> DNS servers, <code>015</code> DNS domain name. A <b>reservation</b> always gives the same address to the same MAC address. Servers like DCs don't use DHCP at all; they're configured statically.</p>
+<div class="cb"><span class="on">YOUR PC · your DHCP lease</span><pre>ipconfig /all | Select-String "DHCP|Lease"</pre></div>
+
+<h2>4. Ports Active Directory uses</h2>
+<p>When "it doesn't work", it's often a firewall blocking one of these. You don't need to memorise them yet, but recognise them.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Port</th><th>Service</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td data-l="Port">53</td><td data-l="Service">DNS</td><td data-l="Used for">Finding DCs and everything else</td></tr>
+<tr><td data-l="Port">88</td><td data-l="Service">Kerberos</td><td data-l="Used for">Logon and tickets</td></tr>
+<tr><td data-l="Port">123</td><td data-l="Service">NTP</td><td data-l="Used for">Time sync</td></tr>
+<tr><td data-l="Port">135 + 49152–65535</td><td data-l="Service">RPC</td><td data-l="Used for">Replication, management</td></tr>
+<tr><td data-l="Port">389 / 636</td><td data-l="Service">LDAP / LDAPS</td><td data-l="Used for">Directory queries</td></tr>
+<tr><td data-l="Port">445</td><td data-l="Service">SMB</td><td data-l="Used for">SYSVOL, Group Policy files, file shares</td></tr>
+<tr><td data-l="Port">3268</td><td data-l="Service">Global Catalog</td><td data-l="Used for">Forest-wide searches</td></tr>
+</tbody></table></div>
+<div class="cb"><span class="on">YOUR PC · test whether a port answers</span><pre>Test-NetConnection www.microsoft.com -Port 443
+Test-NetConnection 1.1.1.1 -Port 53</pre></div>
+<p><code>TcpTestSucceeded : True</code> means something is listening and nothing blocked you.</p>
+
+<h2>5. Windows Server basics</h2>
+<ul>
+<li><b>Editions:</b> Standard and Datacenter have the same AD features. Datacenter only adds virtualisation rights and a few storage features.</li>
+<li><b>Desktop Experience vs Server Core:</b> Core has no GUI and is more secure. You'll use Desktop Experience while learning, then try Core later.</li>
+<li><b>Roles vs features:</b> a <i>role</i> is a main job (AD DS, DNS, DHCP). A <i>feature</i> supports it (Windows Server Backup, RSAT tools).</li>
+<li><b>Server Manager</b> is the dashboard. Most real work happens in <b>MMC consoles</b> (files ending in <code>.msc</code>) and PowerShell.</li>
+<li><b>Event Viewer</b> is where every service explains what went wrong. Learn to read it now.</li>
+</ul>
+<div class="cb"><span class="on">YOUR PC · the same tools exist on Windows 11</span><pre>Get-Service | Where-Object Status -eq 'Running' | Select-Object -First 10
+Get-WinEvent -LogName System -MaxEvents 10 | Format-Table TimeCreated, Id, LevelDisplayName, ProviderName -AutoSize
+eventvwr.msc</pre></div>
+<p>Consoles you'll use on the DC: <code>dsa.msc</code> (users and computers), <code>dnsmgmt.msc</code> (DNS), <code>gpmc.msc</code> (Group Policy), <code>dssite.msc</code> (sites), <code>dhcpmgmt.msc</code> (DHCP), <code>dsac.exe</code> (Administrative Center).</p>
+
+<h2>6. PowerShell basics</h2>
+<p>Every command in this guide is PowerShell. Spend most of this week here.</p>
+
+<h3>Cmdlets are Verb-Noun</h3>
+<p><code>Get-Service</code>, <code>New-ADUser</code>, <code>Set-DnsServerForwarder</code>. If you can guess the noun, you can find the command.</p>
+<div class="cb"><span class="on">YOUR PC · discover commands and help</span><pre>Get-Command -Noun Service
+Get-Command -Verb Get -Noun Net*
+Get-Help Get-Service -Examples
+Get-Help Get-Service -Online</pre></div>
+<p>If help looks thin, run <code>Update-Help</code> once from an admin PowerShell.</p>
+
+<h3>Everything is an object</h3>
+<p>PowerShell passes <b>objects</b> with properties, not text. <code>Get-Member</code> shows what an object has.</p>
+<div class="cb"><span class="on">YOUR PC · look inside an object</span><pre>Get-Service -Name Spooler | Get-Member
+(Get-Service -Name Spooler).Status
+Get-Service -Name Spooler | Select-Object Name, Status, StartType</pre></div>
+
+<h3>The pipeline</h3>
+<p>The <code>|</code> sends objects from one command to the next. The four commands you'll use constantly:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Cmdlet</th><th>Does</th><th>Short form</th></tr></thead>
+<tbody>
+<tr><td data-l="Cmdlet"><code>Where-Object</code></td><td data-l="Does">Filter</td><td data-l="Short"><code>?</code> or <code>where</code></td></tr>
+<tr><td data-l="Cmdlet"><code>Select-Object</code></td><td data-l="Does">Pick properties or the first N</td><td data-l="Short"><code>select</code></td></tr>
+<tr><td data-l="Cmdlet"><code>Sort-Object</code></td><td data-l="Does">Sort</td><td data-l="Short"><code>sort</code></td></tr>
+<tr><td data-l="Cmdlet"><code>ForEach-Object</code></td><td data-l="Does">Do something for each item</td><td data-l="Short"><code>%</code> or <code>foreach</code></td></tr>
+</tbody></table></div>
+<div class="cb"><span class="on">YOUR PC · pipeline practice</span><pre># Top 5 processes by memory
+Get-Process | Sort-Object WorkingSet -Descending | Select-Object -First 5 Name, @{n='MB';e={[math]::Round($_.WorkingSet/1MB)}}
+
+# Stopped services that should start automatically
+Get-Service | Where-Object { $_.StartType -eq 'Automatic' -and $_.Status -ne 'Running' }
+
+# Count files by extension in your Documents folder
+Get-ChildItem $HOME\Documents -File -Recurse -ErrorAction SilentlyContinue | Group-Object Extension | Sort-Object Count -Descending | Select-Object -First 10 Count, Name</pre></div>
+
+<h3>Variables, strings, arrays, hashtables</h3>
+<div class="cb"><span class="on">YOUR PC · the building blocks of every script in this guide</span><pre>$domain = "ad.contoso.edu"
+$ou     = "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+"The domain is $domain"                 # double quotes expand variables
+'The domain is $domain'                 # single quotes do not
+
+$names = "Alex", "María", "Lukas"        # array
+$names.Count
+$names[0]
+
+$user = @{ Name = "Alex"; Dept = "Computer Science" }   # hashtable (key = value)
+$user.Dept
+
+foreach ($n in $names) { "Hello $n" }</pre></div>
+
+<h3>CSV files: how bulk user creation works</h3>
+<div class="cb"><span class="on">YOUR PC · make a CSV, read it back, loop over it</span><pre>$csv = "$env:TEMP\students-practice.csv"
+@"
+StudentNo,FirstName,LastName
+2021001001,María,García
+2021001002,Lukas,Müller
+2021001003,Aisha,Khan
+"@ | Set-Content -Path $csv -Encoding UTF8
+
+$rows = Import-Csv $csv
+$rows | Format-Table
+foreach ($r in $rows) { "$($r.StudentNo)@students.contoso.edu  ->  $($r.FirstName) $($r.LastName)" }</pre></div>
+<p>Notice <code>$($r.StudentNo)</code>: inside a string, a property needs <code>$( )</code> around it. Without it you get the whole object printed followed by <code>.StudentNo</code>. This is the most common scripting mistake.</p>
+
+<h3>Long commands and admin rights</h3>
+<ul>
+<li>A <b>backtick</b> <code>`</code> at the end of a line continues the command on the next line. Nothing, not even a space, may follow it.</li>
+<li>Many server commands need an <b>elevated</b> PowerShell: right-click → Run as administrator.</li>
+<li>If a <code>.ps1</code> file won't run, check <code>Get-ExecutionPolicy</code>. <code>Set-ExecutionPolicy RemoteSigned -Scope CurrentUser</code> lets your own scripts run.</li>
+<li>Save scripts that contain accented characters as <b>UTF-8 with BOM</b>. Windows PowerShell 5.1 misreads UTF-8 without BOM, and <code>é</code> turns into garbage.</li>
+</ul>
+
+<h2>Self-check</h2>
+<details class="q"><summary>Your PC has 169.254.12.7. What does that tell you?</summary><div>It asked for an address by DHCP and no server answered. Check the cable or switch, the DHCP server and whether the scope is full.</div></details>
+<details class="q"><summary>Why can't a domain PC use 8.8.8.8 as its DNS server?</summary><div>Google's DNS has no records for your internal domain, so the SRV lookup for <code>_ldap._tcp.dc._msdcs…</code> fails and the PC can't find a DC.</div></details>
+<details class="q"><summary>What do the numbers in "SRV 0 100 389 dc01…" mean?</summary><div>Priority 0 (lower wins), weight 100 (load share between same-priority servers), port 389 (LDAP), target host dc01.</div></details>
+<details class="q"><summary>In a /24 network, how many devices can get an address?</summary><div>254. The .0 network address and .255 broadcast can't be used.</div></details>
+<details class="q"><summary>Which record type proves to Microsoft 365 that you own a domain?</summary><div>A TXT record (an MX record is also accepted, but TXT is the normal one).</div></details>
+<details class="q"><summary>Write a one-liner listing running services whose name starts with "Win".</summary><div><code>Get-Service Win* | Where-Object Status -eq 'Running'</code></div></details>
+<details class="q"><summary>Why does <code>"$r.StudentNo@x.com"</code> print the wrong thing?</summary><div>Only <code>$r</code> is expanded. Use <code>"$($r.StudentNo)@x.com"</code>.</div></details>
+
+</div></main>
+
+<nav class="band"><div class="wrap pager"><a href="index.html#path"><small>Back</small><b>Learning path</b></a><a class="next" href="stage-2.html"><small>Next · Stage 2</small><b>Build the lab →</b></a></div></nav>
+<script src="tut.js"></script>
+</body>
+</html>

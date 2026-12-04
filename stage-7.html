@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stage 7 Local Admin and LAPS</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tut.css">
+</head>
+<body>
+<nav class="band crumb"><div class="wrap"><a href="stage-6.html">← Stage 6</a><a href="index.html#path">Learning path</a><a href="stage-8.html">Stage 8 →</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+<span class="stagenum">Stage 7 of 10</span>
+<h1>Local admin, UAC and LAPS</h1>
+<p class="lede">You experience the "type <code>.\administrator</code> at the UAC prompt" situation yourself, see exactly what it does, understand why one shared password is dangerous, and replace it with Windows LAPS: a unique, rotating password per PC that helpdesk reads from AD.</p>
+<div class="facts">
+<div><b>Time</b>About 2 days</div>
+<div><b>Guide part</b>Chapter 2</div>
+<div><b>Machines</b>DC01, LAB-PC01 (in OU=Lab-PCs)</div>
+</div>
+<div class="ready"><b>Ready when</b> <code>Get-LapsADPassword LAB-PC01 -AsPlainText</code> returns a password, you use it to elevate as Alex, the password changes on its own after the grace period, and a helpdesk account can read it while Alex can't.</div>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<h2>1. Two account databases on one PC</h2>
+<p>A domain-joined PC still has its own small account database, the <b>SAM</b>. So an account name can mean two different things:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Local account</th><th>Domain account</th></tr></thead>
+<tbody>
+<tr><td data-l="">Stored in</td><td data-l="Local">The PC's own SAM</td><td data-l="Domain">AD on the DCs</td></tr>
+<tr><td data-l="">Exists on</td><td data-l="Local">That one PC</td><td data-l="Domain">Every domain-joined PC</td></tr>
+<tr><td data-l="">Written as</td><td data-l="Local"><code>.\Administrator</code> = <code>LAB-PC01\Administrator</code></td><td data-l="Domain"><code>CONTOSO\alex.morgan</code> or <code>alex.morgan@contoso.edu</code></td></tr>
+<tr><td data-l="">Needs a DC to sign in</td><td data-l="Local">No</td><td data-l="Domain">Yes (or cached credentials)</td></tr>
+</tbody></table></div>
+<p><b>The dot means "this computer".</b> On a domain PC, a bare <code>Administrator</code> is usually taken as <code>CONTOSO\Administrator</code>, the <i>domain</i> admin. Typing a Domain Admin password into a student PC is exactly what you must never do (stage 8 explains why).</p>
+
+<h3>Look at it</h3>
+<p>Sign in to LAB-PC01 with the local account from stage 6: user name <code>.\localadmin</code>.</p>
+<div class="cb"><span class="on">LAB-PC01 (as .\localadmin, admin PowerShell) · local users and admins</span><pre>Get-LocalUser | Select-Object Name, Enabled, SID
+Get-LocalGroupMember -Group "Administrators"</pre></div>
+<div class="out"><span class="on">Expected (SIDs shortened)</span><pre>Name               Enabled SID
+----               ------- ---
+Administrator      False   S-1-5-21-…-500
+DefaultAccount     False   S-1-5-21-…-503
+Guest              False   S-1-5-21-…-501
+localadmin         True    S-1-5-21-…-1001
+WDAGUtilityAccount False   S-1-5-21-…-504
+
+ObjectClass Name                      PrincipalSource
+----------- ----                      ---------------
+User        LAB-PC01\Administrator    Local
+User        LAB-PC01\localadmin       Local
+Group       CONTOSO\Domain Admins     ActiveDirectory</pre></div>
+<p>The built-in <b>Administrator</b> (its SID always ends in <b>-500</b>) is disabled by default on Windows 11. <b>CONTOSO\Domain Admins</b> was added when the PC joined the domain.</p>
+
+<h2>2. Experience over-the-shoulder elevation</h2>
+<p>For this exercise, enable the built-in Administrator with a temporary password. LAPS will take over this password in section 4.</p>
+<div class="cb"><span class="on">LAB-PC01 (as .\localadmin, admin) · enable built-in Administrator</span><pre>Enable-LocalUser -Name Administrator
+Set-LocalUser -Name Administrator -Password (Read-Host -AsSecureString "Temporary password")</pre></div>
+<p>Sign out and sign in as <code>alex.morgan@contoso.edu</code> (a standard user). Open a normal PowerShell window:</p>
+<div class="cb"><span class="on">LAB-PC01 (as Alex, normal window) · note these values</span><pre>whoami
+$env:USERPROFILE
+whoami /groups | Select-String "Mandatory"
+Get-PSDrive S</pre></div>
+<p>Now ask for an elevated window:</p>
+<div class="cb"><span class="on">LAB-PC01 (as Alex) · triggers UAC</span><pre>Start-Process powershell -Verb RunAs</pre></div>
+<p>Because Alex isn't an admin, UAC shows a <b>credential prompt</b> instead of Yes/No. Choose <i>More choices → Use a different account</i>, type <code>.\Administrator</code> and the temporary password. In the new window:</p>
+<div class="cb"><span class="on">LAB-PC01 (elevated window) · compare</span><pre>whoami
+$env:USERPROFILE
+whoami /groups | Select-String "Mandatory"
+Get-PSDrive S</pre></div>
+<div class="out"><span class="on">What you'll see</span><pre>                 Alex's window                  Elevated window
+whoami           contoso\alex.morgan            lab-pc01\administrator
+USERPROFILE      C:\Users\alex.morgan           C:\Users\Administrator
+Integrity        Medium Mandatory Level        High Mandatory Level
+Get-PSDrive S    S: \\DC02\Exams               Cannot find drive 'S'</pre></div>
+<div class="why">
+<p>The elevated window is a <b>different user</b> in its own logon session, sitting on Alex's desktop. That's why:</p>
+<ul>
+<li><b>Per-user installers</b> (many installers that write to <code>AppData</code>) install into <code>C:\Users\Administrator</code>, and Alex never sees the app. Use the "all users" or MSI version.</li>
+<li><b>Alex's mapped drives don't exist</b> there. Copy the installer to <code>C:\Temp</code> or use <code>\\DC02\Exams\setup.exe</code>, never <code>S:\setup.exe</code>.</li>
+</ul>
+</div>
+
+<h2>3. Why one shared password is dangerous</h2>
+<p>Many organisations image every PC with the same local Administrator password. Then:</p>
+<ol>
+<li>An attacker (or a curious student) gets admin on <b>one</b> PC.</li>
+<li>They extract the local Administrator's password <b>hash</b> from that PC.</li>
+<li>Windows accepts the hash itself as proof of identity over the network (<b>pass-the-hash</b>). The same hash opens <b>every</b> PC with that password, without cracking anything.</li>
+<li>On one of those PCs a Domain Admin signed in recently. Their credentials are taken from memory, and the whole domain falls.</li>
+</ol>
+<p>This lateral movement path appears in a large share of real breaches. The cure is that <b>no two PCs share a local admin password</b>. Doing that by hand for hundreds of lab PCs is impossible, which is what LAPS is for.</p>
+
+<h2>4. Set up Windows LAPS</h2>
+<p>Windows LAPS is built into Windows 11 and Windows Server 2019 and later. Each PC generates a random password for its managed local account, writes it into <b>its own computer object</b> in AD, and changes it on a schedule. Only people you allow can read it.</p>
+
+<h3>Step 1: prepare AD</h3>
+<div class="cb"><span class="on">DC01 · extend the schema, let computers write their own password</span><pre>Update-LapsADSchema -Confirm:$false
+Set-LapsADComputerSelfPermission -Identity "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<div class="why"><p>The schema update adds attributes like <code>msLAPS-Password</code> and <code>msLAPS-PasswordExpirationTime</code> to computer objects. It needs Schema Admin rights, which CONTOSO\Administrator has. The self-permission lets each PC write only its own object. It's set on OU=Computers and inherited by Lab-PCs and Staff-PCs.</p></div>
+
+<h3>Step 2: decide who may read passwords</h3>
+<p>GG-Helpdesk exists from stage 5. Create a helpdesk person and give the group read rights:</p>
+<div class="cb"><span class="on">DC01 · helpdesk user + LAPS read permission</span><pre>New-ADUser -Name "Sam Taylor (Helpdesk)" -GivenName "Sam" -Surname "Taylor" -SamAccountName "helpdesk.sam" `
+  -UserPrincipalName "helpdesk.sam@contoso.edu" -Path "OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -AccountPassword (Read-Host -AsSecureString "Password") -Enabled $true
+Add-ADGroupMember "GG-Helpdesk" -Members "helpdesk.sam"
+Set-LapsADReadPasswordPermission -Identity "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -AllowedPrincipals "CONTOSO\GG-Helpdesk"
+Find-LapsADExtendedRights -Identity "OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p><code>Find-LapsADExtendedRights</code> lists who can read LAPS passwords on that OU: <b>Domain Admins</b> and <b>GG-Helpdesk</b>.</p>
+
+<h3>Step 3: the LAPS policy (GPO)</h3>
+<div class="cb"><span class="on">DC01 · create and link the GPO</span><pre>New-GPO -Name "LAPS Policy" | New-GPLink -Target "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p>Edit it in <code>gpmc.msc</code>: <i>Computer Configuration → Policies → Administrative Templates → System → LAPS</i>. Set:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Setting</th><th>Value</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td data-l="Setting">Configure password backup directory</td><td data-l="Value">Enabled → <b>Active Directory</b></td><td data-l="Why">Store the password on the computer object</td></tr>
+<tr><td data-l="Setting">Password Settings</td><td data-l="Value">Enabled. Complexity: large + small + numbers + specials. Length <b>20</b>. Age <b>30</b> days.</td><td data-l="Why">Long, random, rotated monthly</td></tr>
+<tr><td data-l="Setting">Post-authentication actions</td><td data-l="Value">Enabled. Grace period <b>1</b> hour (lab). Action: <b>Reset the password and logoff the managed account</b>.</td><td data-l="Why">A password that was used, and maybe seen, is thrown away</td></tr>
+<tr><td data-l="Setting">Do not allow password expiration time longer than required by policy</td><td data-l="Value">Enabled</td><td data-l="Why">Stops anyone extending the expiry</td></tr>
+<tr><td data-l="Setting">Name of administrator account to manage</td><td data-l="Value">Not configured</td><td data-l="Why">Manage the built-in Administrator (-500)</td></tr>
+</tbody></table></div>
+<p>In production a grace period of 8–24 hours is common, so helpdesk can finish longer jobs.</p>
+<div class="note"><p><b>Optional, more secure:</b> <i>Enable password encryption</i> stores the password encrypted in AD. By default only Domain Admins can then decrypt it, so also set <i>Configure authorized password decryptors</i> to <code>CONTOSO\GG-Helpdesk</code>.</p></div>
+
+<h3>Step 4: apply on the PC</h3>
+<div class="cb"><span class="on">LAB-PC01 (admin, e.g. as .\localadmin) · apply and process LAPS now</span><pre>gpupdate /force
+Invoke-LapsPolicyProcessing
+Get-WinEvent -LogName "Microsoft-Windows-LAPS/Operational" -MaxEvents 10 | Format-Table TimeCreated, Id, Message -Wrap</pre></div>
+<p>Look for messages saying the password was updated and backed up to Active Directory. Errors here usually mean the GPO didn't apply (check <code>gpresult /r /scope computer</code>) or the self-permission is missing.</p>
+
+<h3>Step 5: read the password</h3>
+<div class="cb"><span class="on">DC01 · as a Domain Admin</span><pre>Get-LapsADPassword -Identity "LAB-PC01" -AsPlainText</pre></div>
+<div class="out"><span class="on">Expected (values differ)</span><pre>ComputerName        : LAB-PC01
+DistinguishedName   : CN=LAB-PC01,OU=Lab-PCs,OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu
+Account             : Administrator
+Password            : 7k#Qe2…(20 characters)
+PasswordUpdateTime  : 03/12/2026 14:05:11
+ExpirationTimestamp : 02/01/2027 14:05:11
+Source              : CleartextPassword
+DecryptionStatus    : NotApplicable</pre></div>
+<p>With encryption turned on (see the note above), Source shows <code>EncryptedPassword</code> and DecryptionStatus shows <code>Success</code>.</p>
+<p>The GUI way: in <code>dsa.msc</code>, open the LAB-PC01 computer object. A <b>LAPS</b> tab shows the password, its expiry and an <b>Expire now</b> button.</p>
+<p>The temporary password you set in section 2 no longer works: LAPS replaced it.</p>
+
+<h3>Step 6: use it like helpdesk would</h3>
+<ol>
+<li>Sign in to LAB-PC01 as Alex.</li>
+<li>Run <code>Start-Process powershell -Verb RunAs</code>, enter <code>.\Administrator</code> and the LAPS password.</li>
+<li>Do something "admin", then close the window.</li>
+<li>After the 1-hour grace period, LAPS sets a new password and signs the Administrator session out.</li>
+</ol>
+<div class="cb"><span class="on">DC01 · an hour later, PasswordUpdateTime has moved</span><pre>Get-LapsADPassword -Identity "LAB-PC01" -AsPlainText | Select-Object Password, PasswordUpdateTime</pre></div>
+
+<h3>Step 7: who can read it?</h3>
+<p>LAB-PC01 has the LAPS PowerShell module built in. Sign in there as <code>helpdesk.sam@contoso.edu</code>:</p>
+<div class="cb"><span class="on">LAB-PC01 (as helpdesk.sam) · allowed</span><pre>Get-LapsADPassword -Identity "LAB-PC01" -AsPlainText</pre></div>
+<p>The password is shown. Sign out, sign in as Alex, run the same command: no password is returned (or you get an access error). That's the permission from Step 2 working.</p>
+
+<h3>Force a new password</h3>
+<div class="cb"><span class="on">DC01 · expire it now; the PC changes it at its next policy cycle</span><pre>Set-LapsADPasswordExpirationTime -Identity "LAB-PC01"</pre></div>
+<div class="cb"><span class="on">LAB-PC01 (admin) · or change it immediately from the PC</span><pre>Reset-LapsPassword</pre></div>
+
+<h2>5. Alternative: a named helpdesk admin group</h2>
+<p>A shared <code>.\Administrator</code> can't tell you <b>who</b> elevated. Many organisations also give helpdesk their own admin accounts that work only on workstations.</p>
+<div class="cb"><span class="on">DC01 · workstation admin group and an admin account for Sam</span><pre>New-ADGroup -Name "GG-Workstation-Admins" -GroupScope Global -GroupCategory Security -Path "OU=Groups,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+New-ADUser -Name "adm-ws-sam" -SamAccountName "adm-ws-sam" -UserPrincipalName "adm-ws-sam@contoso.edu" `
+  -Path "OU=Admins,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -AccountPassword (Read-Host -AsSecureString "Password") -Enabled $true
+Add-ADGroupMember "GG-Workstation-Admins" -Members "adm-ws-sam"
+New-GPO -Name "Workstation Local Admins" | New-GPLink -Target "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p>Edit <b>Workstation Local Admins</b>: <i>Computer Configuration → Preferences → Control Panel Settings → Local Users and Groups</i> → New → <b>Local Group</b>. Action <b>Update</b>, Group name <b>Administrators (built-in)</b>, Members → Add <code>CONTOSO\GG-Workstation-Admins</code>. OK.</p>
+<div class="cb"><span class="on">LAB-PC01 · after gpupdate /force and a restart</span><pre>Get-LocalGroupMember -Group "Administrators"</pre></div>
+<p>The group is now listed. At a UAC prompt, Sam types <code>CONTOSO\adm-ws-sam</code>. The PC's Security log records that account, so you know who it was.</p>
+<div class="note warn"><p>Keep <code>adm-ws-</code> accounts out of Domain Admins. If a PC they used is compromised, the attacker gets workstation admin, not the domain.</p></div>
+
+<h2>6. Optional: no elevation at all on student labs</h2>
+<p>On lab PCs, students should never even see a credential prompt.</p>
+<div class="cb"><span class="on">DC01 · automatically deny elevation requests for standard users on Lab-PCs</span><pre>Set-GPRegistryValue -Name "Lab-PCs Baseline" -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System" `
+  -ValueName "ConsentPromptBehaviorUser" -Type DWord -Value 0</pre></div>
+<p>Value <code>0</code> = automatically deny, <code>3</code> = prompt for credentials (default). In the GUI it's <i>Security Options → User Account Control: Behavior of the elevation prompt for standard users</i>. The trade-off: helpdesk can't elevate over the shoulder on these PCs either; they sign in with their admin account or use deployment tools.</p>
+
+<h2>7. The long-term answer</h2>
+<p>Typing passwords for every install doesn't scale to hundreds of PCs. Software should arrive without anyone elevating:</p>
+<ul>
+<li><b>GPO Software Installation:</b> assign an MSI to an OU; it installs at boot.</li>
+<li><b>Intune + Company Portal</b> (stage 10): users pick approved apps; they install as SYSTEM.</li>
+<li><b>Configuration Manager</b>: on-premises, with Software Center.</li>
+<li><b>Endpoint Privilege Management</b>: lets a user elevate one approved app without a password.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td data-l="Problem">No LAPS folder in the GPO editor</td><td data-l="Fix">Edit the GPO on DC01 (Server 2025 has the templates). Older tools need the LAPS ADMX from a current Windows build.</td></tr>
+<tr><td data-l="Problem"><code>Get-LapsADPassword</code> shows no password</td><td data-l="Fix">The PC hasn't backed up yet (check its LAPS event log), or you lack read permission, or encryption is on and you're not an authorised decryptor.</td></tr>
+<tr><td data-l="Problem">LAPS log says access denied writing to AD</td><td data-l="Fix"><code>Set-LapsADComputerSelfPermission</code> wasn't run on an OU above the computer.</td></tr>
+<tr><td data-l="Problem">.\Administrator says "account is disabled"</td><td data-l="Fix">LAPS manages the password, not the enabled state. Enable it (section 2), or by GPO in production.</td></tr>
+<tr><td data-l="Problem">App installed but Alex can't see it</td><td data-l="Fix">It was a per-user install into the Administrator profile. Use the machine-wide installer.</td></tr>
+</tbody></table></div>
+
+<h2>Self-check</h2>
+<details class="q"><summary>What's the difference between .\Administrator and Administrator on a domain PC?</summary><div><code>.\Administrator</code> is the local account in the PC's SAM. A bare <code>Administrator</code> is usually resolved as the domain account CONTOSO\Administrator.</div></details>
+<details class="q"><summary>Why can't the elevated installer see S:?</summary><div>It runs as a different user in a different logon session; S: belongs to Alex's session.</div></details>
+<details class="q"><summary>What makes pass-the-hash spread across PCs?</summary><div>Every PC having the same local admin password, so the same hash works everywhere.</div></details>
+<details class="q"><summary>Where does LAPS store the password?</summary><div>In attributes on that PC's own computer object in AD.</div></details>
+<details class="q"><summary>What do post-authentication actions do?</summary><div>After the managed account is used, LAPS waits the grace period, then resets the password (and signs the account out), so a seen password stops working.</div></details>
+<details class="q"><summary>Why might you prefer CONTOSO\adm-ws-sam over .\Administrator?</summary><div>It's personal and auditable, and can be removed when Sam leaves, without touching any PC.</div></details>
+
+</div></main>
+
+<nav class="band"><div class="wrap pager"><a href="stage-6.html"><small>Previous · Stage 6</small><b>← Clients and Group Policy</b></a><a class="next" href="stage-8.html"><small>Next · Stage 8</small><b>Secure, back up, operate →</b></a></div></nav>
+<script src="tut.js"></script>
+</body>
+</html>

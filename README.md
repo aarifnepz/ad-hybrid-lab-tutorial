@@ -8,6 +8,10 @@ All names, domains, IP addresses and phone numbers belong to a fictional **Conto
 
 Open `index.html` in a browser, or the published GitHub Pages site. The home page shows the 10-stage learning path; each stage has its own tutorial page with a stage sidebar, an "On this page" outline, and a button to mark it complete (progress is stored in your browser only). Everything works offline except the web fonts.
 
+## Analytics and search
+
+The live site counts page visits and "mark complete" clicks anonymously with [GoatCounter](https://www.goatcounter.com) (no cookies, no personal data). The counter address is the `GOATCOUNTER` setting at the top of `assets/site.js`; leave it empty to turn counting off. Nothing is counted when you open the files locally. `sitemap.xml` lists every page in every language for search engines.
+
 **Live site:** https://aarifnepz.github.io/ad-hybrid-lab-tutorial/
 
 ## Languages

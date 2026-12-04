@@ -10,7 +10,9 @@ Open `index.html` in a browser, or the published GitHub Pages site. The home pag
 
 ## Analytics and search
 
-The live site counts page visits and "mark complete" clicks anonymously with [GoatCounter](https://www.goatcounter.com) (no cookies, no personal data). The counter address is the `GOATCOUNTER` setting at the top of `assets/site.js`; leave it empty to turn counting off. Nothing is counted when you open the files locally. `sitemap.xml` lists every page in every language for search engines.
+The live site counts page visits and "mark complete" clicks anonymously with [GoatCounter](https://www.goatcounter.com) (no cookies, no personal data). The counter address is the `GOATCOUNTER` setting at the top of `assets/site.js`; leave it empty to turn counting off. Nothing is counted when you open the files locally.
+
+The home page and stage pages also show public totals from GoatCounter (visitors, how many marked each stage complete, how many finished all 10 stages). Each number stays hidden until it reaches 10 (`SHOW_FROM` in `assets/site.js`), and GoatCounter refreshes the totals every few hours. `sitemap.xml` lists every page in every language for search engines.
 
 **Live site:** https://aarifnepz.github.io/ad-hybrid-lab-tutorial/
 

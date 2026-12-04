@@ -3,14 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stage 8 Secure and Operate</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tut.css">
+<title>Stage 8: Secure, back up, operate · AD Hybrid Lab</title>
+<meta name="description" content="A working domain isn&#x27;t finished until it&#x27;s protected, recoverable and watched. You separate admin accounts, keep Domain Admins off workstations, turn on the Recycle Bin and auditing, harden the DCs, take real backups and build a weekly health check.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stage 8: Secure, back up, operate · AD Hybrid Lab">
+<meta property="og:description" content="A working domain isn&#x27;t finished until it&#x27;s protected, recoverable and watched. You separate admin accounts, keep Domain Admins off workstations, turn on the Recycle Bin and auditing, harden the DCs, take real backups and build a weekly health check.">
+<meta name="theme-color" content="#0f1419">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-<nav class="band crumb"><div class="wrap"><a href="stage-7.html">← Stage 7</a><a href="index.html#path">Learning path</a><a href="stage-9.html">Stage 9 →</a></div></nav>
-
-<header class="band hero"><div class="wrap">
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#path" aria-current="page">Learning path</a><a href="reference.html">Reference</a></nav>
+<button class="themebtn" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Learning path"><h2>Learning path</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8" aria-current="page"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Course home</a><a href="reference.html">Reference chapters</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#path">Learning path</a><span>/</span><span>Stage 8</span></nav>
+<details class="mobile-stages"><summary>All 10 stages</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8" aria-current="page"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol></details>
+<header class="stage-hero">
 <span class="stagenum">Stage 8 of 10</span>
 <h1>Secure, back up, operate</h1>
 <p class="lede">A working domain isn't finished until it's protected, recoverable and watched. You separate admin accounts, keep Domain Admins off workstations, turn on the Recycle Bin and auditing, harden the DCs, take real backups and build a weekly health check.</p>
@@ -20,11 +38,10 @@
 <div><b>Machines</b>DC01, DC02, LAB-PC01</div>
 </div>
 <div class="ready"><b>Ready when</b> you can delete a user and get it back with all its groups using <code>Restore-ADObject</code>, a scheduled system state backup exists on DC01, Domain Admins can't sign in to LAB-PC01, and you can find who was added to Domain Admins in the Security log.</div>
-</div></header>
+</header>
+<article class="doc">
 
-<main class="band"><div class="wrap">
-
-<h2>1. How domains really get compromised</h2>
+<h2 id="1-how-domains-really-get-compromised">1. How domains really get compromised</h2>
 <p>When you sign in to a machine (at the keyboard or by Remote Desktop), Windows keeps material in memory that proves who you are, so you aren't asked again. Anyone who gets admin on that machine can take it. So the question is always: <b>which machines have I typed powerful credentials into?</b></p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Tier</th><th>Contains</th><th>Admins of this tier…</th></tr></thead>
@@ -35,7 +52,7 @@
 </tbody></table></div>
 <p>A lab PC used by thousands of students is the least trusted machine you own. A Domain Admin signing in there is how a student exploit becomes a university-wide incident.</p>
 
-<h2>2. Separate admin accounts</h2>
+<h2 id="2-separate-admin-accounts">2. Separate admin accounts</h2>
 <div class="cb"><span class="on">DC01 · Alex's admin identity, separate from his daily account</span><pre>New-ADUser -Name "adm-alex.morgan" -SamAccountName "adm-alex.morgan" -UserPrincipalName "adm-alex.morgan@ad.contoso.edu" `
   -Path "OU=Admins,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Description "Tier 0 admin account for Alex Morgan" `
   -AccountPassword (Read-Host -AsSecureString "Long password") -Enabled $true
@@ -70,7 +87,7 @@ Get-ADGroupMember "Domain Admins" | Select-Object Name</pre></div>
 <li>Its use should be rare enough that every sign-in is worth investigating (you'll be able to see that after section 4).</li>
 </ul>
 
-<h2>3. The AD Recycle Bin</h2>
+<h2 id="3-the-ad-recycle-bin">3. The AD Recycle Bin</h2>
 <p>Without the Recycle Bin, a deleted object becomes a <b>tombstone</b> that has lost most of its attributes, including group memberships. With it, a deleted object keeps everything for 180 days and comes back whole.</p>
 <div class="cb"><span class="on">DC01 · enable (one-way, safe)</span><pre>Enable-ADOptionalFeature "Recycle Bin Feature" -Scope ForestOrConfigurationSet -Target "ad.contoso.edu" -Confirm:$false
 Get-ADOptionalFeature "Recycle Bin Feature" | Select-Object Name, EnabledScopes</pre></div>
@@ -87,7 +104,7 @@ Get-ADUser "del.test" -Properties MemberOf | Select-Object Name, DistinguishedNa
 <p>It's back in OU=Students, still in GG-Students. GUI way: <code>dsac.exe</code> → the domain → <b>Deleted Objects</b> → right-click → <i>Restore</i>.</p>
 <div class="note"><p>If a whole OU was deleted, restore the <b>OU first</b>, then the objects inside it (filter on <code>LastKnownParent</code>). Clean up: <code>Remove-ADUser del.test -Confirm:$false</code>.</p></div>
 
-<h2>4. Auditing: know who changed what</h2>
+<h2 id="4-auditing-know-who-changed-what">4. Auditing: know who changed what</h2>
 <p>By default DCs log little. Turn on the categories that matter, in the <b>Default Domain Controllers Policy</b>:</p>
 <p><i>Computer Configuration → Policies → Windows Settings → Security Settings → Advanced Audit Policy Configuration → Audit Policies</i></p>
 <div class="scroll"><table class="stack">
@@ -115,7 +132,7 @@ Remove-ADGroupMember "Domain Admins" -Members "helpdesk.sam" -Confirm:$false</pr
   Select-Object TimeCreated, @{n='User';e={$_.Properties[0].Value}}, @{n='CallerComputer';e={$_.Properties[1].Value}}</pre></div>
 <p>To produce one, sign in to LAB-PC01 with a student account and a wrong password 10 times. Unlock with <code>Unlock-ADAccount 2021001002</code>.</p>
 
-<h2>5. Harden the domain controllers</h2>
+<h2 id="5-harden-the-domain-controllers">5. Harden the domain controllers</h2>
 <div class="cb"><span class="on">DC01 · print spooler off on both DCs (they never print)</span><pre>Invoke-Command -ComputerName DC01, DC02 -ScriptBlock {
   Stop-Service Spooler -Force
   Set-Service Spooler -StartupType Disabled
@@ -135,7 +152,7 @@ Remove-ADGroupMember "Domain Admins" -Members "helpdesk.sam" -Confirm:$false</pr
 <li>The <b>krbtgt</b> password should be changed periodically (twice, hours apart) and after any suspected compromise. Microsoft publishes a script for it; read about it before you ever do it in production.</li>
 </ul>
 
-<h2>6. Backups that actually restore</h2>
+<h2 id="6-backups-that-actually-restore">6. Backups that actually restore</h2>
 <h3>Give DC01 a backup disk</h3>
 <div class="cb"><span class="on">HOST · add a 40 GB disk to DC01</span><pre>New-VHD -Path C:\Hyper-V\DC01-Backup.vhdx -SizeBytes 40GB -Dynamic | Out-Null
 Add-VMHardDiskDrive -VMName DC01 -Path C:\Hyper-V\DC01-Backup.vhdx</pre></div>
@@ -177,7 +194,7 @@ bcdedit /deletevalue safeboot
 Restart-Computer</pre></div>
 <p>After it boots, <code>repadmin /showrepl</code> shows DC02 pulling everything it missed from DC01.</p>
 
-<h2>7. Operating AD week to week</h2>
+<h2 id="7-operating-ad-week-to-week">7. Operating AD week to week</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Task</th><th>Command</th></tr></thead>
 <tbody>
@@ -211,10 +228,10 @@ wbadmin get versions | Select-Object -Last 8</pre></div>
 & C:\Scripts\Weekly-ADCheck.ps1 | Tee-Object -FilePath "C:\Scripts\Reports\ad-check-$(Get-Date -Format yyyyMMdd).txt"</pre></div>
 <p><code>LastLogonDate</code> can lag up to 14 days behind reality by design, so use it for "inactive for months", not "was here yesterday".</p>
 
-<h2>8. Checkpoint</h2>
+<h2 id="8-checkpoint">8. Checkpoint</h2>
 <div class="cb"><span class="on">HOST · the VM is still called CLIENT01 in Hyper-V, even though Windows calls itself LAB-PC01</span><pre>Checkpoint-VM -Name DC01, DC02, CLIENT01 -SnapshotName "Secured and backed up"</pre></div>
 
-<h2>Troubleshooting</h2>
+<h2 id="troubleshooting">Troubleshooting</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
 <tbody>
@@ -225,7 +242,7 @@ wbadmin get versions | Select-Object -Last 8</pre></div>
 <tr><td data-l="Problem">No 4728 events</td><td data-l="Fix">The audit GPO hasn't applied: <code>gpupdate /force</code> on the DC, then <code>auditpol /get /category:*</code>.</td></tr>
 </tbody></table></div>
 
-<h2>Self-check</h2>
+<h2 id="self-check">Self-check</h2>
 <details class="q"><summary>Why does Alex have two accounts?</summary><div>His daily account is exposed to email, the web and many PCs. His admin account is used only on Tier 0 machines, so stealing the daily one doesn't give domain control.</div></details>
 <details class="q"><summary>What does the Recycle Bin keep that a plain tombstone loses?</summary><div>All attributes, including group memberships, for the deleted-object lifetime (180 days by default).</div></details>
 <details class="q"><summary>Which event ID shows someone was added to Domain Admins?</summary><div>4728 (member added to a security-enabled global group) on the DC that made the change.</div></details>
@@ -233,9 +250,16 @@ wbadmin get versions | Select-Object -Last 8</pre></div>
 <details class="q"><summary>Why is a 200-day-old DC backup dangerous?</summary><div>It's older than the tombstone lifetime and could reintroduce objects other DCs have already purged.</div></details>
 <details class="q"><summary>Non-authoritative vs authoritative restore?</summary><div>Non-authoritative: the restored DC catches up from partners. Authoritative: marked objects from the backup overwrite the other DCs' copies.</div></details>
 
-</div></main>
-
-<nav class="band"><div class="wrap pager"><a href="stage-7.html"><small>Previous · Stage 7</small><b>← Local admin, UAC and LAPS</b></a><a class="next" href="stage-9.html"><small>Next · Stage 9</small><b>Microsoft 365 hybrid →</b></a></div></nav>
-<script src="tut.js"></script>
+</article>
+<div class="complete"><p>Passed the "Ready when" check?</p><button class="btn" id="mark-done" data-n="8" type="button" aria-pressed="false">Mark stage 8 complete</button></div>
+<nav class="pager" aria-label="Previous and next stage"><a href="stage-7.html"><small>Previous · Stage 7</small><b>← Local admin, UAC and LAPS</b></a><a class="next" href="stage-9.html"><small>Next · Stage 9</small><b>Microsoft 365 hybrid →</b></a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University and every name, domain, IP address and phone number in this course are fictional. Not affiliated with or endorsed by Microsoft. Commands target Windows Server 2025, Windows 11 and Microsoft Entra.</p>
+<p>Made by <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

@@ -3,14 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stage 2 Build the Lab</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tut.css">
+<title>Stage 2: Build the lab · AD Hybrid Lab</title>
+<meta name="description" content="You create a private virtual network on your PC with Hyper-V, build four virtual machines, install Windows Server on the first one and prepare it to become a domain controller. Nothing here touches any real network.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stage 2: Build the lab · AD Hybrid Lab">
+<meta property="og:description" content="You create a private virtual network on your PC with Hyper-V, build four virtual machines, install Windows Server on the first one and prepare it to become a domain controller. Nothing here touches any real network.">
+<meta name="theme-color" content="#0f1419">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-<nav class="band crumb"><div class="wrap"><a href="stage-1.html">← Stage 1</a><a href="index.html#path">Learning path</a><a href="stage-3.html">Stage 3 →</a></div></nav>
-
-<header class="band hero"><div class="wrap">
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#path" aria-current="page">Learning path</a><a href="reference.html">Reference</a></nav>
+<button class="themebtn" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Learning path"><h2>Learning path</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2" aria-current="page"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Course home</a><a href="reference.html">Reference chapters</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#path">Learning path</a><span>/</span><span>Stage 2</span></nav>
+<details class="mobile-stages"><summary>All 10 stages</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2" aria-current="page"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol></details>
+<header class="stage-hero">
 <span class="stagenum">Stage 2 of 10</span>
 <h1>Build the lab</h1>
 <p class="lede">You create a private virtual network on your PC with Hyper-V, build four virtual machines, install Windows Server on the first one and prepare it to become a domain controller. Nothing here touches any real network.</p>
@@ -20,13 +38,12 @@
 <div><b>You need</b>16 GB RAM or more, ~150 GB free disk, local admin on your PC</div>
 </div>
 <div class="ready"><b>Ready when</b> DC01 is running Windows Server with a static IP of 10.10.10.10, the name DC01, your time zone, all updates, and a checkpoint you can roll back to.</div>
-</div></header>
-
-<main class="band"><div class="wrap">
+</header>
+<article class="doc">
 
 <div class="note warn"><p><b>Work laptop?</b> Enabling Hyper-V needs admin rights and can conflict with corporate security tools or other virtualisation software. Ask IT first, or use a personal PC. Everything in this guide runs on Windows 11 Pro or Enterprise; Home edition has no Hyper-V.</p></div>
 
-<h2>1. The concepts you're about to build</h2>
+<h2 id="1-the-concepts-you-re-about-to-build">1. The concepts you're about to build</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Term</th><th>Meaning</th><th>In your lab</th></tr></thead>
 <tbody>
@@ -38,7 +55,7 @@
 <tr><td data-l="Term"><b>Global Catalog</b></td><td data-l="Meaning">A DC that also holds a partial copy of every domain in the forest, for searches and logon</td><td data-l="Lab">Both DCs</td></tr>
 </tbody></table></div>
 
-<h2>2. The lab plan</h2>
+<h2 id="2-the-lab-plan">2. The lab plan</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>VM</th><th>OS</th><th>IP</th><th>RAM</th><th>Role</th></tr></thead>
 <tbody>
@@ -49,14 +66,14 @@
 </tbody></table></div>
 <p>Network: <code>10.10.10.0/24</code>, gateway <code>10.10.10.1</code> (your PC's virtual NAT adapter). You don't have to build all four today; DC01 is enough for stage 3. Dynamic memory lets the VMs start at less RAM than the table.</p>
 
-<h2>3. Check your PC</h2>
+<h2 id="3-check-your-pc">3. Check your PC</h2>
 <div class="cb"><span class="on">HOST (normal PowerShell) · RAM, disk, virtualisation support</span><pre>[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
 Get-PSDrive C | Select-Object @{n='FreeGB';e={[math]::Round($_.Free/1GB)}}
 (Get-CimInstance Win32_Processor).VirtualizationFirmwareEnabled
 (Get-CimInstance Win32_OperatingSystem).Caption</pre></div>
 <p>You want 16 or more GB, 150 or more GB free, <code>True</code> for virtualisation (if it says <code>False</code>, enable Intel VT-x / AMD-V in the BIOS) and a Pro or Enterprise edition. If Hyper-V is already on, the virtualisation line may show <code>False</code>; that's normal.</p>
 
-<h2>4. Enable Hyper-V</h2>
+<h2 id="4-enable-hyper-v">4. Enable Hyper-V</h2>
 <div class="cb"><span class="on">HOST (admin PowerShell) · enable Hyper-V, then reboot</span><pre>Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All</pre></div>
 <p>Answer <b>Y</b> to the restart prompt. After the reboot:</p>
 <div class="cb"><span class="on">HOST · confirm</span><pre>Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V | Select-Object FeatureName, State
@@ -65,7 +82,7 @@ Get-Command -Module Hyper-V | Measure-Object</pre></div>
 -----------       -----
 Microsoft-Hyper-V Enabled</pre></div>
 
-<h2>5. Create the lab network</h2>
+<h2 id="5-create-the-lab-network">5. Create the lab network</h2>
 <p>Hyper-V has three kinds of virtual switch:</p>
 <ul>
 <li><b>External:</b> VMs sit on your real network. Bad idea here: your DHCP server would hand out addresses to real devices.</li>
@@ -82,7 +99,7 @@ New-NetNat -Name "LabNAT" -InternalIPInterfaceAddressPrefix 10.10.10.0/24</pre><
 <li><code>Get-NetIPAddress -InterfaceAlias "vEthernet (LabNAT)" -AddressFamily IPv4</code> shows 10.10.10.1.</li>
 </ul></div>
 
-<h2>6. Download the ISOs</h2>
+<h2 id="6-download-the-isos">6. Download the ISOs</h2>
 <p>From the <b>Microsoft Evaluation Center</b> (search for it), download:</p>
 <ul>
 <li><b>Windows Server 2025</b> evaluation, ISO, English (180 days, free)</li>
@@ -91,7 +108,7 @@ New-NetNat -Name "LabNAT" -InternalIPInterfaceAddressPrefix 10.10.10.0/24</pre><
 <div class="cb"><span class="on">HOST · folders for ISOs and virtual disks</span><pre>New-Item -ItemType Directory -Force C:\ISO, C:\Hyper-V | Out-Null</pre></div>
 <p>Save the ISOs as <code>C:\ISO\WindowsServer2025.iso</code> and <code>C:\ISO\Windows11.iso</code> (rename them after download).</p>
 
-<h2>7. Create the virtual machines</h2>
+<h2 id="7-create-the-virtual-machines">7. Create the virtual machines</h2>
 <div class="cb"><span class="on">HOST (admin) · create all four VMs</span><pre>$vms = @(
   @{ Name = 'DC01';     Iso = 'C:\ISO\WindowsServer2025.iso'; Dc = $true  },
   @{ Name = 'DC02';     Iso = 'C:\ISO\WindowsServer2025.iso'; Dc = $true  },
@@ -116,7 +133,7 @@ Get-VM | Format-Table Name, State, MemoryStartup, Generation</pre></div>
 <p><b>Time Synchronization is disabled on DCs</b> because the PDC Emulator will get time from the internet (stage 3), and other DCs from it. If Hyper-V also pushes your PC's clock, two sources fight and Kerberos can break.</p>
 </div>
 
-<h2>8. Install Windows Server on DC01</h2>
+<h2 id="8-install-windows-server-on-dc01">8. Install Windows Server on DC01</h2>
 <div class="cb"><span class="on">HOST · start DC01 and open its console</span><pre>Start-VM DC01
 vmconnect.exe localhost DC01</pre></div>
 <ol>
@@ -130,7 +147,7 @@ vmconnect.exe localhost DC01</pre></div>
 </ol>
 <div class="note"><p>When asked, accept <b>Enhanced Session</b>. It gives clipboard copy-paste between your PC and the VM, so you can paste commands from this guide.</p></div>
 
-<h2>9. Prepare DC01</h2>
+<h2 id="9-prepare-dc01">9. Prepare DC01</h2>
 <p>A DC needs a fixed address, its final name and the correct time <b>before</b> promotion. Renaming a DC afterwards is possible but messy.</p>
 <div class="cb"><span class="on">DC01 (admin PowerShell) · find the adapter name first</span><pre>Get-NetAdapter</pre></div>
 <p>It's usually <code>Ethernet</code>. If yours differs, use your name in the next block.</p>
@@ -152,7 +169,7 @@ ComputerName      TcpTestSucceeded
 ------------      ----------------
 www.microsoft.com             True</pre></div>
 
-<h2>10. Updates and a checkpoint</h2>
+<h2 id="10-updates-and-a-checkpoint">10. Updates and a checkpoint</h2>
 <ol>
 <li>Open <b>Settings → Windows Update</b> (or run <code>sconfig</code> and choose option 6). Install everything, reboot, repeat until nothing is left.</li>
 <li>Shut down DC01 cleanly and take a checkpoint from your PC:</li>
@@ -163,14 +180,14 @@ Start-VM DC01
 Get-VMSnapshot -VMName DC01</pre></div>
 <div class="note warn"><p>Checkpoints are a learning safety net. In production you never restore a DC from a checkpoint: an old copy rejoining the domain causes replication damage called a <b>USN rollback</b>. In stage 8 you learn proper backups.</p></div>
 
-<h2>Optional now: prepare the other VMs</h2>
+<h2 id="optional-now-prepare-the-other-vms">Optional now: prepare the other VMs</h2>
 <p>You can install Windows Server on DC02 and SYNC01 now, or wait for their stages. If you do it now, only set their IP, name and time zone; don't join them to anything.</p>
 <div class="cb"><span class="on">DC02 · prep (DNS points at DC01, which matters in stage 4)</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.11 -PrefixLength 24 -DefaultGateway 10.10.10.1
 Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10
 Set-TimeZone -Id "UTC"   # or your own zone: Get-TimeZone -ListAvailable
 Rename-Computer -NewName DC02 -Restart</pre></div>
 
-<h2>Troubleshooting</h2>
+<h2 id="troubleshooting">Troubleshooting</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
 <tbody>
@@ -182,15 +199,22 @@ Rename-Computer -NewName DC02 -Restart</pre></div>
 <tr><td data-l="Problem">Windows 11 says the PC can't run it</td><td data-l="Fix">Run the TPM commands above while the VM is off. Give it 4 GB RAM and 2 CPUs.</td></tr>
 </tbody></table></div>
 
-<h2>Self-check</h2>
+<h2 id="self-check">Self-check</h2>
 <details class="q"><summary>Why an Internal switch with NAT instead of External?</summary><div>External puts the VMs on your real network, where your lab DHCP and DNS would interfere with real devices. Internal + NAT keeps the lab isolated but still gives internet access.</div></details>
 <details class="q"><summary>Why is Hyper-V time sync turned off on the DCs?</summary><div>DCs follow the domain time hierarchy with the PDC Emulator at the top. A second time source from the host can fight it and break Kerberos.</div></details>
 <details class="q"><summary>Why set the name and IP before promotion?</summary><div>The DC's name and address are written into DNS and AD during promotion. Changing them later is possible but error-prone.</div></details>
 <details class="q"><summary>Can you restore a production DC from a checkpoint?</summary><div>No. It causes USN rollback and replication damage. Use system state backups instead.</div></details>
 
-</div></main>
-
-<nav class="band"><div class="wrap pager"><a href="stage-1.html"><small>Previous · Stage 1</small><b>← Foundations</b></a><a class="next" href="stage-3.html"><small>Next · Stage 3</small><b>Your first domain controller →</b></a></div></nav>
-<script src="tut.js"></script>
+</article>
+<div class="complete"><p>Passed the "Ready when" check?</p><button class="btn" id="mark-done" data-n="2" type="button" aria-pressed="false">Mark stage 2 complete</button></div>
+<nav class="pager" aria-label="Previous and next stage"><a href="stage-1.html"><small>Previous · Stage 1</small><b>← Foundations</b></a><a class="next" href="stage-3.html"><small>Next · Stage 3</small><b>Your first domain controller →</b></a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University and every name, domain, IP address and phone number in this course are fictional. Not affiliated with or endorsed by Microsoft. Commands target Windows Server 2025, Windows 11 and Microsoft Entra.</p>
+<p>Made by <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

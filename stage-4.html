@@ -3,14 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stage 4 Redundancy</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tut.css">
+<title>Stage 4: Redundancy · AD Hybrid Lab</title>
+<meta name="description" content="One domain controller is a single point of failure: if it dies, nobody can sign in. In this stage you add DHCP, a second DC that replicates everything from the first, and sites that tell computers which DC is closest.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stage 4: Redundancy · AD Hybrid Lab">
+<meta property="og:description" content="One domain controller is a single point of failure: if it dies, nobody can sign in. In this stage you add DHCP, a second DC that replicates everything from the first, and sites that tell computers which DC is closest.">
+<meta name="theme-color" content="#0f1419">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('adlab-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-<nav class="band crumb"><div class="wrap"><a href="stage-3.html">← Stage 3</a><a href="index.html#path">Learning path</a><a href="stage-5.html">Stage 5 →</a></div></nav>
-
-<header class="band hero"><div class="wrap">
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1419"/><path d="M16 10v5M9 15h14M9 15v5M23 15v5" stroke="#ffd84a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.3" fill="#ffd84a"/><circle cx="9" cy="22.5" r="3.3" fill="#ffd84a"/><circle cx="23" cy="22.5" r="3.3" fill="#ffd84a"/></svg><span>AD Hybrid Lab</span></a>
+<nav class="navlinks" aria-label="Main"><a href="index.html#path" aria-current="page">Learning path</a><a href="reference.html">Reference</a></nav>
+<button class="themebtn" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="page">
+<aside class="side" aria-label="Learning path"><h2>Learning path</h2><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4" aria-current="page"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol>
+<div class="sidelinks"><a href="index.html">Course home</a><a href="reference.html">Reference chapters</a></div></aside>
+<main class="content" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#path">Learning path</a><span>/</span><span>Stage 4</span></nav>
+<details class="mobile-stages"><summary>All 10 stages</summary><ol class="stagelist"><li><a href="stage-1.html" data-stage-link="1"><span class="n">1</span><span><span class="t">Foundations</span><small>About 1 week</small></span></a></li><li><a href="stage-2.html" data-stage-link="2"><span class="n">2</span><span><span class="t">Build the lab</span><small>About 1 day</small></span></a></li><li><a href="stage-3.html" data-stage-link="3"><span class="n">3</span><span><span class="t">Your first domain controller</span><small>2–3 days</small></span></a></li><li><a href="stage-4.html" data-stage-link="4" aria-current="page"><span class="n">4</span><span><span class="t">Redundancy</span><small>2–3 days</small></span></a></li><li><a href="stage-5.html" data-stage-link="5"><span class="n">5</span><span><span class="t">Directory objects</span><small>3–4 days</small></span></a></li><li><a href="stage-6.html" data-stage-link="6"><span class="n">6</span><span><span class="t">Clients and Group Policy</span><small>3–4 days</small></span></a></li><li><a href="stage-7.html" data-stage-link="7"><span class="n">7</span><span><span class="t">Local admin, UAC and LAPS</span><small>About 2 days</small></span></a></li><li><a href="stage-8.html" data-stage-link="8"><span class="n">8</span><span><span class="t">Secure, back up, operate</span><small>2–3 days</small></span></a></li><li><a href="stage-9.html" data-stage-link="9"><span class="n">9</span><span><span class="t">Microsoft 365 hybrid</span><small>1–2 weeks</small></span></a></li><li><a href="stage-10.html" data-stage-link="10"><span class="n">10</span><span><span class="t">What comes next</span><small>2–4 weeks</small></span></a></li></ol></details>
+<header class="stage-hero">
 <span class="stagenum">Stage 4 of 10</span>
 <h1>Redundancy</h1>
 <p class="lede">One domain controller is a single point of failure: if it dies, nobody can sign in. In this stage you add DHCP, a second DC that replicates everything from the first, and sites that tell computers which DC is closest.</p>
@@ -20,11 +38,10 @@
 <div><b>Starts from</b>Healthy DC01 from stage 3, DC02 with Windows Server installed</div>
 </div>
 <div class="ready"><b>Ready when</b> <code>repadmin /replsummary</code> shows 0 failures, a user created on DC01 appears on DC02 within a minute, both DCs answer DNS, and the DHCP scope is active.</div>
-</div></header>
+</header>
+<article class="doc">
 
-<main class="band"><div class="wrap">
-
-<h2>1. DHCP on DC01</h2>
+<h2 id="1-dhcp-on-dc01">1. DHCP on DC01</h2>
 <p>Servers get static addresses, but lab PCs (and every student lab PC on a campus) get theirs from DHCP. In a domain, a DHCP server must be <b>authorised</b> in AD before it hands out anything. This stops someone plugging in a rogue Windows DHCP server.</p>
 <div class="cb"><span class="on">DC01 · install, finish post-install, authorise</span><pre>Install-WindowsFeature DHCP -IncludeManagementTools
 netsh dhcp add securitygroups
@@ -46,7 +63,7 @@ Set-DhcpServerv4DnsSetting -ScopeId 10.10.10.0 -DynamicUpdates Always -DeleteDns
 </ul></div>
 <p>You'll see a real lease in stage 6 when CLIENT01 boots: <code>Get-DhcpServerv4Lease -ScopeId 10.10.10.0</code>.</p>
 
-<h2>2. Prepare DC02</h2>
+<h2 id="2-prepare-dc02">2. Prepare DC02</h2>
 <p>If you didn't in stage 2, install Windows Server 2025 (Desktop Experience) on DC02, then:</p>
 <div class="cb"><span class="on">DC02 · static IP, DNS pointing at DC01, time zone, name</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.11 -PrefixLength 24 -DefaultGateway 10.10.10.1
 Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10
@@ -61,7 +78,7 @@ Test-NetConnection dc01.ad.contoso.edu -Port 389</pre></div>
 <div class="cb"><span class="on">DC02 · join as a member server first</span><pre>Add-Computer -DomainName "ad.contoso.edu" -Credential (Get-Credential "CONTOSO\Administrator") -Restart</pre></div>
 <p>After the restart, sign in as <code>CONTOSO\Administrator</code>. On DC01, <code>Get-ADComputer DC02</code> now finds it in the <b>Computers</b> container.</p>
 
-<h2>3. Promote DC02</h2>
+<h2 id="3-promote-dc02">3. Promote DC02</h2>
 <div class="cb"><span class="on">DC02 · install role, dry run, promote</span><pre>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
 $dsrm = Read-Host -AsSecureString "DSRM password for DC02"
 Test-ADDSDomainControllerInstallation -DomainName "ad.contoso.edu" -InstallDns -SafeModeAdministratorPassword $dsrm
@@ -79,7 +96,7 @@ Install-ADDSDomainController `
 <div class="cb"><span class="on">DC02</span><pre>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10, 127.0.0.1</pre></div>
 <p>Copy the forwarders to DC02 as well: <code>Set-DnsServerForwarder -IPAddress 1.1.1.1, 8.8.8.8</code> on DC02.</p>
 
-<h2>4. Verify replication</h2>
+<h2 id="4-verify-replication">4. Verify replication</h2>
 <h3>How replication works</h3>
 <ul>
 <li>Every change gets a number (<b>USN</b>) on the DC where it happened. Partners ask "what changed since USN X?" and pull only that.</li>
@@ -127,7 +144,7 @@ Set-ItemProperty -Path HKLM:\SOFTWARE\Microsoft\ServerManager\Roles\12 -Name Con
   -ScopeId 10.10.10.0 -LoadBalancePercent 50 -SharedSecret (Read-Host "Failover shared secret")
 Get-DhcpServerv4Failover</pre></div>
 
-<h2>5. Sites and Services</h2>
+<h2 id="5-sites-and-services">5. Sites and Services</h2>
 <p>A <b>site</b> is a group of well-connected subnets, usually one campus or building. Sites do two jobs:</p>
 <ol>
 <li><b>Find the nearest DC:</b> a PC matches its IP to a subnet, the subnet to a site, and asks DNS for DCs <i>in that site</i>.</li>
@@ -152,11 +169,11 @@ Get-ADReplicationSite -Filter * | Select-Object Name
 Get-ADReplicationSiteLink -Filter * | Select-Object Name, Cost, ReplicationFrequencyInMinutes, SitesIncluded</pre></div>
 <p>Open <code>dssite.msc</code> and find everything you just made. In real life you'd put a DC in Campus-B and its subnet; PCs there would sign in against it even if the link to Main-Campus was slow.</p>
 
-<h2>6. Checkpoint</h2>
+<h2 id="6-checkpoint">6. Checkpoint</h2>
 <div class="cb"><span class="on">HOST · checkpoint both DCs at the same moment</span><pre>Checkpoint-VM -Name DC01, DC02 -SnapshotName "Two DCs replicating"</pre></div>
 <div class="note warn"><p>If you ever restore checkpoints in the lab, restore <b>both DCs to the same checkpoint</b>. Rolling back only one recreates the USN rollback problem.</p></div>
 
-<h2>Troubleshooting</h2>
+<h2 id="troubleshooting">Troubleshooting</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
 <tbody>
@@ -167,7 +184,7 @@ Get-ADReplicationSiteLink -Filter * | Select-Object Name, Cost, ReplicationFrequ
 <tr><td data-l="Problem">DHCP not giving addresses</td><td data-l="Fix">Not authorised, scope inactive, or the client is on another switch. <code>Get-DhcpServerInDC</code>, <code>Get-DhcpServerv4Scope</code>.</td></tr>
 </tbody></table></div>
 
-<h2>Self-check</h2>
+<h2 id="self-check">Self-check</h2>
 <details class="q"><summary>Why must DC02's DNS point at DC01 before joining?</summary><div>It finds the domain through SRV records that only DC01's DNS has at that point.</div></details>
 <details class="q"><summary>Why does each DC list its partner first and itself second?</summary><div>At boot a DC's own DNS service may not be ready yet. Asking the partner first means it always finds the domain.</div></details>
 <details class="q"><summary>What does the KCC do?</summary><div>It calculates and creates the replication connections between DCs automatically.</div></details>
@@ -175,9 +192,16 @@ Get-ADReplicationSiteLink -Filter * | Select-Object Name, Cost, ReplicationFrequ
 <details class="q"><summary>How does a PC decide which site it's in?</summary><div>It matches its IP address against the subnets defined in Sites and Services.</div></details>
 <details class="q"><summary>How fast does replication happen inside one site? Between sites?</summary><div>Inside a site: about 15 seconds after a change (change notification). Between sites: on the site link's schedule, by default every 180 minutes; you set 15 in the practice link.</div></details>
 
-</div></main>
-
-<nav class="band"><div class="wrap pager"><a href="stage-3.html"><small>Previous · Stage 3</small><b>← First domain controller</b></a><a class="next" href="stage-5.html"><small>Next · Stage 5</small><b>Directory objects →</b></a></div></nav>
-<script src="tut.js"></script>
+</article>
+<div class="complete"><p>Passed the "Ready when" check?</p><button class="btn" id="mark-done" data-n="4" type="button" aria-pressed="false">Mark stage 4 complete</button></div>
+<nav class="pager" aria-label="Previous and next stage"><a href="stage-3.html"><small>Previous · Stage 3</small><b>← Your first domain controller</b></a><a class="next" href="stage-5.html"><small>Next · Stage 5</small><b>Directory objects →</b></a></nav>
+</main>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol id="toc" data-levels="h2"></ol></aside>
+</div>
+<footer class="footer"><div class="in">
+<p>Contoso University and every name, domain, IP address and phone number in this course are fictional. Not affiliated with or endorsed by Microsoft. Commands target Windows Server 2025, Windows 11 and Microsoft Entra.</p>
+<p>Made by <a href="https://github.com/aarifnepz">aarifnepz</a></p>
+</div></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

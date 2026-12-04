@@ -6,13 +6,14 @@ All names, domains, IP addresses and phone numbers belong to a fictional **Conto
 
 ## How to use it
 
-Open `index.html` in a browser. It starts with a 10-stage learning path; each stage links to its own tutorial page, and the pages link to each other with Previous / Next buttons. Everything works offline except the web fonts.
+Open `index.html` in a browser, or the published GitHub Pages site. The home page shows the 10-stage learning path; each stage has its own tutorial page with a stage sidebar, an "On this page" outline, and a button to mark it complete (progress is stored in your browser only). Everything works offline except the web fonts.
 
 ## Contents
 
 | File | What it is |
 |---|---|
-| `index.html` | Learning path, plus three reference chapters: building AD, local admin and LAPS, connecting AD to Microsoft 365 |
+| `index.html` | Course home: overview, lab diagram, the learning path with progress, requirements |
+| `reference.html` | Three reference chapters: building AD, local admin and LAPS, connecting AD to Microsoft 365 |
 | `stage-1.html` | Foundations: IP addressing, DNS, DHCP, ports, Windows Server and PowerShell basics |
 | `stage-2.html` | Build the lab: Hyper-V, NAT network, VMs, preparing the first server |
 | `stage-3.html` | Your first domain controller: forest, health checks, DNS, time sync |
@@ -23,7 +24,7 @@ Open `index.html` in a browser. It starts with a 10-stage learning path; each st
 | `stage-8.html` | Secure, back up, operate: admin tiering, Recycle Bin, auditing, hardening, backups |
 | `stage-9.html` | Microsoft 365 hybrid: test tenant, Entra Connect Sync, licensing, mail DNS, lifecycle |
 | `stage-10.html` | What comes next: MFA, Graph phone methods, Conditional Access, hybrid join, Intune |
-| `tut.css`, `tut.js` | Shared styles and the Copy buttons on code blocks |
+| `assets/` | Shared styles, script (theme toggle, Copy buttons, outline, progress) and favicon |
 
 Each tutorial page lists the time it takes, which machines to use, a "Ready when" check, step-by-step commands with expected output, a troubleshooting table and a short quiz.
 

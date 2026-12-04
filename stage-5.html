@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stage 5 Directory Objects</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tut.css">
+</head>
+<body>
+<nav class="band crumb"><div class="wrap"><a href="stage-4.html">← Stage 4</a><a href="index.html#path">Learning path</a><a href="stage-6.html">Stage 6 →</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+<span class="stagenum">Stage 5 of 10</span>
+<h1>Directory objects</h1>
+<p class="lede">Now you fill the directory: an OU structure designed around how the university is managed, UPN suffixes that match the email domains, groups that follow the AGDLP model, and staff and student accounts created one at a time and in bulk.</p>
+<div class="facts">
+<div><b>Time</b>3–4 days</div>
+<div><b>Guide parts</b>Chapter 1 · Parts 11–14</div>
+<div><b>Run on</b>DC01 unless noted, as CONTOSO\Administrator</div>
+</div>
+<div class="ready"><b>Ready when</b> staff are in <code>OU=Staff</code> with <code>name@contoso.edu</code>, students in <code>OU=Students</code> with <code>studentno@students.contoso.edu</code>, both with matching <code>mail</code> and <code>proxyAddresses</code>, and the helpdesk group can reset student passwords.</div>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<h2>1. Reading distinguished names</h2>
+<p>Every object in AD has a <b>distinguished name (DN)</b>: its full path, written from the object up to the domain.</p>
+<div class="out"><span class="on">Anatomy</span><pre>CN=Alex Morgan,OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu
+│             │        │        │          └──────────── the domain ad.contoso.edu
+│             │        │        └ top-level OU
+│             │        └ parent OU
+│             └ the OU the user is in
+└ the object's own name (CN = common name)</pre></div>
+<p>Read it right to left to walk down the tree. Most cmdlets take a DN in <code>-Path</code> or <code>-SearchBase</code>, so you'll type these constantly. A typo gives "Directory object not found".</p>
+
+<h2>2. Design and create the OUs</h2>
+<div class="why"><p>Build OUs around <b>two questions</b>: which Group Policy should apply here, and who should be allowed to manage these objects? Not around the org chart. Faculties change names; "student lab PCs get this policy, helpdesk manages students" stays true for years.</p></div>
+<div class="tree">ad.contoso.edu
+└── CONTOSO
+    ├── Users
+    │   ├── Staff            ← academic + administrative staff
+    │   ├── Students
+    │   └── Disabled         ← leavers and graduates, not synced to M365
+    ├── Groups
+    ├── Computers
+    │   ├── Staff-PCs
+    │   └── Lab-PCs          ← strict policy (stage 6–7)
+    ├── Servers
+    ├── ServiceAccounts
+    └── Admins               ← privileged accounts (stage 8)</div>
+<div class="cb"><span class="on">DC01 · create the tree</span><pre>$root = "DC=ad,DC=contoso,DC=edu"
+New-ADOrganizationalUnit -Name "CONTOSO" -Path $root
+$base = "OU=CONTOSO,$root"
+"Users","Groups","Computers","Servers","ServiceAccounts","Admins" | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path $base }
+"Staff","Students","Disabled" | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path "OU=Users,$base" }
+"Staff-PCs","Lab-PCs"         | ForEach-Object { New-ADOrganizationalUnit -Name $_ -Path "OU=Computers,$base" }
+Get-ADOrganizationalUnit -Filter * -SearchBase $base | Select-Object DistinguishedName</pre></div>
+
+<h3>Redirect the default containers</h3>
+<p>New computers that join without a target, and users created without a <code>-Path</code>, land in the built-in <b>Computers</b> and <b>Users</b> containers. Those are not OUs: you can't link a GPO to them. Redirect them:</p>
+<div class="cb"><span class="on">DC01 · default locations for new objects</span><pre>redircmp "OU=Computers,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+redirusr "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"</pre></div>
+<p>Both should print <i>"Redirection was successful."</i></p>
+
+<h3>Accidental-deletion protection</h3>
+<p>New OUs are protected. Deleting one fails with "access denied" until you turn protection off, which is the point. If you made a mistake and need to delete an OU in the lab:</p>
+<div class="cb"><span class="on">DC01 · only if you really want to delete an OU</span><pre>$dn = "OU=Typo,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+Set-ADOrganizationalUnit -Identity $dn -ProtectedFromAccidentalDeletion $false
+Remove-ADOrganizationalUnit -Identity $dn -Recursive -Confirm:$false</pre></div>
+
+<h2>3. UPN suffixes</h2>
+<p>A user's account has several "names". Knowing which is which matters a lot in stage 9.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Attribute</th><th>Example</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td data-l="Attribute"><code>sAMAccountName</code></td><td data-l="Example">alex.morgan</td><td data-l="Used for">Old-style logon <code>CONTOSO\alex.morgan</code>. Max 20 characters.</td></tr>
+<tr><td data-l="Attribute"><code>userPrincipalName</code></td><td data-l="Example">alex.morgan@contoso.edu</td><td data-l="Used for">Modern logon; becomes the <b>Microsoft 365 sign-in name</b></td></tr>
+<tr><td data-l="Attribute"><code>mail</code></td><td data-l="Example">alex.morgan@contoso.edu</td><td data-l="Used for">The email address shown in the address book</td></tr>
+<tr><td data-l="Attribute"><code>proxyAddresses</code></td><td data-l="Example">SMTP:alex.morgan@contoso.edu</td><td data-l="Used for">All email addresses. Capital <code>SMTP:</code> = primary, lowercase <code>smtp:</code> = aliases.</td></tr>
+<tr><td data-l="Attribute"><code>displayName</code></td><td data-l="Example">Alex Morgan</td><td data-l="Used for">What people see; accented letters belong here</td></tr>
+<tr><td data-l="Attribute"><code>cn</code> / Name</td><td data-l="Example">Alex Morgan</td><td data-l="Used for">The object's name in its OU (must be unique in that OU)</td></tr>
+<tr><td data-l="Attribute"><code>employeeID</code></td><td data-l="Example">2021001001</td><td data-l="Used for">Link to student-system or HR records</td></tr>
+</tbody></table></div>
+<p>By default a UPN can only end in <code>@ad.contoso.edu</code>. To use the email domains, add them as <b>alternative UPN suffixes</b> for the forest:</p>
+<div class="cb"><span class="on">DC01 · add the two email domains</span><pre>Get-ADForest | Set-ADForest -UPNSuffixes @{Add="contoso.edu","students.contoso.edu"}
+(Get-ADForest).UPNSuffixes</pre></div>
+<p>In <code>dsa.msc</code>, a user's <i>Account</i> tab now offers both suffixes in the drop-down. GUI alternative: <code>domain.msc</code> → right-click the root → Properties.</p>
+
+<h2>4. Groups</h2>
+<h3>Types and scopes</h3>
+<p><b>Security</b> groups can be given permissions. <b>Distribution</b> groups are only for email lists. Scope controls who can be a member and where the group can be used:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Scope</th><th>Can contain</th><th>Can be used for permissions in</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td data-l="Scope"><b>Global</b></td><td data-l="Contains">Users and global groups from its own domain</td><td data-l="Used in">Any domain in the forest</td><td data-l="Use for">People by role: GG-Staff, GG-Students</td></tr>
+<tr><td data-l="Scope"><b>Domain local</b></td><td data-l="Contains">Users and groups from anywhere in the forest</td><td data-l="Used in">Only its own domain</td><td data-l="Use for">Access to one resource: DL-Share-Exams-RW</td></tr>
+<tr><td data-l="Scope"><b>Universal</b></td><td data-l="Contains">Users and groups from anywhere in the forest</td><td data-l="Used in">Any domain in the forest</td><td data-l="Use for">Multi-domain forests; Exchange groups</td></tr>
+</tbody></table></div>
+
+<h3>AGDLP</h3>
+<p><b>A</b>ccounts go into <b>G</b>lobal groups, Global groups go into <b>D</b>omain <b>L</b>ocal groups, and only Domain Local groups get <b>P</b>ermissions. When María moves from student to research assistant, you change her global group membership and every permission follows. You never edit folder permissions for a person.</p>
+<div class="tree">alex.morgan ─► GG-Staff ─► DL-Share-Exams-RW ─► Modify on \\DC02\Exams
+2021001001 ─► GG-Students   (not in DL-Share-Exams-RW → no access)</div>
+<div class="cb"><span class="on">DC01 · create the groups used in this guide</span><pre>$g = "OU=Groups,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+"GG-Staff","GG-Students","GG-Helpdesk","M365-Staff","M365-Students" | ForEach-Object {
+  New-ADGroup -Name $_ -GroupScope Global -GroupCategory Security -Path $g
+}
+New-ADGroup -Name "DL-Share-Exams-RW" -GroupScope DomainLocal -GroupCategory Security -Path $g -Description "Modify on \\DC02\Exams"
+Add-ADGroupMember "DL-Share-Exams-RW" -Members "GG-Staff"
+Get-ADGroup -Filter * -SearchBase $g | Select-Object Name, GroupScope</pre></div>
+
+<h3>A shared folder to test it</h3>
+<p>In production, shares live on a file server, never on DCs. In the lab, DC02 is fine.</p>
+<div class="cb"><span class="on">DC02 · folder, share and NTFS permission for the DL group</span><pre>New-Item -ItemType Directory -Path C:\Shares\Exams -Force | Out-Null
+New-SmbShare -Name "Exams" -Path "C:\Shares\Exams" -FullAccess "CONTOSO\Domain Admins" -ChangeAccess "CONTOSO\DL-Share-Exams-RW"
+icacls C:\Shares\Exams /grant "CONTOSO\DL-Share-Exams-RW:(OI)(CI)M"
+Get-SmbShareAccess -Name Exams</pre></div>
+<div class="why"><p>A share has two permission layers: <b>share permissions</b> and <b>NTFS permissions</b>. Over the network, the <b>more restrictive</b> of the two wins. Here only Domain Admins and DL-Share-Exams-RW pass the share layer, so students are blocked. <code>(OI)(CI)M</code> means Modify, inherited by files (object inherit) and subfolders (container inherit). You test this from a PC in stage 6.</p></div>
+
+<h3>Delegate: helpdesk resets student passwords</h3>
+<p>Helpdesk staff shouldn't be Domain Admins just to reset passwords. <b>Delegation</b> gives a group exactly one right on one OU.</p>
+<ol>
+<li>Open <code>dsa.msc</code>, right-click <b>CONTOSO → Users → Students</b> → <b>Delegate Control…</b></li>
+<li>Add <b>GG-Helpdesk</b> → Next.</li>
+<li>Tick <b>Reset user passwords and force password change at next logon</b> → Next → Finish.</li>
+</ol>
+<p>The same thing from the command line (good for documenting it):</p>
+<div class="cb"><span class="on">DC01 · equivalent delegation with dsacls</span><pre>$ou = "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+dsacls $ou /I:S /G "CONTOSO\GG-Helpdesk:CA;Reset Password;user"
+dsacls $ou /I:S /G "CONTOSO\GG-Helpdesk:RPWP;pwdLastSet;user"
+dsacls $ou /I:S /G "CONTOSO\GG-Helpdesk:RPWP;lockoutTime;user"</pre></div>
+<p><code>lockoutTime</code> lets them unlock accounts too. To see who has rights on an OU: <i>Properties → Security → Advanced</i> (turn on <i>View → Advanced Features</i> first).</p>
+
+<h2>5. Create users</h2>
+<h3>One staff member</h3>
+<div class="cb"><span class="on">DC01 · single staff user</span><pre>New-ADUser -Name "Alex Morgan" -GivenName "Alex" -Surname "Morgan" -DisplayName "Alex Morgan" `
+  -SamAccountName "alex.morgan" -UserPrincipalName "alex.morgan@contoso.edu" `
+  -EmailAddress "alex.morgan@contoso.edu" -Department "Computer Science" -Title "Assistant Professor" `
+  -Path "OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" `
+  -AccountPassword (Read-Host -AsSecureString "Initial password") -ChangePasswordAtLogon $true -Enabled $true
+Set-ADUser "alex.morgan" -Add @{proxyAddresses = "SMTP:alex.morgan@contoso.edu"}
+Add-ADGroupMember "GG-Staff"   -Members "alex.morgan"
+Add-ADGroupMember "M365-Staff" -Members "alex.morgan"</pre></div>
+<div class="note"><p>Typing accented characters into the console works fine. If you save commands into a <code>.ps1</code> file, save it as <b>UTF-8 with BOM</b> or Windows PowerShell 5.1 turns <code>é</code> into garbage.</p></div>
+
+<h3>Bulk students from a CSV</h3>
+<div class="cb"><span class="on">DC01 · create a sample CSV</span><pre>New-Item -ItemType Directory -Path C:\Import -Force | Out-Null
+@"
+StudentNo,FirstName,LastName
+2021001001,María,García
+2021001002,Lukas,Müller
+2021001003,Aisha,Khan
+2022002001,Wei,Chen
+2022002002,Zoë,Dubois
+"@ | Set-Content -Path C:\Import\students.csv -Encoding UTF8</pre></div>
+<div class="cb"><span class="on">DC01 · create one account per row, random initial passwords</span><pre>Add-Type -AssemblyName System.Web
+$ou = "OU=Students,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+$out = foreach ($s in Import-Csv C:\Import\students.csv) {
+    $upn = "$($s.StudentNo)@students.contoso.edu"
+    $pwd = [System.Web.Security.Membership]::GeneratePassword(14, 2)
+    New-ADUser -Name "$($s.FirstName) $($s.LastName) ($($s.StudentNo))" `
+      -GivenName $s.FirstName -Surname $s.LastName -DisplayName "$($s.FirstName) $($s.LastName)" `
+      -SamAccountName $s.StudentNo -UserPrincipalName $upn -EmailAddress $upn -EmployeeID $s.StudentNo `
+      -Path $ou -AccountPassword (ConvertTo-SecureString $pwd -AsPlainText -Force) `
+      -ChangePasswordAtLogon $true -Enabled $true
+    Set-ADUser $s.StudentNo -Add @{proxyAddresses = "SMTP:$upn"}
+    Add-ADGroupMember "GG-Students"   -Members $s.StudentNo
+    Add-ADGroupMember "M365-Students" -Members $s.StudentNo
+    [pscustomobject]@{ StudentNo = $s.StudentNo; UPN = $upn; InitialPassword = $pwd }
+}
+$out | Export-Csv C:\Import\initial-passwords.csv -NoTypeInformation -Encoding UTF8
+$out | Format-Table</pre></div>
+<div class="why">
+<p>The student number goes in the CN (<code>María García (2021001001)</code>) because two students can share a name, and a CN must be unique in its OU.</p>
+<p><code>Add-ADGroupMember</code> takes one group at a time, which is why there are two lines for the two groups.</p>
+<p>The password file is sensitive. Hand the passwords out, then delete the file.</p>
+</div>
+
+<h3>Bulk staff with accented names</h3>
+<p>Staff usernames come from names, so you need to convert accented letters to plain ASCII and handle two people with the same name.</p>
+<div class="cb"><span class="on">DC01 · sample staff CSV (note the two Zoë Martin)</span><pre>@"
+FirstName,LastName,Department,Title
+José,Álvarez,Business,Professor
+Zoë,Martin,Law,Assistant Professor
+Søren,Nielsen,Computer Science,Research Assistant
+Zoë,Martin,Economics,Lecturer
+"@ | Set-Content -Path C:\Import\staff.csv -Encoding UTF8</pre></div>
+<div class="cb"><span class="on">DC01 · create staff accounts</span><pre>function ConvertTo-Ascii([string]$s) {
+  # letters that don't split into base letter + accent are mapped by hand first
+  $pairs = @(('ø','o'),('Ø','O'),('ł','l'),('Ł','L'),('ß','ss'),('æ','ae'),('Æ','AE'),('đ','d'),('Đ','D'),('ı','i'))
+  foreach ($p in $pairs) { $s = $s -creplace $p[0], $p[1] }
+  # é -> e + accent mark; then drop the accent marks
+  $d = $s.Normalize([Text.NormalizationForm]::FormD)
+  -join ($d.ToCharArray() | Where-Object { [Globalization.CharUnicodeInfo]::GetUnicodeCategory($_) -ne 'NonSpacingMark' })
+}
+Add-Type -AssemblyName System.Web
+$ou = "OU=Staff,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+$out = foreach ($p in Import-Csv C:\Import\staff.csv) {
+    $base = (ConvertTo-Ascii "$($p.FirstName).$($p.LastName)").ToLowerInvariant() -replace '[^a-z0-9.]', ''
+    if ($base.Length -gt 18) { $base = $base.Substring(0, 18) }
+    $sam = $base; $i = 2
+    while (Get-ADUser -Filter "SamAccountName -eq '$sam'") { $sam = "$base$i"; $i++ }
+    $upn = "$sam@contoso.edu"
+    $cn  = "$($p.FirstName) $($p.LastName)"
+    if (Get-ADUser -Filter "Name -eq '$cn'" -SearchBase $ou) { $cn = "$cn ($sam)" }
+    $pwd = [System.Web.Security.Membership]::GeneratePassword(14, 2)
+    New-ADUser -Name $cn -GivenName $p.FirstName -Surname $p.LastName -DisplayName "$($p.FirstName) $($p.LastName)" `
+      -SamAccountName $sam -UserPrincipalName $upn -EmailAddress $upn `
+      -Department $p.Department -Title $p.Title -Path $ou `
+      -AccountPassword (ConvertTo-SecureString $pwd -AsPlainText -Force) -ChangePasswordAtLogon $true -Enabled $true
+    Set-ADUser $sam -Add @{proxyAddresses = "SMTP:$upn"}
+    Add-ADGroupMember "GG-Staff"   -Members $sam
+    Add-ADGroupMember "M365-Staff" -Members $sam
+    [pscustomobject]@{ Name = "$($p.FirstName) $($p.LastName)"; Sam = $sam; UPN = $upn; InitialPassword = $pwd }
+}
+$out | Export-Csv C:\Import\staff-initial-passwords.csv -NoTypeInformation -Encoding UTF8
+$out | Format-Table</pre></div>
+<div class="out"><span class="on">Expected usernames</span><pre>Name           Sam             UPN
+----           ---             ---
+José Álvarez   jose.alvarez    jose.alvarez@contoso.edu
+Zoë Martin     zoe.martin      zoe.martin@contoso.edu
+Søren Nielsen  soren.nielsen   soren.nielsen@contoso.edu
+Zoë Martin     zoe.martin2     zoe.martin2@contoso.edu</pre></div>
+<div class="why"><p>Unicode normalisation form D splits a letter like <code>é</code> into <code>e</code> plus a separate accent mark, and the filter drops the marks. A few letters (<code>ø</code>, <code>ł</code>, <code>ß</code>, the dotless <code>ı</code>) don't split that way, so they're mapped by hand first. <code>-creplace</code> is case-sensitive, so <code>ø</code> and <code>Ø</code> map separately.</p></div>
+
+<h2>6. Explore what you built</h2>
+<div class="cb"><span class="on">DC01 · everyone with their naming attributes</span><pre>Get-ADUser -Filter * -SearchBase "OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu" -Properties mail, proxyAddresses |
+  Select-Object SamAccountName, UserPrincipalName, mail, @{n='proxy';e={$_.proxyAddresses -join ';'}} | Format-Table -AutoSize</pre></div>
+<div class="cb"><span class="on">DC01 · useful queries</span><pre>(Get-ADGroupMember GG-Students).Count
+Get-ADUser -Filter "UserPrincipalName -like '*@students.contoso.edu'" | Measure-Object
+Get-ADUser -Filter "Department -eq 'Law'" -Properties Department, Title | Select-Object Name, Title
+Get-ADUser -Filter * -Properties mail | Where-Object { $_.mail -ne $_.UserPrincipalName } | Select-Object SamAccountName, UserPrincipalName, mail</pre></div>
+<p>The last query should return nothing: a mismatch between <code>mail</code> and UPN causes confusion in Microsoft 365 later.</p>
+<p>In <code>dsa.msc</code>, turn on <b>View → Advanced Features</b>, open a user and look at the <b>Attribute Editor</b> tab. Find <code>proxyAddresses</code>, <code>userPrincipalName</code> and <code>employeeID</code>. This tab shows every attribute, which the normal tabs hide.</p>
+
+<h3>Practice: a student graduates</h3>
+<div class="cb"><span class="on">DC01 · disable and move to Disabled</span><pre>Disable-ADAccount -Identity 2021001001
+Get-ADUser 2021001001 | Move-ADObject -TargetPath "OU=Disabled,OU=Users,OU=CONTOSO,DC=ad,DC=contoso,DC=edu"
+Search-ADAccount -AccountDisabled -UsersOnly | Select-Object Name, DistinguishedName</pre></div>
+<p>In stage 9 this OU is excluded from sync, so moving someone here removes their Microsoft 365 account. Move the student back and enable them if you want them for later tests.</p>
+
+<h2>7. Checkpoint</h2>
+<div class="cb"><span class="on">HOST</span><pre>Checkpoint-VM -Name DC01, DC02 -SnapshotName "OUs, groups and users"</pre></div>
+
+<h2>Troubleshooting</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Error</th><th>Cause and fix</th></tr></thead>
+<tbody>
+<tr><td data-l="Error">"The password does not meet the length, complexity, or history requirement"</td><td data-l="Fix">The user may have been <b>created disabled without a password</b>. Delete it (<code>Remove-ADUser</code>) and retry with a stronger password.</td></tr>
+<tr><td data-l="Error">"The specified account already exists"</td><td data-l="Fix">The sAMAccountName or UPN is taken. Search with <code>Get-ADUser -Filter "UserPrincipalName -eq '…'"</code>.</td></tr>
+<tr><td data-l="Error">"An attempt was made to add an object… name that is already in use"</td><td data-l="Fix">The CN already exists in that OU. Make the Name unique.</td></tr>
+<tr><td data-l="Error">"Directory object not found"</td><td data-l="Fix">Typo in the OU path. Copy the DN from <code>Get-ADOrganizationalUnit</code>.</td></tr>
+<tr><td data-l="Error">Names show as "JosÃ©"</td><td data-l="Fix">The CSV wasn't read as UTF-8. Save it as UTF-8 (with BOM), or <code>Import-Csv -Encoding UTF8</code>.</td></tr>
+<tr><td data-l="Error">sAMAccountName rejected</td><td data-l="Fix">Over 20 characters or contains <code>" / \ [ ] : ; | = , + * ? &lt; &gt;</code>.</td></tr>
+</tbody></table></div>
+
+<h2>Self-check</h2>
+<details class="q"><summary>Why can't you link a GPO to the built-in Users container?</summary><div>It's a container (CN=Users), not an OU. GPOs link only to sites, domains and OUs.</div></details>
+<details class="q"><summary>Which attribute becomes the Microsoft 365 sign-in name?</summary><div><code>userPrincipalName</code>.</div></details>
+<details class="q"><summary>What does capital "SMTP:" mean in proxyAddresses?</summary><div>That address is the primary (reply-to) address. Lowercase <code>smtp:</code> entries are aliases.</div></details>
+<details class="q"><summary>In AGDLP, which group gets the folder permission?</summary><div>The domain local group (DL-…). Users go in global groups, which go in the DL group.</div></details>
+<details class="q"><summary>A student is in GG-Students only. Can they open \\DC02\Exams?</summary><div>No. Share permissions allow only Domain Admins and DL-Share-Exams-RW, and the most restrictive of share and NTFS wins.</div></details>
+<details class="q"><summary>Why delegate instead of making helpdesk Domain Admins?</summary><div>Least privilege: they get exactly "reset passwords on Students", nothing that could damage the domain.</div></details>
+
+</div></main>
+
+<nav class="band"><div class="wrap pager"><a href="stage-4.html"><small>Previous · Stage 4</small><b>← Redundancy</b></a><a class="next" href="stage-6.html"><small>Next · Stage 6</small><b>Clients and Group Policy →</b></a></div></nav>
+<script src="tut.js"></script>
+</body>
+</html>

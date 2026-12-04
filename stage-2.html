@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stage 2 Build the Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tut.css">
+</head>
+<body>
+<nav class="band crumb"><div class="wrap"><a href="stage-1.html">← Stage 1</a><a href="index.html#path">Learning path</a><a href="stage-3.html">Stage 3 →</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+<span class="stagenum">Stage 2 of 10</span>
+<h1>Build the lab</h1>
+<p class="lede">You create a private virtual network on your PC with Hyper-V, build four virtual machines, install Windows Server on the first one and prepare it to become a domain controller. Nothing here touches any real network.</p>
+<div class="facts">
+<div><b>Time</b>About 1 day (mostly downloads and installs)</div>
+<div><b>Guide parts</b>Chapter 1 · Parts 0–3</div>
+<div><b>You need</b>16 GB RAM or more, ~150 GB free disk, local admin on your PC</div>
+</div>
+<div class="ready"><b>Ready when</b> DC01 is running Windows Server with a static IP of 10.10.10.10, the name DC01, your time zone, all updates, and a checkpoint you can roll back to.</div>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<div class="note warn"><p><b>Work laptop?</b> Enabling Hyper-V needs admin rights and can conflict with corporate security tools or other virtualisation software. Ask IT first, or use a personal PC. Everything in this guide runs on Windows 11 Pro or Enterprise; Home edition has no Hyper-V.</p></div>
+
+<h2>1. The concepts you're about to build</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Term</th><th>Meaning</th><th>In your lab</th></tr></thead>
+<tbody>
+<tr><td data-l="Term"><b>Forest</b></td><td data-l="Meaning">The top container and the security boundary. Everything inside trusts each other.</td><td data-l="Lab">One forest</td></tr>
+<tr><td data-l="Term"><b>Domain</b></td><td data-l="Meaning">A naming and admin unit inside the forest</td><td data-l="Lab"><code>ad.contoso.edu</code></td></tr>
+<tr><td data-l="Term"><b>Domain controller</b></td><td data-l="Meaning">A server holding a writable copy of the AD database and answering logons</td><td data-l="Lab">DC01, DC02</td></tr>
+<tr><td data-l="Term"><b>OU</b></td><td data-l="Meaning">A folder for objects; you link Group Policy and delegate rights to it</td><td data-l="Lab">Staff, Students… (stage 5)</td></tr>
+<tr><td data-l="Term"><b>FSMO roles</b></td><td data-l="Meaning">Five jobs only one DC may do at a time. PDC Emulator is the one you'll notice: time source and password changes.</td><td data-l="Lab">All on DC01</td></tr>
+<tr><td data-l="Term"><b>Global Catalog</b></td><td data-l="Meaning">A DC that also holds a partial copy of every domain in the forest, for searches and logon</td><td data-l="Lab">Both DCs</td></tr>
+</tbody></table></div>
+
+<h2>2. The lab plan</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>VM</th><th>OS</th><th>IP</th><th>RAM</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td data-l="VM"><b>DC01</b></td><td data-l="OS">Server 2025</td><td data-l="IP">10.10.10.10</td><td data-l="RAM">4 GB</td><td data-l="Role">First DC, DNS, DHCP, all FSMO roles</td></tr>
+<tr><td data-l="VM"><b>DC02</b></td><td data-l="OS">Server 2025</td><td data-l="IP">10.10.10.11</td><td data-l="RAM">4 GB</td><td data-l="Role">Second DC, DNS (stage 4)</td></tr>
+<tr><td data-l="VM"><b>SYNC01</b></td><td data-l="OS">Server 2025</td><td data-l="IP">10.10.10.20</td><td data-l="RAM">4 GB</td><td data-l="Role">Entra Connect (stage 9)</td></tr>
+<tr><td data-l="VM"><b>CLIENT01</b></td><td data-l="OS">Windows 11</td><td data-l="IP">DHCP</td><td data-l="RAM">4 GB</td><td data-l="Role">Test PC (stage 6)</td></tr>
+</tbody></table></div>
+<p>Network: <code>10.10.10.0/24</code>, gateway <code>10.10.10.1</code> (your PC's virtual NAT adapter). You don't have to build all four today; DC01 is enough for stage 3. Dynamic memory lets the VMs start at less RAM than the table.</p>
+
+<h2>3. Check your PC</h2>
+<div class="cb"><span class="on">HOST (normal PowerShell) · RAM, disk, virtualisation support</span><pre>[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
+Get-PSDrive C | Select-Object @{n='FreeGB';e={[math]::Round($_.Free/1GB)}}
+(Get-CimInstance Win32_Processor).VirtualizationFirmwareEnabled
+(Get-CimInstance Win32_OperatingSystem).Caption</pre></div>
+<p>You want 16 or more GB, 150 or more GB free, <code>True</code> for virtualisation (if it says <code>False</code>, enable Intel VT-x / AMD-V in the BIOS) and a Pro or Enterprise edition. If Hyper-V is already on, the virtualisation line may show <code>False</code>; that's normal.</p>
+
+<h2>4. Enable Hyper-V</h2>
+<div class="cb"><span class="on">HOST (admin PowerShell) · enable Hyper-V, then reboot</span><pre>Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All</pre></div>
+<p>Answer <b>Y</b> to the restart prompt. After the reboot:</p>
+<div class="cb"><span class="on">HOST · confirm</span><pre>Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V | Select-Object FeatureName, State
+Get-Command -Module Hyper-V | Measure-Object</pre></div>
+<div class="out"><span class="on">Expected</span><pre>FeatureName       State
+-----------       -----
+Microsoft-Hyper-V Enabled</pre></div>
+
+<h2>5. Create the lab network</h2>
+<p>Hyper-V has three kinds of virtual switch:</p>
+<ul>
+<li><b>External:</b> VMs sit on your real network. Bad idea here: your DHCP server would hand out addresses to real devices.</li>
+<li><b>Private:</b> VMs talk only to each other. No internet, so no Windows Update.</li>
+<li><b>Internal + NAT:</b> VMs have their own private network, and your PC translates their traffic to the internet. <span class="slab">This is the one you want.</span></li>
+</ul>
+<div class="cb"><span class="on">HOST (admin) · internal switch, gateway address, NAT</span><pre>New-VMSwitch -SwitchName "LabNAT" -SwitchType Internal
+New-NetIPAddress -IPAddress 10.10.10.1 -PrefixLength 24 -InterfaceAlias "vEthernet (LabNAT)"
+New-NetNat -Name "LabNAT" -InternalIPInterfaceAddressPrefix 10.10.10.0/24</pre></div>
+<div class="why"><p>The switch is a virtual network cable. Giving your PC's side of it <code>10.10.10.1</code> makes your PC the router. <code>New-NetNat</code> tells Windows to translate anything from <code>10.10.10.0/24</code> to your real connection, the same thing your home router does.</p></div>
+<div class="check"><ul>
+<li><code>Get-VMSwitch</code> lists <b>LabNAT</b> as Internal.</li>
+<li><code>Get-NetNat</code> shows <b>LabNAT</b> with prefix <code>10.10.10.0/24</code>.</li>
+<li><code>Get-NetIPAddress -InterfaceAlias "vEthernet (LabNAT)" -AddressFamily IPv4</code> shows 10.10.10.1.</li>
+</ul></div>
+
+<h2>6. Download the ISOs</h2>
+<p>From the <b>Microsoft Evaluation Center</b> (search for it), download:</p>
+<ul>
+<li><b>Windows Server 2025</b> evaluation, ISO, English (180 days, free)</li>
+<li><b>Windows 11 Enterprise</b> evaluation, ISO (90 days, free)</li>
+</ul>
+<div class="cb"><span class="on">HOST · folders for ISOs and virtual disks</span><pre>New-Item -ItemType Directory -Force C:\ISO, C:\Hyper-V | Out-Null</pre></div>
+<p>Save the ISOs as <code>C:\ISO\WindowsServer2025.iso</code> and <code>C:\ISO\Windows11.iso</code> (rename them after download).</p>
+
+<h2>7. Create the virtual machines</h2>
+<div class="cb"><span class="on">HOST (admin) · create all four VMs</span><pre>$vms = @(
+  @{ Name = 'DC01';     Iso = 'C:\ISO\WindowsServer2025.iso'; Dc = $true  },
+  @{ Name = 'DC02';     Iso = 'C:\ISO\WindowsServer2025.iso'; Dc = $true  },
+  @{ Name = 'SYNC01';   Iso = 'C:\ISO\WindowsServer2025.iso'; Dc = $false },
+  @{ Name = 'CLIENT01'; Iso = 'C:\ISO\Windows11.iso';         Dc = $false }
+)
+foreach ($v in $vms) {
+  New-VM -Name $v.Name -Generation 2 -MemoryStartupBytes 4GB -SwitchName LabNAT `
+         -NewVHDPath "C:\Hyper-V\$($v.Name).vhdx" -NewVHDSizeBytes 60GB | Out-Null
+  Set-VMMemory    -VMName $v.Name -DynamicMemoryEnabled $true -MinimumBytes 1GB -MaximumBytes 4GB
+  Set-VMProcessor -VMName $v.Name -Count 2
+  Add-VMDvdDrive  -VMName $v.Name -Path $v.Iso
+  Set-VMFirmware  -VMName $v.Name -FirstBootDevice (Get-VMDvdDrive -VMName $v.Name)
+  if ($v.Dc) { Disable-VMIntegrationService -VMName $v.Name -Name 'Time Synchronization' }
+}
+# Windows 11 needs a TPM
+Set-VMKeyProtector -VMName CLIENT01 -NewLocalKeyProtector
+Enable-VMTPM       -VMName CLIENT01
+Get-VM | Format-Table Name, State, MemoryStartup, Generation</pre></div>
+<div class="why">
+<p><b>Generation 2</b> means UEFI firmware and Secure Boot, like modern hardware.</p>
+<p><b>Time Synchronization is disabled on DCs</b> because the PDC Emulator will get time from the internet (stage 3), and other DCs from it. If Hyper-V also pushes your PC's clock, two sources fight and Kerberos can break.</p>
+</div>
+
+<h2>8. Install Windows Server on DC01</h2>
+<div class="cb"><span class="on">HOST · start DC01 and open its console</span><pre>Start-VM DC01
+vmconnect.exe localhost DC01</pre></div>
+<ol>
+<li>A message says <b>"Press any key to boot from CD or DVD"</b> for about 5 seconds. Click in the window and press a key. If you miss it, use <i>Action → Reset</i> and try again.</li>
+<li>Language and keyboard: pick the keyboard layout you type on. Click Next.</li>
+<li>Choose <b>Install Windows Server</b>, accept "I understand this will delete everything" (it's an empty virtual disk).</li>
+<li>Image: <b>Windows Server 2025 Standard Evaluation (Desktop Experience)</b>. The one without "Desktop Experience" is Server Core.</li>
+<li>Accept the licence, choose the 60 GB disk, Install. Wait 5–10 minutes.</li>
+<li>Set the local <b>Administrator</b> password. Make it strong (12+ characters, mixed): it becomes the domain Administrator password in stage 3.</li>
+<li>Sign in with <i>Action → Ctrl+Alt+Delete</i> in the VM window.</li>
+</ol>
+<div class="note"><p>When asked, accept <b>Enhanced Session</b>. It gives clipboard copy-paste between your PC and the VM, so you can paste commands from this guide.</p></div>
+
+<h2>9. Prepare DC01</h2>
+<p>A DC needs a fixed address, its final name and the correct time <b>before</b> promotion. Renaming a DC afterwards is possible but messy.</p>
+<div class="cb"><span class="on">DC01 (admin PowerShell) · find the adapter name first</span><pre>Get-NetAdapter</pre></div>
+<p>It's usually <code>Ethernet</code>. If yours differs, use your name in the next block.</p>
+<div class="cb"><span class="on">DC01 · static IP, temporary DNS, time zone, name</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.10 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 1.1.1.1
+Set-TimeZone -Id "UTC"   # or your own zone: Get-TimeZone -ListAvailable
+Rename-Computer -NewName DC01 -Restart</pre></div>
+<div class="why"><p>DNS points at <code>1.1.1.1</code> only so Windows Update works today. When the server becomes a DC in stage 3, it switches itself to <code>127.0.0.1</code>, its own DNS service.</p></div>
+<div class="cb"><span class="on">DC01 · after the restart, verify</span><pre>hostname
+Get-NetIPConfiguration
+Get-TimeZone | Select-Object Id
+Test-NetConnection www.microsoft.com -Port 443 | Select-Object ComputerName, TcpTestSucceeded</pre></div>
+<div class="out"><span class="on">Expected</span><pre>DC01
+IPv4Address          : 10.10.10.10
+IPv4DefaultGateway   : 10.10.10.1
+DNSServer            : 1.1.1.1
+Id : UTC
+ComputerName      TcpTestSucceeded
+------------      ----------------
+www.microsoft.com             True</pre></div>
+
+<h2>10. Updates and a checkpoint</h2>
+<ol>
+<li>Open <b>Settings → Windows Update</b> (or run <code>sconfig</code> and choose option 6). Install everything, reboot, repeat until nothing is left.</li>
+<li>Shut down DC01 cleanly and take a checkpoint from your PC:</li>
+</ol>
+<div class="cb"><span class="on">HOST · checkpoint before promotion</span><pre>Stop-VM DC01
+Checkpoint-VM -Name DC01 -SnapshotName "Prepared, before promotion"
+Start-VM DC01
+Get-VMSnapshot -VMName DC01</pre></div>
+<div class="note warn"><p>Checkpoints are a learning safety net. In production you never restore a DC from a checkpoint: an old copy rejoining the domain causes replication damage called a <b>USN rollback</b>. In stage 8 you learn proper backups.</p></div>
+
+<h2>Optional now: prepare the other VMs</h2>
+<p>You can install Windows Server on DC02 and SYNC01 now, or wait for their stages. If you do it now, only set their IP, name and time zone; don't join them to anything.</p>
+<div class="cb"><span class="on">DC02 · prep (DNS points at DC01, which matters in stage 4)</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.11 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10
+Set-TimeZone -Id "UTC"   # or your own zone: Get-TimeZone -ListAvailable
+Rename-Computer -NewName DC02 -Restart</pre></div>
+
+<h2>Troubleshooting</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td data-l="Problem">Hyper-V feature won't enable</td><td data-l="Fix">Enable virtualisation in BIOS/UEFI. Check the edition is Pro/Enterprise. Corporate policy may block it.</td></tr>
+<tr><td data-l="Problem"><code>New-NetNat</code> fails</td><td data-l="Fix">Only one NAT network is usually allowed. Run <code>Get-NetNat</code>; Docker or an older lab may own one. Remove it with <code>Remove-NetNat</code> only if you're sure it's unused.</td></tr>
+<tr><td data-l="Problem">VM shows "No operating system was loaded"</td><td data-l="Fix">You missed "press any key". Reset and press a key immediately.</td></tr>
+<tr><td data-l="Problem">VM has no internet</td><td data-l="Fix">Check the VM's gateway is 10.10.10.1 and DNS is 1.1.1.1. On the host, check <code>Get-NetNat</code> and that the vEthernet adapter has 10.10.10.1.</td></tr>
+<tr><td data-l="Problem">Can't paste into the VM</td><td data-l="Fix">Use Enhanced Session (View → Enhanced Session), or in Basic mode use <i>Clipboard → Type clipboard text</i>.</td></tr>
+<tr><td data-l="Problem">Windows 11 says the PC can't run it</td><td data-l="Fix">Run the TPM commands above while the VM is off. Give it 4 GB RAM and 2 CPUs.</td></tr>
+</tbody></table></div>
+
+<h2>Self-check</h2>
+<details class="q"><summary>Why an Internal switch with NAT instead of External?</summary><div>External puts the VMs on your real network, where your lab DHCP and DNS would interfere with real devices. Internal + NAT keeps the lab isolated but still gives internet access.</div></details>
+<details class="q"><summary>Why is Hyper-V time sync turned off on the DCs?</summary><div>DCs follow the domain time hierarchy with the PDC Emulator at the top. A second time source from the host can fight it and break Kerberos.</div></details>
+<details class="q"><summary>Why set the name and IP before promotion?</summary><div>The DC's name and address are written into DNS and AD during promotion. Changing them later is possible but error-prone.</div></details>
+<details class="q"><summary>Can you restore a production DC from a checkpoint?</summary><div>No. It causes USN rollback and replication damage. Use system state backups instead.</div></details>
+
+</div></main>
+
+<nav class="band"><div class="wrap pager"><a href="stage-1.html"><small>Previous · Stage 1</small><b>← Foundations</b></a><a class="next" href="stage-3.html"><small>Next · Stage 3</small><b>Your first domain controller →</b></a></div></nav>
+<script src="tut.js"></script>
+</body>
+</html>

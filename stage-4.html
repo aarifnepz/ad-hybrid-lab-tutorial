@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stage 4 Redundancy</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tut.css">
+</head>
+<body>
+<nav class="band crumb"><div class="wrap"><a href="stage-3.html">← Stage 3</a><a href="index.html#path">Learning path</a><a href="stage-5.html">Stage 5 →</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+<span class="stagenum">Stage 4 of 10</span>
+<h1>Redundancy</h1>
+<p class="lede">One domain controller is a single point of failure: if it dies, nobody can sign in. In this stage you add DHCP, a second DC that replicates everything from the first, and sites that tell computers which DC is closest.</p>
+<div class="facts">
+<div><b>Time</b>2–3 days</div>
+<div><b>Guide parts</b>Chapter 1 · Parts 8–10</div>
+<div><b>Starts from</b>Healthy DC01 from stage 3, DC02 with Windows Server installed</div>
+</div>
+<div class="ready"><b>Ready when</b> <code>repadmin /replsummary</code> shows 0 failures, a user created on DC01 appears on DC02 within a minute, both DCs answer DNS, and the DHCP scope is active.</div>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<h2>1. DHCP on DC01</h2>
+<p>Servers get static addresses, but lab PCs (and every student lab PC on a campus) get theirs from DHCP. In a domain, a DHCP server must be <b>authorised</b> in AD before it hands out anything. This stops someone plugging in a rogue Windows DHCP server.</p>
+<div class="cb"><span class="on">DC01 · install, finish post-install, authorise</span><pre>Install-WindowsFeature DHCP -IncludeManagementTools
+netsh dhcp add securitygroups
+Restart-Service dhcpserver
+Add-DhcpServerInDC -DnsName "dc01.ad.contoso.edu" -IPAddress 10.10.10.10
+# tell Server Manager the post-install configuration is done (removes the yellow flag)
+Set-ItemProperty -Path HKLM:\SOFTWARE\Microsoft\ServerManager\Roles\12 -Name ConfigurationState -Value 2</pre></div>
+<div class="why"><p><code>netsh dhcp add securitygroups</code> creates the local groups <b>DHCP Administrators</b> and <b>DHCP Users</b> that delegate DHCP management. The Server Manager wizard normally does both this and the authorisation for you.</p></div>
+
+<h3>Create the scope and its options</h3>
+<div class="cb"><span class="on">DC01 · scope 10.10.10.100–200 with gateway, DNS and domain</span><pre>Add-DhcpServerv4Scope -Name "Lab" -StartRange 10.10.10.100 -EndRange 10.10.10.200 -SubnetMask 255.255.255.0 -LeaseDuration 8.00:00:00
+Set-DhcpServerv4OptionValue -ScopeId 10.10.10.0 -Router 10.10.10.1 -DnsServer 10.10.10.10,10.10.10.11 -DnsDomain "ad.contoso.edu"
+Set-DhcpServerv4DnsSetting -ScopeId 10.10.10.0 -DynamicUpdates Always -DeleteDnsRROnLeaseExpiry $true</pre></div>
+<p>The DNS option already lists DC02 (<code>.11</code>), even though it isn't a DC yet. By the end of this stage it will be.</p>
+<div class="check"><ul>
+<li><code>Get-DhcpServerInDC</code> lists dc01.ad.contoso.edu.</li>
+<li><code>Get-DhcpServerv4Scope</code> shows the scope with <b>State Active</b>.</li>
+<li><code>Get-DhcpServerv4OptionValue -ScopeId 10.10.10.0</code> lists options 3, 6 and 15.</li>
+</ul></div>
+<p>You'll see a real lease in stage 6 when CLIENT01 boots: <code>Get-DhcpServerv4Lease -ScopeId 10.10.10.0</code>.</p>
+
+<h2>2. Prepare DC02</h2>
+<p>If you didn't in stage 2, install Windows Server 2025 (Desktop Experience) on DC02, then:</p>
+<div class="cb"><span class="on">DC02 · static IP, DNS pointing at DC01, time zone, name</span><pre>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.11 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10
+Set-TimeZone -Id "UTC"   # or your own zone: Get-TimeZone -ListAvailable
+Rename-Computer -NewName DC02 -Restart</pre></div>
+<div class="why"><p>DC02's DNS <b>must</b> point at DC01. That's the only way it can find the domain, exactly like the SRV lookup from stage 1.</p></div>
+<div class="cb"><span class="on">DC02 · can it see the domain?</span><pre>Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.contoso.edu
+Test-NetConnection dc01.ad.contoso.edu -Port 389</pre></div>
+<p>Both must succeed before you continue. Install updates now too.</p>
+
+<h3>Join DC02 to the domain</h3>
+<div class="cb"><span class="on">DC02 · join as a member server first</span><pre>Add-Computer -DomainName "ad.contoso.edu" -Credential (Get-Credential "CONTOSO\Administrator") -Restart</pre></div>
+<p>After the restart, sign in as <code>CONTOSO\Administrator</code>. On DC01, <code>Get-ADComputer DC02</code> now finds it in the <b>Computers</b> container.</p>
+
+<h2>3. Promote DC02</h2>
+<div class="cb"><span class="on">DC02 · install role, dry run, promote</span><pre>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+$dsrm = Read-Host -AsSecureString "DSRM password for DC02"
+Test-ADDSDomainControllerInstallation -DomainName "ad.contoso.edu" -InstallDns -SafeModeAdministratorPassword $dsrm
+Install-ADDSDomainController `
+  -DomainName "ad.contoso.edu" `
+  -InstallDns `
+  -ReplicationSourceDC "DC01.ad.contoso.edu" `
+  -SafeModeAdministratorPassword $dsrm `
+  -Force</pre></div>
+<p>Because you're signed in as a Domain Admin, no <code>-Credential</code> is needed. During promotion DC02 copies the whole database from DC01 (seconds in a lab, hours for a big university), the DNS zones and SYSVOL. Its computer object moves to the <b>Domain Controllers</b> OU. Then it reboots.</p>
+
+<h3>Fix DNS client settings on both DCs</h3>
+<p>Best practice with two or more DCs: each one asks its <b>partner first</b> and <b>itself second</b>. If a DC asks only itself and its DNS service is still starting at boot, it can't find the domain and replication islands form.</p>
+<div class="cb"><span class="on">DC01</span><pre>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.11, 127.0.0.1</pre></div>
+<div class="cb"><span class="on">DC02</span><pre>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10, 127.0.0.1</pre></div>
+<p>Copy the forwarders to DC02 as well: <code>Set-DnsServerForwarder -IPAddress 1.1.1.1, 8.8.8.8</code> on DC02.</p>
+
+<h2>4. Verify replication</h2>
+<h3>How replication works</h3>
+<ul>
+<li>Every change gets a number (<b>USN</b>) on the DC where it happened. Partners ask "what changed since USN X?" and pull only that.</li>
+<li>The <b>KCC</b> (Knowledge Consistency Checker) builds the replication connections automatically. You can see them in <code>dssite.msc</code> under each server's <i>NTDS Settings</i>.</li>
+<li>Within one site, a DC notifies its partners about 15 seconds after a change. Between sites, it follows a schedule (section 5 below).</li>
+<li>AD stores several <b>naming contexts</b> (partitions): the domain, Configuration, Schema, DomainDnsZones and ForestDnsZones. Each replicates.</li>
+</ul>
+<div class="cb"><span class="on">DC01 · both DCs, their roles</span><pre>Get-ADDomainController -Filter * | Format-Table Name, IPv4Address, Site, IsGlobalCatalog, OperationMasterRoles -AutoSize</pre></div>
+<div class="cb"><span class="on">DC01 · replication summary and detail</span><pre>repadmin /replsummary
+repadmin /showrepl DC02</pre></div>
+<div class="out"><span class="on">Expected summary</span><pre>Source DSA          largest delta    fails/total %%   error
+ DC01                     03m:41s    0 /   5    0
+ DC02                     02m:58s    0 /   5    0
+
+Destination DSA     largest delta    fails/total %%   error
+ DC01                     02m:58s    0 /   5    0
+ DC02                     03m:41s    0 /   5    0</pre></div>
+<p>In <code>/showrepl</code>, every naming context should end with <i>"Last attempt @ … was successful."</i></p>
+
+<h3>Prove it with a test object</h3>
+<div class="cb"><span class="on">DC01 · create a test user, read it from DC02, clean up</span><pre>New-ADUser -Name "repltest" -Enabled $false
+repadmin /syncall /AdeP
+Get-ADUser repltest -Server DC02 | Select-Object Name, DistinguishedName
+Remove-ADUser repltest -Confirm:$false</pre></div>
+<p><code>/syncall /AdeP</code> forces replication of all partitions, across sites, pushing from this DC. In daily life you rarely need it, but it's handy when you don't want to wait.</p>
+
+<h3>SYSVOL replication</h3>
+<div class="cb"><span class="on">DC02 · shares exist and DFSR is in use</span><pre>Get-SmbShare -Name SYSVOL, NETLOGON
+dfsrmig /getglobalstate</pre></div>
+<p>A new 2016+ domain uses DFSR from the start, so <code>dfsrmig</code> reports <b>'Eliminated'</b> (meaning the old FRS is gone). That's what you want.</p>
+
+<h3>DNS on both</h3>
+<div class="cb"><span class="on">DC01 · zones exist on DC02 too</span><pre>Get-DnsServerZone -ComputerName DC02 | Where-Object IsAutoCreated -eq $false | Select-Object ZoneName, IsDsIntegrated, ReplicationScope
+Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.contoso.edu -Server 10.10.10.11</pre></div>
+<p>The SRV answer now lists <b>both</b> DCs.</p>
+
+<h3>Optional: DHCP failover</h3>
+<p>DHCP on DC01 alone is still a single point of failure. Failover shares the scope between two servers.</p>
+<div class="cb"><span class="on">DC02 · install and authorise DHCP</span><pre>Install-WindowsFeature DHCP -IncludeManagementTools
+netsh dhcp add securitygroups
+Restart-Service dhcpserver
+Add-DhcpServerInDC -DnsName "dc02.ad.contoso.edu" -IPAddress 10.10.10.11
+Set-ItemProperty -Path HKLM:\SOFTWARE\Microsoft\ServerManager\Roles\12 -Name ConfigurationState -Value 2</pre></div>
+<div class="cb"><span class="on">DC01 · load-balance the scope 50/50 with DC02</span><pre>Add-DhcpServerv4Failover -ComputerName DC01 -PartnerServer DC02 -Name "DC01-DC02" `
+  -ScopeId 10.10.10.0 -LoadBalancePercent 50 -SharedSecret (Read-Host "Failover shared secret")
+Get-DhcpServerv4Failover</pre></div>
+
+<h2>5. Sites and Services</h2>
+<p>A <b>site</b> is a group of well-connected subnets, usually one campus or building. Sites do two jobs:</p>
+<ol>
+<li><b>Find the nearest DC:</b> a PC matches its IP to a subnet, the subnet to a site, and asks DNS for DCs <i>in that site</i>.</li>
+<li><b>Control replication traffic:</b> inside a site, replication is immediate. Between sites it runs on a schedule over <b>site links</b> with a cost.</li>
+</ol>
+<div class="cb"><span class="on">DC01 · rename the default site and add the lab subnet</span><pre>Get-ADReplicationSite "Default-First-Site-Name" | Rename-ADObject -NewName "Main-Campus"
+New-ADReplicationSubnet -Name "10.10.10.0/24" -Site "Main-Campus"
+Restart-Service Netlogon
+Invoke-Command -ComputerName DC02 -ScriptBlock { Restart-Service Netlogon }</pre></div>
+<div class="why"><p>Restarting Netlogon makes both DCs re-register their site-specific SRV records under the new site name.</p></div>
+<div class="cb"><span class="on">DC01 · check</span><pre>nltest /dsgetsite
+Get-ADReplicationSubnet -Filter * | Select-Object Name, Site
+Resolve-DnsName -Type SRV _ldap._tcp.Main-Campus._sites.dc._msdcs.ad.contoso.edu</pre></div>
+
+<h3>Practice: a second campus</h3>
+<p>Imagine a second campus with subnet <code>10.10.20.0/24</code>. You don't need VMs there; this just builds the objects so you see how it works.</p>
+<div class="cb"><span class="on">DC01 · second site, subnet, site link</span><pre>New-ADReplicationSite -Name "Campus-B"
+New-ADReplicationSubnet -Name "10.10.20.0/24" -Site "Campus-B"
+New-ADReplicationSiteLink -Name "Main-CampusB" -SitesIncluded "Main-Campus","Campus-B" `
+  -Cost 100 -ReplicationFrequencyInMinutes 15 -InterSiteTransportProtocol IP
+Get-ADReplicationSite -Filter * | Select-Object Name
+Get-ADReplicationSiteLink -Filter * | Select-Object Name, Cost, ReplicationFrequencyInMinutes, SitesIncluded</pre></div>
+<p>Open <code>dssite.msc</code> and find everything you just made. In real life you'd put a DC in Campus-B and its subnet; PCs there would sign in against it even if the link to Main-Campus was slow.</p>
+
+<h2>6. Checkpoint</h2>
+<div class="cb"><span class="on">HOST · checkpoint both DCs at the same moment</span><pre>Checkpoint-VM -Name DC01, DC02 -SnapshotName "Two DCs replicating"</pre></div>
+<div class="note warn"><p>If you ever restore checkpoints in the lab, restore <b>both DCs to the same checkpoint</b>. Rolling back only one recreates the USN rollback problem.</p></div>
+
+<h2>Troubleshooting</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td data-l="Problem">DC02 can't join: "domain controller could not be contacted"</td><td data-l="Fix">DC02's DNS isn't 10.10.10.10, or DC01 is off. Check with the SRV lookup.</td></tr>
+<tr><td data-l="Problem">Replication error 1722 "RPC server unavailable"</td><td data-l="Fix">Name resolution or firewall. <code>Resolve-DnsName dc01</code> from DC02 and the reverse. <code>Test-NetConnection dc01 -Port 135</code>.</td></tr>
+<tr><td data-l="Problem">"Target principal name is incorrect" or access denied</td><td data-l="Fix">Usually time. Compare <code>w32tm /query /status</code> on both. DC02 should show DC01 as its source.</td></tr>
+<tr><td data-l="Problem">SYSVOL share missing on DC02</td><td data-l="Fix">Wait 15 minutes, then check the <b>DFS Replication</b> event log on DC02 for errors.</td></tr>
+<tr><td data-l="Problem">DHCP not giving addresses</td><td data-l="Fix">Not authorised, scope inactive, or the client is on another switch. <code>Get-DhcpServerInDC</code>, <code>Get-DhcpServerv4Scope</code>.</td></tr>
+</tbody></table></div>
+
+<h2>Self-check</h2>
+<details class="q"><summary>Why must DC02's DNS point at DC01 before joining?</summary><div>It finds the domain through SRV records that only DC01's DNS has at that point.</div></details>
+<details class="q"><summary>Why does each DC list its partner first and itself second?</summary><div>At boot a DC's own DNS service may not be ready yet. Asking the partner first means it always finds the domain.</div></details>
+<details class="q"><summary>What does the KCC do?</summary><div>It calculates and creates the replication connections between DCs automatically.</div></details>
+<details class="q"><summary>Why authorise a DHCP server in AD?</summary><div>Windows DHCP servers in a domain refuse to serve until authorised, which blocks rogue servers.</div></details>
+<details class="q"><summary>How does a PC decide which site it's in?</summary><div>It matches its IP address against the subnets defined in Sites and Services.</div></details>
+<details class="q"><summary>How fast does replication happen inside one site? Between sites?</summary><div>Inside a site: about 15 seconds after a change (change notification). Between sites: on the site link's schedule, by default every 180 minutes; you set 15 in the practice link.</div></details>
+
+</div></main>
+
+<nav class="band"><div class="wrap pager"><a href="stage-3.html"><small>Previous · Stage 3</small><b>← First domain controller</b></a><a class="next" href="stage-5.html"><small>Next · Stage 5</small><b>Directory objects →</b></a></div></nav>
+<script src="tut.js"></script>
+</body>
+</html>
